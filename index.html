@@ -562,7 +562,7 @@ function snapOdds(){const o={};Object.entries(SNAP).forEach(([r,h])=>Object.entr
 const hk=ms=>new Date(ms+288e5).toISOString().slice(11,16);
 const hkS=ms=>new Date(ms+288e5).toISOString().slice(11,19);
 const raceMs=t=>Date.parse('2026-12-23T'+t+':00+08:00')+(OSDATE[t]||0);
-/*OFF_START*/const OFF={};/*OFF_END*/   // 馬會獨贏彩池「停止投注」＝真正開跑（bot 寫入每場時間戳）
+/*OFF_START*/const OFF={"1":1798022486433};/*OFF_END*/   // 馬會獨贏彩池「停止投注」＝真正開跑（bot 寫入每場時間戳）
 const isOff=n=>!!OFF[n]||!!(typeof RESULTS!=='undefined'&&RESULTS[n]);
 // GPT 排名／標記／步速係某一個賽日嘅資料（GPT_DATE）；頁面換咗新賽日就唔用，避免舊馬號對錯新一日嘅馬
 const GPT_DATE='2026-11-29';
