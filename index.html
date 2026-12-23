@@ -252,6 +252,8 @@ button.reset{font:inherit;font-size:13px;border:1px solid var(--line);background
 // runner: [num,name,jockey,trainer,draw,weight,formScore(0/null=missing)]
 // runner: [num,name,jockey,trainer,draw,weight,formScore]
 // formScore 由官方排位表近六仗名次換算（冠100、亞80、季60、第4=45、第5=30、第6=20、第7及以後=8；非名次不計）。冇近績係 null。唔係 HKDN 狀態分。
+/* Threads 貼士（手動更新；date 同賽日唔同就唔生效）：{場次:[馬號]} */
+const THREADS={date:'2026-12-23',tips:{1:[4]}};
 const RACES=[
 {n:1,time:'18:40',dist:1650,cls:5,R:[[1,'富裕君子','麥文堅','方嘉柏',6,134,27],[2,'榮耀盛甲','艾道拿','黎昭昇',3,132,8],[3,'暴風一族','黎應揚','桂福特',7,128,18],[4,'良駒好友','紀仁安','文家良',11,127,12],[5,'駿美一生','何澤堯','葉楚航',1,127,8],[6,'鑽得勝','金誠剛','游達榮',2,126,39],[7,'多彩多姿','楊明綸','蘇偉賢',9,125,36],[8,'萬事勝利','蔡明紹','告東尼',10,124,22],[9,'銳一','杜苑欣','甘敏斯',12,124,53],[10,'駟跑得','鍾易禮','徐雨石',4,119,14],[11,'精算特殊','潘明輝','鄭俊偉',5,119,10],[12,'威威父子','田泰安','巫偉傑',8,118,35]]},
 {n:2,time:'19:10',dist:1650,cls:4,R:[[1,'北斗福星','麥文堅','方嘉柏',1,135,31],[2,'三寶進財','艾道拿','游達榮',10,135,26],[3,'本領非凡','黎應揚','羅富全',5,133,49],[4,'劍飛聲','蔡明紹','告東尼',9,133,23],[5,'鋁神','霍宏聲','廖康銘',6,130,30],[6,'加州熱浪','何澤堯','巫偉傑',11,126,32],[7,'頑童','楊明綸','鄭俊偉',4,125,63],[8,'龍騰盛世','希威森','呂健威',8,123,23],[9,'飛躍星伴','班德禮','大衛希斯',3,123,29],[10,'玄宇宙','奧璇璧','丁冠豪',12,120,8],[11,'愛心萬里','巴度','姚本輝',7,120,30],[12,'總統輝煌','杜苑欣','沈集成',2,119,20]]},
@@ -1171,19 +1173,24 @@ function aiHtml(m){
   const cOK=comps.filter(c=>okB(c.x));
   // 膽一定要有實力底（上名率 ≥30%），飛數只係加分，唔可以靠飛數將冷馬推上膽
   const bankPool=cOK.filter(c=>c.base>=.3).length>=2?cOK.filter(c=>c.base>=.3):[...cOK].sort((a,b)=>b.base-a.base);
-  let moneyH=[];
+  let moneyH=[],threadH=[];
+  const thDate=(raceMs.toString().match(/\d{4}-\d{2}-\d{2}/)||[])[0],thN=(THREADS.date===thDate&&THREADS.tips[n])||[];
+  const threadAll=comps.filter(c=>thN.includes(c.x.r.num));
   // ===== 統一：四連環膽拖 = 綜合分頭 2 隻做膽、跟住 6 隻做拖（同位置Q 同一個排名，唔再互相矛盾）=====
   if(cOK.length>=8&&bankPool.length>=2){const sb2=[bankPool[0].x,bankPool[1].x],dg2=cOK.filter(c=>!sb2.includes(c.x)).slice(0,6).map(c=>c.x);
     // 模型排外嘅資金馬：票房前 5 或位置飛／位置Q 飛明顯，但冇入拖 → 加做拖腳（最多 3 隻，賠率 ≤50）
     const mw0=(md&&md.w)||bm||{},mr0=Object.entries(mw0).sort((a,b)=>b[1]-a[1]).map(e=>+e[0]);
     moneyH=comps.filter(c=>!sb2.includes(c.x)&&!dg2.includes(c.x)&&c.x.r.odds<=50&&(mr0.indexOf(c.x.r.num)>=0&&mr0.indexOf(c.x.r.num)<5||c.x.r.plaRatio>=1.25||c.x.r.pairRatio>=1.3)).slice(0,3);
     moneyH.forEach(c=>dg2.push(c.x));
+    // Threads 貼士：未入膽／拖就加做拖腳
+    threadH=threadAll.filter(c=>!sb2.includes(c.x)&&!dg2.includes(c.x));threadH.forEach(c=>dg2.push(c.x));
     st={sbs:sb2,dg:dg2,mm:2,ref:!(sb2[0].p4>=.7&&sb2[1].p4>=.7)};r4=mk4(st,'')}
   const qB=bankPool[0]||comps[0];
   const qLegs=cOK.filter(c=>c!==qB).slice(0,5);
   const coldLeg=coldDay?cOK.find(c=>c!==qB&&!qLegs.includes(c)&&c.x.r.odds>=10&&c.sig.length>=1):null;
   if(coldLeg&&qLegs.length>=5)qLegs[qLegs.length-1]=coldLeg;else if(coldLeg)qLegs.push(coldLeg);
   moneyH.forEach(c=>{if(c.x!==qB.x&&!qLegs.some(l=>l.x===c.x))qLegs.push(c)});
+  threadAll.forEach(c=>{if(c.x!==qB.x&&!qLegs.some(l=>l.x===c.x))qLegs.push(c)});
   const moneyNums=moneyH.map(c=>c.x.r.num);
   const qCost=qLegs.length*u;
   const qTxt=qB?`位置Q 單膽 <b>${nm(qB.x)}</b>／拖 ${qLegs.map(c=>c.x.r.num).join('、')}（${qLegs.length} 注 $${qCost}）`:'';
@@ -1237,10 +1244,10 @@ function aiHtml(m){
   const coldPool=comps.filter(c=>!pickSet(c)&&c.x.r.odds>=10&&c.x.r.odds<=60&&(c.sig.length>=1||(((md&&md.p)||{})[c.x.r.num]||0)>0)).sort((a,b)=>(b.sig.length-a.sig.length)||(b.total-a.total)).slice(0,3);
   const pickRow=(c,i,money)=>{const r=c.x.r;return `<div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:${i?'1px solid var(--line)':'0'}">
       <div style="min-width:54px;height:54px;border-radius:27px;background:${money?'var(--warn)':i===0?'var(--accent)':'var(--muted)'};color:${money?'var(--bg)':i===0?'var(--accent-ink)':'var(--bg)'};font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center">${r.num}</div>
-      <div style="flex:1"><div style="font-size:21px;font-weight:700">${r.name} <span style="font-size:15px;font-weight:400" class="muted">獨贏 ${r.odds}</span></div>
+      <div style="flex:1"><div style="font-size:21px;font-weight:700">${r.name} <span style="font-size:15px;font-weight:400" class="muted">獨贏 ${r.odds}</span>${thN.includes(r.num)?' <span class="pill warn">🧵Threads</span>':''}</div>
       <div style="font-size:16px;margin-top:2px">${why2(c)}</div></div>
       <div style="font-size:22px;font-weight:700;text-align:right">${(c.total*100).toFixed(0)}<span style="font-size:14px">分</span></div></div>`};
-  const pickRows=bankPool.slice(0,3).map((c,i)=>pickRow(c,i,false)).join('')+(moneyH.length?`<div style="margin-top:10px;padding-top:10px;border-top:2px dashed var(--warn)"><div style="font-size:19px;font-weight:800">💰 資金馬 <span style="font-size:15px;font-weight:400" class="muted">模型冇揀，但有資金支持，做拖腳</span></div>${moneyH.map((c,i)=>pickRow(c,1,true)).join('')}</div>`:'')+(coldPool.length?`<div style="margin-top:10px;padding-top:10px;border-top:2px dashed var(--bad)"><div style="font-size:19px;font-weight:800">🧊 冷馬精選 <span style="font-size:15px;font-weight:400" class="muted">賠率 10 倍或以上，有飛數／資金訊號；想搏冷先加（位置Q 每隻加 $${u}）</span></div>${coldPool.map(c=>pickRow(c,1,true)).join('')}</div>`:'');
+  const pickRows=bankPool.slice(0,3).map((c,i)=>pickRow(c,i,false)).join('')+(moneyH.length?`<div style="margin-top:10px;padding-top:10px;border-top:2px dashed var(--warn)"><div style="font-size:19px;font-weight:800">💰 資金馬 <span style="font-size:15px;font-weight:400" class="muted">模型冇揀，但有資金支持，做拖腳</span></div>${moneyH.map((c,i)=>pickRow(c,1,true)).join('')}</div>`:'')+(threadAll.length?`<div style="margin-top:10px;padding-top:10px;border-top:2px dashed var(--accent)"><div style="font-size:19px;font-weight:800">🧵 Threads 貼士 <span style="font-size:15px;font-weight:400" class="muted">${threadAll.map(c=>c.x.r.num).join('、')} 號；已加入位置Q／四連環拖腳</span></div>${threadAll.map(c=>pickRow(c,1,true)).join('')}</div>`:'')+(coldPool.length?`<div style="margin-top:10px;padding-top:10px;border-top:2px dashed var(--bad)"><div style="font-size:19px;font-weight:800">🧊 冷馬精選 <span style="font-size:15px;font-weight:400" class="muted">賠率 10 倍或以上，有飛數／資金訊號；想搏冷先加（位置Q 每隻加 $${u}）</span></div>${coldPool.map(c=>pickRow(c,1,true)).join('')}</div>`:'');
   const rankRows=mrank.slice(0,5).map((nn,i)=>{const x=by(nn);if(!x)return '';const mx=mwin[mrank[0]]||1;return `<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-top:${i?'1px solid var(--line)':'0'}">
       <div style="min-width:34px;font-size:24px;text-align:center">${medal(i)}</div>
       <div style="flex:1"><div style="font-size:19px"><b>${nn} ${x.r.name}</b> <span class="muted" style="font-size:15px">獨贏 ${x.r.odds}</span></div>
@@ -1275,7 +1282,7 @@ function aiHtml(m){
       const rl=roleOf(r.num);
       return `<div style="padding:12px 0;border-top:${ix?'1px solid var(--line)':'0'}">
         <div style="display:flex;align-items:center;gap:10px"><div style="min-width:44px;height:44px;border-radius:22px;background:${rl[0]==='唔買'?'var(--muted)':'var(--accent)'};color:${rl[0]==='唔買'?'var(--bg)':'var(--accent-ink)'};font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center">${r.num}</div>
-          <div style="flex:1"><div style="font-size:19px;font-weight:700">${r.name} <span class="muted" style="font-size:15px;font-weight:400">獨贏 ${r.odds}</span></div><div style="font-size:15px"><span class="pill ${rl[1]}">${rl[0]}</span>${moneyNums.includes(r.num)?' <span class="pill warn">💰資金馬</span>':''}</div></div>
+          <div style="flex:1"><div style="font-size:19px;font-weight:700">${r.name} <span class="muted" style="font-size:15px;font-weight:400">獨贏 ${r.odds}</span></div><div style="font-size:15px"><span class="pill ${rl[1]}">${rl[0]}</span>${moneyNums.includes(r.num)?' <span class="pill warn">💰資金馬</span>':''}${thN.includes(r.num)?' <span class="pill warn">🧵Threads</span>':''}</div></div>
           <div style="text-align:right"><div style="font-size:24px;font-weight:800">${(c.total*100).toFixed(0)}<span style="font-size:14px">分</span></div></div></div>
         <div style="margin-top:6px;font-size:16px">${md&&md.w?`獨贏票房 <b>${wanTxt(w)}</b>${rk?'（第 '+rk+'）':''}`:''}<div style="height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:3px 0 6px"><div style="width:${(w/mxW*100).toFixed(0)}%;height:100%;background:var(--accent)"></div></div>
           位置票房 <b>${wanTxt(pl)}</b><div style="height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:3px"><div style="width:${(pl/mxP*100).toFixed(0)}%;height:100%;background:#f0a030"></div></div></div>
