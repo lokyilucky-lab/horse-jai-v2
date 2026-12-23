@@ -1,0 +1,27 @@
+node_modules/
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Local racing inputs and generated predictions.
+# The bundled history is tracked, plus the incident, results, and betsdb files.
+data/*
+!data/
+!data/incidents/
+!data/results/
+!data/betsdb/
+*.csv
+*.tmp
+!data/hist.csv
+!data/incidents/incidents_20261111_HV.csv
+!data/incidents/incidents_hist.csv
+!data/results/hkjc_results.csv
+!data/betsdb/betsdb_horses.csv
+!data/betsdb/fetch_log.csv
+tp*.html
+libby-horsejai-card.json
+regression.json

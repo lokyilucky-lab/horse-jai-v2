@@ -1,0 +1,30 @@
+name: sync-horsegpt
+# 每小時由 horsegpt-hk.com 下載 R1–R11 GPT 柱形圖＋步速圖，存入獨立 branch gpt-data（唔係部署 branch，圖唔會公開喺網頁）
+on:
+  workflow_dispatch:   # 已停用自動排程（唔再用 GPT，避免失敗電郵）；要用先手動撳
+concurrency:
+  group: gpt
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 攞 gpt-data branch
+        run: |
+          git config user.name "odds-bot"; git config user.email "odds-bot@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin gpt-data >/dev/null; then git worktree add /tmp/gd origin/gpt-data -B gpt-data; else git worktree add --orphan -b gpt-data /tmp/gd; fi
+      - name: 下載圖
+        run: node scripts/fetch_gpt.mjs /tmp/gd/img
+      - name: 有變先 commit
+        run: |
+          cd /tmp/gd
+          git add -A
+          git diff --cached --quiet && { echo "冇變"; exit 0; }
+          git commit -qm "gpt images $(TZ=Asia/Hong_Kong date +%F\ %H:%M)"
+          git push -q origin HEAD:gpt-data

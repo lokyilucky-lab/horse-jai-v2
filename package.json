@@ -1,0 +1,11 @@
+{
+  "name": "libby-horsejai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "libby-horsejai：沙田心水機網頁，加上歷史賽果三甲 logistic 迴歸",
+  "scripts": {
+    "test": "node tests/model.test.js",
+    "api": "node scripts/build_api.js",
+    "odds": "node scripts/update_odds.mjs --date 2026-11-14 --venue ST"
+  }
+}

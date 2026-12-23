@@ -1,0 +1,36 @@
+name: auto-build-card
+# 每日 HKT 12:00 同 20:00 睇下一個賽日排位表；上個賽日過咗先換（前一晚已經有下個賽日嘅馬匹資料）
+on:
+  schedule:
+    - cron: '0 4,12 * * *'
+  workflow_dispatch:
+concurrency:
+  group: odds
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/st1114-odds-tipsidx
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 讀排位表
+        run: node scripts/build_card.mjs
+      - name: 試閘表現
+        continue-on-error: true
+        run: node scripts/fetch_trials.mjs --days 75
+      - name: 有變先 commit
+        run: |
+          git config user.name "card-bot"
+          git config user.email "card-bot@users.noreply.github.com"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "auto: 排位表換成下一個賽日"
+            git pull --rebase -q origin claude/st1114-odds-tipsidx
+            git push -q origin HEAD:claude/st1114-odds-tipsidx
+          fi

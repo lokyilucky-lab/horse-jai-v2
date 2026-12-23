@@ -1,0 +1,864 @@
+<meta charset="utf-8">
+<title>libby-horsejai · 沙田心水機</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one working column. Header strip -> today's picks -> staking plan -> race-by-race model table -> model controls -> sources. */
+:root{
+  --bg:#F2F4F3; --surface:#FFFFFF; --ink:#14211D; --muted:#5B6B66; --line:#D9E0DD;
+  --accent:#17795B; --accent-ink:#FFFFFF; --accent-soft:#DCEFE8;
+  --warn:#9A5200; --warn-soft:#FBEBD3; --bad:#B3382C; --bad-soft:#F7DEDA;
+  --f-display:"Bricolage Grotesque","Noto Sans TC",system-ui,sans-serif;
+  --f-body:"Noto Sans TC",system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1614; --surface:#16221F; --ink:#E5EEEA; --muted:#97ACA5; --line:#27382F;
+  --accent:#4CC59A; --accent-ink:#05231A; --accent-soft:#183B30;
+  --warn:#F0A340; --warn-soft:#3A2B12; --bad:#F07A6E; --bad-soft:#3E1D1A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1614; --surface:#16221F; --ink:#E5EEEA; --muted:#97ACA5; --line:#27382F;
+  --accent:#4CC59A; --accent-ink:#05231A; --accent-soft:#183B30;
+  --warn:#F0A340; --warn-soft:#3A2B12; --bad:#F07A6E; --bad-soft:#3E1D1A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:16px;font-weight:600}
+.mono,.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+header{display:flex;flex-direction:column;gap:10px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:14px}
+.notice{background:var(--warn-soft);color:var(--ink);border:1px solid var(--warn);border-radius:8px;padding:12px 14px;font-size:14px}
+.notice b{color:var(--warn)}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.pick{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pick-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.race-tag{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.horse{font-family:var(--f-display);font-size:24px;font-weight:800;line-height:1.1}
+.horse .no{font-family:var(--f-mono);font-weight:600;font-size:15px;background:var(--ink);color:var(--bg);border-radius:4px;padding:1px 7px;margin-right:8px;vertical-align:middle}
+.conf{text-align:right;flex:none}
+.conf .big{font-family:var(--f-display);font-size:36px;font-weight:800;line-height:1;color:var(--accent)}
+.conf .lbl{font-size:11px;color:var(--muted);letter-spacing:.08em}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kv div{background:var(--bg);border-radius:6px;padding:8px 10px;min-width:0}
+.kv small{display:block;color:var(--muted);font-size:11px}
+.kv b{font-family:var(--f-mono);font-size:15px;font-weight:600}
+.reasons{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.oddsrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.oddsrow label{font-size:13px;color:var(--muted)}
+input[type=number],input[type=text]{font:inherit;font-family:var(--f-mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:84px}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#racebets:not(.showv) .vcol{display:none}
+.pill{display:inline-block;font-size:12px;border-radius:99px;padding:2px 9px;font-weight:500}
+.pill.ok{background:var(--accent-soft);color:var(--accent)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.stake{margin-left:auto;text-align:right}
+.stake b{font-family:var(--f-display);font-size:24px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th{font-size:12px;color:var(--muted);font-weight:500;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr.top td{background:var(--accent-soft)}
+td.r,th.r{text-align:right}
+.mainnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.mainnav .tab{font-family:inherit;font-size:15px;padding:9px 16px;flex:1 0 auto}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tab{font:inherit;font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.probbar{display:flex;align-items:center;gap:8px;min-width:120px}
+.probbar .bar{flex:1}
+.controls{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px 22px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.ctl{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ctl .row{display:flex;justify-content:space-between;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+summary{cursor:pointer;font-weight:500}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 14px;margin-top:12px}
+.jgrid label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.jgrid input{width:68px}
+.small{font-size:13px}
+.src li{margin-bottom:4px}
+a{color:var(--accent)}
+button.reset{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.bar>i{transition:width .25s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">libby-horsejai · 沙田日馬 · 2026年11月8日 · 11場 · 首場 12:30</div>
+    <h1>沙田心水機</h1>
+    <div class="meta"><span>混合賽道（草地 C+3／全天候）</span><span>停賽騎師：黃寶妮</span><span>第九場：喜蓮勁感退出，展長風補入</span></div>
+    <div class="notice"><b>先講清楚：</b>呢個係揀馬同控制注碼嘅工具，唔係穩賺方法。WIN 彩池抽水約 17.5%，你參考嘅 ML 研究專案實測所有模型長期都輸到差唔多等於抽水。模型權重係人手設定嘅先驗值，未用歷史賽果擬合。regression 目錄有另一個用歷史賽果擬合嘅三甲模型，可以喺模型設定載入，同樣唔保證有優勢。<b>賠率係 HKJC 10:30 嘅獨贏快照</b>，開跑前會變動，臨場請喺「實際賠率」格更新，價值同注碼會即時重算。</div>
+  </header>
+  <nav class="tabs mainnav" id="mainnav" role="tablist" aria-label="主選單"></nav>
+
+  <section data-pane="race">
+    <div class="sechead"><h2>賽前時間表</h2><span class="muted small">T-6 睇賠率走勢，T-2 落注</span></div>
+    <div class="plan" id="nextbox"></div>
+    <details><summary class="small">全日賽前時間表</summary><div class="tablewrap"><table id="timetable" style="min-width:420px"></table></div></details>
+  </section>
+
+  <section data-pane="picks">
+    <div class="sechead"><h2>今日精選</h2><span class="muted small" id="picksub"></span></div>
+    <div class="picks" id="picks"></div>
+  </section>
+
+  <section data-pane="picks">
+    <div class="sechead"><h2>冷腳精選</h2><span class="muted small" id="lssub"></span></div>
+    <div class="picks" id="longshots"></div>
+    <div class="small muted" id="lsnote"></div>
+  </section>
+
+  <section data-pane="picks">
+    <div class="sechead"><h2>HK$<span id="bankLbl">1000</span> 注碼計劃</h2><span class="muted small">每注最少 HK$10</span></div>
+    <div class="plan" id="plan"></div>
+  </section>
+
+  <section data-pane="pool">
+    <div class="sechead"><h2>連串彩池（膽拖／互串）</h2><span class="muted small" id="exsub"></span></div>
+    <div class="picks" id="exotics"></div>
+    <div class="small muted" id="exnote"></div>
+  </section>
+
+  <section data-pane="race">
+    <div class="sechead"><h2>逐場模型</h2><span class="muted small">賠率快照 HKJC 10:30，可直接改，按 Enter 重算</span></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="plan" id="snappanel"></div>
+    <div class="tablewrap"><table id="racetable"></table></div>
+    <div class="small muted" id="racenote"></div>
+    <div id="racebets"></div>
+  </section>
+
+  <section data-pane="review">
+    <div class="sechead"><h2>賽後檢討</h2><span class="muted small">每個賽馬日一份，記低賽果同貼士對錯，下次參考</span></div>
+    <div id="reviewbox"></div>
+  </section>
+
+  <section data-pane="set">
+    <div class="sechead"><h2>模型設定</h2><button class="reset" id="reset" type="button">還原預設</button></div>
+    <div class="controls" id="controls"></div>
+    <details id="regbox">
+      <summary>迴歸三甲（歷史 logistic，可選）</summary>
+      <div class="small muted">由 regression/ 擬合歷史賽果嘅入三甲概率。先匯出今日排位，跑 <span class="mono">python -m regression --hist hist.csv --card libby-horsejai-card.json --export regression.json</span>，再載入 JSON。權重預設 0，載入本身唔會改勝率；調高「迴歸三甲權重」先會將該場三甲概率嘅標準分加落效用。</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px">
+        <button class="reset" id="exportcard" type="button">匯出今日排位 JSON</button>
+        <label class="small">載入預測 JSON <input type="file" id="regfile" accept="application/json,.json"></label>
+      </div>
+      <div class="small" id="regmsg" aria-live="polite"></div>
+    </details>
+    <details>
+      <summary>騎師狀態加減分（先驗值，請按今日馬會騎師榜自行調整）</summary>
+      <div class="jgrid" id="jgrid"></div>
+    </details>
+    <div class="small muted">模型：每場用條件 logit（softmax）。馬匹效用 u = 溫度 ×（專家共識、狀態分、檔位、負磅、騎師、練馬師、旗標），再轉成同場勝率。若該場賠率齊全，會再加市場權重 × ln(隱含概率)。若載入迴歸三甲而且權重大過 0，會再加該權重 × 三甲概率嘅同場標準分。迴歸輸出係入三甲，唔係勝出。</div>
+  </section>
+
+  <section data-pane="set">
+    <h2>資料來源</h2>
+    <ul class="small src" style="margin:0;padding-left:18px">
+      <li>東網馬經 on.cc：西門獨、諸葛數、陳志懷、明治朗、兆文，每人每場四選。</li>
+      <li>HKDN 心水專家面板（8 位專家）及排位表（檔位、負磅、狀態評級與分數）。</li>
+      <li>節節領先 racingahead.info：11月8日賽日加料、名家來料、賽事備忘。</li>
+      <li>方法參考 tianxi-web 公開文件 MODEL.md、ELO.md：同場 z 分數混合、檔位同負磅調整、賽前 90 分鐘凍結預測。只參考方法，未複製代碼，對方未見授權條款。</li>
+      <li>hkjc-api（Node，GraphQL）可讀賽日 WIN／PLA 賠率；stevw-repo 專案提供擬合與回測方法。我嘅執行環境連唔到 HKJC，所以賠率要你輸入。</li>
+      <li>本專案 regression/：用歷史賽果擬合嘅三甲 logistic。可以匯出今日排位再載入三甲概率；權重預設 0，唔會自動改勝率。</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+/* ============ DATA ============ */
+// runner: [num,name,jockey,trainer,draw,weight,formScore(0/null=missing)]
+const RACES=[
+{n:1,time:'12:30',dist:1800,cls:5,R:[
+[1,'大輝煌','周俊樂','羅富全',9,135,29],[2,'禾道威','潘頓','大衛希斯',14,135,64],[3,'連連好運','艾道拿','文家良',3,134,52],[4,'齊歡最樂','奧爾民','伍鵬志',4,134,50],[5,'竣誠駒','袁幸堯','告東尼',2,133,60],[6,'幸運勝利','潘明輝','巫偉傑',7,133,18],[7,'一支箭','田泰安','賀賢',10,132,67],[8,'光明傳承','金誠剛','葉楚航',1,131,60],[9,'蜜蜜送','希威森','韋達',12,131,60],[10,'觀萬物','蔡明紹','巫偉傑',11,131,44],[11,'型到爆','奧璇璧','蘇偉賢',6,128,58],[12,'揚威四海','梁家俊','葉楚航',13,125,36],[13,'駟跑得','鍾易禮','徐雨石',8,123,63],[14,'幸運同行','艾兆禮','蔡約翰',5,117,53]]},
+{n:2,time:'13:00',dist:1200,cls:5,R:[
+[1,'銀亮濠俠','袁幸堯','徐雨石',3,135,49],[2,'摯友心得','田泰安','桂福特',9,135,43],[3,'鑽飾閃耀','梁家俊','廖康銘',4,134,21],[4,'觀萬象','奧爾民','葉楚航',12,134,9],[5,'悠然常勝','周俊樂','巫偉傑',6,133,24],[6,'錶之無限','黃智弘','文家良',10,132,26],[7,'大浪園田','金誠剛','鄭俊偉',8,131,47],[8,'萬里鵬躍','巫顯東','蘇偉賢',5,130,20],[9,'勇者無敵','希威森','韋達',1,130,41],[10,'猛將兄','奧璇璧','黎昭昇',11,128,50],[11,'千杯','鍾易禮','告東尼',7,121,31],[12,'戰騎飛','楊明綸','丁冠豪',2,115,47]]},
+{n:3,time:'13:30',dist:1200,cls:4,R:[
+[1,'葳莉非凡','黃智弘','方嘉柏',8,135,58],[2,'星火燎原','巫顯東','徐雨石',4,135,57],[3,'起舞奜奜','艾兆禮','文家良',9,134,52],[4,'怡昌光輝','奧爾民','黎昭昇',2,131,60],[5,'飛來閃耀','潘頓','賀賢',7,130,53],[6,'威力飛騰','楊明綸','蘇偉賢',3,126,29],[7,'千杯敬典','袁幸堯','姚本輝',6,126,50],[8,'寶成智好','田泰安','告東尼',5,125,48],[9,'多威心得','蔡明紹','伍鵬志',12,124,50],[10,'嘉應光彩','潘明輝','大衛希斯',10,122,43],[11,'神箭','希威森','桂福特',1,120,24],[12,'顏色的顏','金誠剛','韋達',11,118,48]]},
+{n:4,time:'14:00',dist:1200,cls:4,R:[
+[1,'十分愛','金誠剛','韋達',3,135,40],[2,'銳喜','巫顯東','徐雨石',12,134,38],[3,'領駿輝煌','潘頓','文家良',8,132,50],[4,'大步流星','周俊樂','沈集成',11,132,0],[5,'布丁快跑','黃智弘','方嘉柏',10,132,0],[6,'八玲瓏','艾兆禮','蔡約翰',1,131,41],[7,'金鼓大班','霍宏聲','游達榮',7,130,30],[8,'小魔怪','袁幸堯','巫偉傑',9,129,48],[9,'傳承精神','潘明輝','姚本輝',6,128,21],[10,'快樂共濟','梁家俊','呂健威',2,125,42],[11,'團結戰靈','田泰安','桂福特',4,124,46],[12,'高明豐勝','奧璇璧','葉楚航',5,122,13]]},
+{n:5,time:'14:30',dist:1600,cls:4,R:[
+[1,'劍飛聲','楊明綸','告東尼',8,135,65],[2,'清雲龍駒','艾道拿','賀賢',9,129,59],[3,'開心滿滿','奧璇璧','文家良',5,128,0],[4,'金鑽精靈','希威森','韋達',12,125,58],[5,'睿智多寶','周俊樂','黎昭昇',6,125,54],[6,'捷足奔馳','奧爾民','姚本輝',3,123,62],[7,'確好勁','霍宏聲','甘敏斯',4,122,67],[8,'好運年','何澤堯','葉楚航',2,122,54],[9,'玄宇宙','梁家俊','丁冠豪',13,121,21],[10,'華麗再贏','潘頓','沈集成',1,121,53],[11,'新力飆','金誠剛','蘇偉賢',10,120,47],[12,'馬上盈','田泰安','游達榮',7,118,47],[13,'北極之錶','艾兆禮','廖康銘',11,118,50],[14,'明亮天下','蔡明紹','羅富全',14,116,75]]},
+{n:6,time:'15:00',dist:1400,cls:4,R:[
+[1,'愛馬心','潘頓','鄭俊偉',3,133,49],[2,'龍之悅','奧爾民','呂健威',13,131,56],[3,'紅愛舍','楊明綸','韋達',10,131,69],[4,'美麗大獎','艾兆禮','蔡約翰',8,128,46],[5,'加州熱浪','艾道拿','巫偉傑',14,128,60],[6,'新力好','田泰安','蘇偉賢',6,128,50],[7,'你是我的','周俊樂','游達榮',7,127,0],[8,'文明福星','班德禮','丁冠豪',4,125,47],[9,'多利旺駒','巴度','黎昭昇',5,124,13],[10,'盛勢威楓','霍宏聲','賀賢',12,123,57],[11,'戀愛狂','何澤堯','葉楚航',9,123,48],[12,'你知我寶','金誠剛','姚本輝',1,121,38],[13,'久久為軍','鍾易禮','告東尼',11,120,50],[14,'巴閉仔','奧璇璧','徐雨石',2,120,57]]},
+{n:7,time:'15:35',dist:1400,cls:3,R:[
+[1,'臻至辰','奧爾民','蘇偉賢',1,135,61],[2,'展雄駿','霍宏聲','廖康銘',13,129,84],[3,'泰坦','周俊樂','游達榮',5,128,68],[4,'專業大師','艾道拿','大衛希斯',9,127,75],[5,'潮州精神','巴度','文家良',11,125,72],[6,'天時威威','蔡明紹','徐雨石',8,125,64],[7,'步風影','何澤堯','伍鵬志',6,124,65],[8,'自動自覺','梁家俊','羅富全',4,122,61],[9,'傑出雷霆','田泰安','呂健威',10,122,57],[10,'仁仁有餘','奧璇璧','方嘉柏',12,120,56],[11,'錶之無敵','班德禮','巫偉傑',3,119,54],[12,'米奇','艾兆禮','蔡約翰',7,119,83],[13,'狀元聲價','潘明輝','甘敏斯',2,117,48],[14,'自然動力','巫顯東','姚本輝',14,115,59]]},
+{n:8,time:'16:05',dist:1800,cls:0,R:[
+[1,'美麗同享','艾道拿','告東尼',9,135,96],[2,'數字天文','梁家俊','羅富全',6,129,99],[3,'首飾天空','艾兆禮','蔡約翰',12,124,98],[4,'大至尊','潘頓','羅富全',11,123,93],[5,'太陽勇士','班德禮','大衛希斯',10,122,89],[6,'安騁','楊明綸','蔡約翰',3,119,79],[7,'勁速威龍','周俊樂','呂健威',8,119,90],[8,'君子傳承','巴度','告東尼',13,115,90],[9,'極光之子','金誠剛','伍鵬志',2,115,85],[10,'銀亮奔騰','奧璇璧','游達榮',7,115,76],[11,'浪漫戰神','潘明輝','沈集成',4,115,78],[12,'加州動員','田泰安','告東尼',5,115,82],[13,'桃花開','鍾易禮','告東尼',1,115,79]]},
+{n:9,time:'16:40',dist:1400,cls:3,R:[
+[1,'展長風','霍宏聲','廖康銘',12,135,0],[2,'星月飛雲','潘頓','韋達',9,127,58],[3,'天星','艾道拿','大衛希斯',8,125,69],[4,'黃金蟬聯','奧爾民','徐雨石',7,125,67],[5,'一世美麗','艾兆禮','蔡約翰',3,124,70],[6,'巴閉精','何澤堯','呂健威',6,123,73],[7,'武明','金誠剛','伍鵬志',4,122,71],[8,'富國兄弟','班德禮','葉楚航',11,122,67],[9,'嵐鑽','田泰安','桂福特',13,121,54],[10,'禾道豐','黃智弘','方嘉柏',14,121,68],[11,'傲聖','潘明輝','賀賢',5,121,74],[12,'香港仔','奧璇璧','羅富全',1,118,55],[13,'逍遙騎士','鍾易禮','巫偉傑',10,117,59],[14,'黃金大亨','巴度','甘敏斯',2,115,58]]},
+{n:10,time:'17:15',dist:1200,cls:3,R:[
+[1,'神鵰','周俊樂','甘敏斯',8,132,64],[2,'超和平','梁家俊','巫偉傑',6,131,75],[3,'神衝萬里','鍾易禮','告東尼',11,124,59],[4,'勇者為皇','潘頓','沈集成',2,124,57],[5,'飛馬座','奧璇璧','徐雨石',9,123,67],[6,'國千金','巴度','黎昭昇',5,122,60],[7,'活力高球','班德禮','羅富全',4,122,74],[8,'競駿戰神','霍宏聲','呂健威',7,122,73],[9,'從化之星','田泰安','桂福特',10,121,49],[10,'高速婆婆','何澤堯','方嘉柏',12,121,46],[11,'健康快車','艾兆禮','蔡約翰',3,118,56],[12,'戀愛最火','金誠剛','葉楚航',1,118,41]]},
+{n:11,time:'17:50',dist:1400,cls:2,R:[
+[1,'康樂高球','班德禮','蘇偉賢',10,135,95],[2,'風雲武士','袁幸堯','大衛希斯',6,128,74],[3,'風再起時','梁家俊','巫偉傑',13,125,73],[4,'喜慶寶','何澤堯','呂健威',8,125,85],[5,'綠族無限','奧爾民','桂福特',9,124,78],[6,'一起美麗','蔡明紹','蔡約翰',11,119,84],[7,'美麗星晨','艾兆禮','告東尼',3,118,81],[8,'晒冷','巴度','廖康銘',4,117,73],[9,'安都','楊明綸','蔡約翰',2,116,69],[10,'加利斯','金誠剛','韋達',14,116,89],[11,'勇霸神駒','潘明輝','沈集成',1,116,96],[12,'友瑩仁','奧璇璧','伍鵬志',12,115,71],[13,'顏色之星','鍾易禮','游達榮',5,115,95],[14,'堅先生','田泰安','桂福特',7,115,80]]}
+];
+// on.cc: five tipsters x top-4 per race
+const ONCC={
+1:[[13,2,5,3],[9,5,2,3],[1,3,5,2],[14,5,2,3],[5,3,14,2]],
+2:[[9,1,2,7],[6,10,7,1],[5,8,12,1],[5,1,6,7],[7,9,5,1]],
+3:[[11,8,5,1],[8,10,1,3],[1,3,7,8],[5,7,10,11],[3,1,10,4]],
+4:[[3,6,10,9],[3,6,7,8],[3,9,8,7],[8,3,11,9],[8,3,6,7]],
+5:[[13,10,5,11],[10,8,13,4],[12,7,5,8],[6,10,8,12],[10,13,6,5]],
+6:[[12,11,1,2],[2,4,12,5],[4,1,10,13],[12,1,11,4],[11,4,12,1]],
+7:[[7,3,12,8],[7,3,1,12],[3,2,1,5],[7,5,3,12],[3,5,12,7]],
+8:[[2,4,3,13],[2,4,3,13],[3,4,9,7],[3,1,4,7],[9,4,2,12]],
+9:[[10,12,2,14],[6,1,5,10],[2,6,12,10],[6,3,2,5],[10,6,8,2]],
+10:[[4,2,1,6],[4,2,1,3],[2,1,4,6],[1,2,4,7],[2,4,3,1]],
+11:[[4,3,14,12],[4,14,12,3],[4,9,11,5],[4,14,8,12],[4,14,3,7]]};
+// HKDN expert panel: weighted vote counts for the top four per race
+const PANEL={
+1:{2:20,5:16,4:9,14:9},2:{1:19,7:18,9:17,5:8},3:{1:25,3:16,2:14,5:7},4:{3:27,6:18,9:10,7:8},
+5:{10:22,6:16,13:14,8:12},6:{4:23,12:20,1:16,11:8},7:{3:20,5:20,7:16,12:14},8:{2:22,3:21,4:16,7:8},
+9:{6:30,5:12,2:11,10:10},10:{2:27,4:21,1:13,3:11},11:{4:24,14:24,8:11,7:7}};
+// racingahead column picks (3 = lead pick, 2 = featured column, 1 = secondary)
+const RA={2:{1:3,7:3,9:1,6:1,5:1},3:{1:3,3:1,7:1,10:3},5:{5:3,4:1,2:1,13:1,10:2},6:{1:2},
+7:{3:3,2:1,8:1,1:2},8:{2:5,3:1,4:1,12:1},9:{3:3,6:3,10:1,1:1}};
+
+/* ===== HKJC data pulled 2026-11-08 10:45 HK ===== */
+// 今季(截至04/11/2026)騎師 [勝, 出賽]、練馬師 [勝, 出賽]
+const JSTAT={潘頓:[29,125],袁幸堯:[17,103],周俊樂:[16,121],何澤堯:[14,118],梁家俊:[11,119],奧爾民:[10,97],田泰安:[9,123],艾兆禮:[9,137],黃智弘:[8,61],巴度:[7,101],艾道拿:[6,93],霍宏聲:[6,89],潘明輝:[4,105],班德禮:[4,92],楊明綸:[4,98],鍾易禮:[4,78],蔡明紹:[2,84],金誠剛:[2,86],黃寶妮:[1,74],希威森:[1,85],巫顯東:[1,43],布文:[1,7]};
+const TSTAT={伍鵬志:[16,97],方嘉柏:[14,111],游達榮:[12,90],大衛希斯:[11,119],姚本輝:[10,110],賀賢:[10,74],巫偉傑:[10,95],文家良:[10,86],沈集成:[9,116],廖康銘:[7,107],徐雨石:[7,102],羅富全:[7,97],呂健威:[6,94],蘇偉賢:[6,86],鄭俊偉:[6,65],告東尼:[5,116],黎昭昇:[5,95],韋達:[4,89],蔡約翰:[4,79],甘敏斯:[3,25],桂福特:[2,74],葉楚航:[1,73],丁冠豪:[1,39]};
+// 檔位統計(三季同欄杆各途程)：每檔 [出賽,冠,亞,季]
+const DRAWTAB={
+ T1800:[[23,1,2,1],[23,1,1,1],[23,4,2,0],[23,2,1,3],[23,2,1,2],[23,1,5,1],[23,1,1,2],[23,5,3,2],[23,1,2,2],[23,2,1,2],[23,0,0,1],[22,0,2,2],[21,2,2,3],[17,1,0,1]],
+ AW1200:[[100,9,8,7],[99,13,9,11],[100,11,13,9],[100,19,8,4],[99,4,7,13],[100,14,8,9],[99,7,6,9],[100,4,8,12],[98,2,10,9],[95,10,9,6],[94,5,6,6],[93,2,8,6]],
+ T1200:[[74,6,10,13],[73,12,7,7],[73,7,7,15],[73,6,9,6],[73,6,9,6],[73,5,4,4],[74,3,6,9],[72,8,3,3],[73,5,4,3],[71,6,5,3],[69,7,5,5],[59,3,5,4]],
+ T1600:[[29,4,3,1],[30,5,2,4],[30,5,3,4],[30,3,3,6],[30,0,1,0],[30,1,7,3],[30,0,1,4],[30,0,2,1],[30,3,1,2],[28,2,2,1],[28,2,1,2],[27,1,1,0],[27,0,2,1],[27,4,1,1]],
+ T1400:[[77,7,2,11],[77,5,9,11],[77,7,8,5],[77,10,7,5],[76,4,7,7],[77,7,3,11],[76,7,8,2],[77,4,5,8],[77,6,3,4],[75,3,9,2],[75,5,9,3],[74,5,1,4],[69,2,3,3],[66,5,3,1]]};
+const DRAWKEY={1:'T1800',2:'AW1200',3:'AW1200',4:'T1200',5:'T1600',6:'T1400',7:'T1400',8:'T1800',9:'T1400',10:'T1200',11:'T1400'};
+const lnr=(w,r,k,avg)=>Math.log(((w+k*avg)/(r+k))/avg);
+const avgOf=o=>{let w=0,r=0;Object.values(o).forEach(x=>{w+=x[0];r+=x[1]});return w/r};
+const AVG_J=avgOf(JSTAT),AVG_T=avgOf(TSTAT);
+const JOCKEY_PRIOR=Object.fromEntries(Object.entries(JSTAT).map(([k,[w,r]])=>[k,Math.round(35*lnr(w,r,30,AVG_J))/100]));
+function drawEffect(raceN,draw){
+  const t=DRAWTAB[DRAWKEY[raceN]];if(!t||draw==null||!t[draw-1])return null;
+  const R=t.reduce((a,x)=>a+x[0],0),W=t.reduce((a,x)=>a+x[1],0),P=t.reduce((a,x)=>a+x[1]+x[2]+x[3],0);
+  const [r,w,y,j]=t[draw-1],K=40,aw=W/R,ap=P/R;
+  const ws=(w+K*aw)/(r+K),ps=(w+y+j+K*ap)/(r+K);
+  const g=0.5*Math.log(ws/aw)+0.5*Math.log(ps/ap);
+  return {g:Math.max(-.6,Math.min(.6,g)),win:100*w/r,pl:100*(w+y+j)/r,runs:r};
+}
+/* 自動旗標：HKJC 馬匹資料(2026-11-08 11:58)。rest=上賽距今≥90日(未計試閘)；debut=冇本地賽績。傷患未能自動讀取。 */
+const FLAGS_DEFAULT={'1-11':'rest','3-1':'rest','4-4':'debut','4-5':'debut','5-2':'rest','5-3':'debut','6-4':'rest','6-6':'rest','6-7':'debut','7-2':'debut','7-4':'debut','7-11':'debut','7-14':'rest','8-2':'rest','9-1':'debut','9-4':'debut','9-7':'debut','9-9':'debut','10-7':'debut','10-8':'debut','10-12':'rest','11-1':'rest','11-6':'rest','11-11':'debut','11-13':'debut'};
+const FLAGS={'':['無',0],fit:['試閘／晨操佳',.25],back:['傷後復出',-.20],rest:['長休首戰',-.20],debut:['初出馬（無本地賽績）',-.15],risk:['有傷患疑慮',-.50]};
+const DEFAULTS={exBudget:400,unit:10,tk:17.5,temp:.8,bCons:.55,bForm:.30,bDraw:1,bTrn:.30,bWt:.15,bMkt:.50,bMoney:.20,bReg:0,nPicks:5,bank:1000,expo:25,kelly:25,cap:20};
+
+/* ============ MODEL ============ */
+function zs(a){const v=a.filter(x=>x!=null);const m=v.reduce((s,x)=>s+x,0)/(v.length||1);
+  const sd=Math.sqrt(v.reduce((s,x)=>s+(x-m)*(x-m),0)/(v.length||1))||1;return a.map(x=>x==null?0:(x-m)/sd)}
+function mean(a){const v=a.filter(x=>x!=null);return v.reduce((s,x)=>s+x,0)/(v.length||1)}
+function modelRace(race,cfg,J,odds,flags,reg){
+  flags=flags||{};
+  const n=race.R.length,tips=ONCC[race.n]||[],pan=PANEL[race.n]||{},ra=RA[race.n]||{};
+  const rows=race.R.map(r=>{
+    const [num,name,jock,trn,draw,wt,score]=r;
+    const cnt=tips.filter(t=>t.includes(num)).length;
+    let pts=0;tips.forEach(t=>{const i=t.indexOf(num);if(i>=0)pts+=4-i});
+    const panel=pan[num]||0,rap=ra[num]||0;
+    return {num,name,jock,trn,draw,wt,score:score>0?score:null,cnt,pts,panel,rap,cons:pts+0.8*panel+2*rap};
+  });
+  const zc=zs(rows.map(r=>r.cons)),zf=zs(rows.map(r=>r.score));
+  const mw=mean(rows.map(r=>r.wt)),dScale=race.dist>=1600?.35:1;
+  rows.forEach((r,i)=>{
+    r.fCons=cfg.bCons*zc[i];r.fForm=cfg.bForm*zf[i];
+    const de=drawEffect(race.n,r.draw);r.de=de;
+    r.fDraw=de?cfg.bDraw*de.g:(r.draw==null?0:cfg.bDraw*.6*dScale*((n+1)/2-r.draw)/(n-1));
+    const ts=TSTAT[r.trn];r.fTrn=ts?cfg.bTrn*lnr(ts[0],ts[1],30,AVG_T):0;r.tRate=ts?100*ts[0]/ts[1]:null;
+    r.flag=flags[race.n+'-'+r.num]||'';r.fFlag=(FLAGS[r.flag]||FLAGS[''])[1];
+    r.fWt=r.wt==null?0:cfg.bWt*(mw-r.wt)/10;
+    r.fJock=J[r.jock]||0;
+    r.u=cfg.temp*(r.fCons+r.fForm+r.fDraw+r.fWt+r.fJock+r.fTrn+r.fFlag);
+  });
+  const full=rows.every(r=>odds[race.n+'-'+r.num]>1);
+  if(full){const inv=rows.map(r=>1/odds[race.n+'-'+r.num]),s=inv.reduce((a,b)=>a+b,0);
+    rows.forEach((r,i)=>{r.pm=inv[i]/s;r.u+=cfg.bMkt*Math.log(r.pm)})}
+  // 星島大額資金（細權重）：該場資金排名越前，加分越多（0–1 對數縮放）
+  const bmo=(typeof BIGMONEY!=='undefined'&&BIGMONEY[race.n])||null;
+  rows.forEach(r=>{r.fMoney=0});
+  if(bmo&&+cfg.bMoney){const mm=Math.max(...Object.values(bmo));
+    if(mm>0)rows.forEach(r=>{r.fMoney=Math.log(1+(bmo[r.num]||0)/500)/Math.log(1+mm/500);r.u+=(+cfg.bMoney)*r.fMoney})}
+  const regP=reg&&reg[race.n];
+  const hasReg=!!(regP&&Object.keys(regP).length);
+  if(hasReg){
+    rows.forEach(r=>{if(regP[r.num]!=null&&regP[r.num]!=='')r.pTop3=+regP[r.num]});
+    if(+cfg.bReg){
+      const z=zs(rows.map(r=>regP[r.num]==null||regP[r.num]===''?null:+regP[r.num]));
+      rows.forEach((r,i)=>{r.u+=(+cfg.bReg)*z[i]});
+    }
+  }
+  const mx=Math.max(...rows.map(r=>r.u)),ex=rows.map(r=>Math.exp(r.u-mx)),sum=ex.reduce((a,b)=>a+b,0);
+  rows.forEach((r,i)=>{
+    r.p=ex[i]/sum;r.fair=1/r.p;r.minOdds=1.1/r.p;
+    r.conf=Math.round(100*(0.55*Math.min(1,r.p/0.35)+0.25*Math.min(1,r.pts/20)+0.20*Math.min(1,r.panel/30)));
+    const o=odds[race.n+'-'+r.num];r.odds=o>1?o:null;r.ev=r.odds?r.p*r.odds-1:null;
+  });
+  const byScore=[...rows].sort((a,b)=>(b.score||0)-(a.score||0));
+  rows.forEach(r=>{r.formRank=r.score==null?null:byScore.findIndex(x=>x===r)+1});
+  const byP=[...rows].sort((a,b)=>b.p-a.p);rows.forEach(r=>{r.rank=byP.indexOf(r)+1});
+  rows.forEach(r=>{r.reasons=reasonsFor(race,r,rows,n,J)});
+  return {race,rows,full,top:byP,hasReg};
+}
+function reasonsFor(race,r,rows,n,J){
+  const out=[];
+  if(r.cnt>0)out.push(`on.cc 五位貼士專家中 ${r.cnt} 位將佢列入四選`);
+  if(r.panel>0)out.push(`HKDN 專家面板 ${r.panel} 票，屬同場熱門`);
+  if(r.rap>=2)out.push('節節領先專欄重點推介');
+  if(r.score!=null&&r.formRank<=3)out.push(`狀態分 ${r.score}，同場第 ${r.formRank}`);
+  if(r.de&&r.de.g>=.15)out.push(`${r.draw} 檔：本場途程同跑道勝出率 ${r.de.win.toFixed(0)}%、上名率 ${r.de.pl.toFixed(0)}%（${r.de.runs}次樣本）`);
+  else if(r.de&&r.de.g<=-.2)out.push(`${r.draw} 檔統計偏差（上名率 ${r.de.pl.toFixed(0)}%），要扣分`);
+  else if(!r.de&&r.draw!=null){if(race.dist<=1400&&r.draw<=3)out.push(`${r.draw} 檔內檔，${race.dist}米有利`);
+    else if(race.dist>=1800&&r.draw>=n-3)out.push(`${r.draw} 檔外疊，長途影響較細`);
+    else if(r.draw>=n-1&&race.dist<=1400)out.push(`${r.draw} 檔偏外，要扣分`)}
+  if(r.wt!=null&&r.wt<=Math.min(...rows.map(x=>x.wt??999))+3)out.push(`負磅 ${r.wt} 磅，同場偏輕`);
+  if(r.fTrn>=.1)out.push(`練馬師${r.trn}今季勝出率 ${r.tRate.toFixed(0)}%（高過全體平均）`);
+  if(r.flag&&FLAGS[r.flag])out.push('狀態旗標：'+FLAGS[r.flag][0]);
+  if(r.fJock>0)out.push(`${r.jock}策騎（騎師加分 ${r.fJock.toFixed(2)}）`);
+  if(r.wt==null)out.push('後備補入，檔位同負磅資料未齊');
+  return out.slice(0,4);
+}
+function selectPicks(models,cfg){
+  const cands=models.map(m=>{
+    let best=null,bk=-1e9;
+    m.top.slice(0,3).forEach(r=>{const k=r.conf+(r.ev!=null?40*Math.max(-.5,Math.min(1,r.ev)):0);if(k>bk){bk=k;best=r}});
+    return {m,r:best,k:bk};
+  });
+  cands.sort((a,b)=>b.k-a.k);
+  return cands.slice(0,cfg.nPicks).sort((a,b)=>a.m.race.n-b.m.race.n);
+}
+function stakePlan(picks,cfg){
+  const B=cfg.bank,budget=B*cfg.expo/100,cap=B*cfg.cap/100,kf=cfg.kelly/100;
+  const sp=picks.reduce((s,x)=>s+x.r.p,0)||1;
+  let raw=picks.map(x=>{const r=x.r;
+    if(r.odds){const f=(r.p*r.odds-1)/(r.odds-1);return {v:f>0?Math.min(cap,B*kf*f):0,prov:false}}
+    return {v:Math.min(cap,budget*0.6*r.p/sp),prov:true}});
+  const tot=raw.reduce((s,x)=>s+x.v,0);
+  const sc=tot>budget?budget/tot:1;
+  return picks.map((x,i)=>{let s=Math.floor(raw[i].v*sc/10)*10;
+    if(raw[i].v>0&&s<10)s=10;return {...x,stake:s,prov:raw[i].prov,skip:!raw[i].prov&&raw[i].v===0}});
+}
+
+/* ---- Exotic pools (Harville) ---- */
+function perms(a){return a.length<=1?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]))}
+function seqP(P,seq){let rem=1,pr=1;for(const i of seq){if(rem<=1e-12)return 0;pr*=P[i]/rem;rem-=P[i]}return pr}
+function qinP(P,a,b){return seqP(P,[a,b])+seqP(P,[b,a])}
+function qplP(P,a,b){let s=0;for(let k=0;k<P.length;k++){if(k===a||k===b)continue;perms([a,b,k]).forEach(q=>{s+=seqP(P,q)})}return s}
+function qplSetHit(P,combos){let s=0;const n=P.length;
+  for(let a=0;a<n;a++)for(let b=0;b<n;b++){if(b===a)continue;for(let c=0;c<n;c++){if(c===a||c===b)continue;
+    const t=[a,b,c];if(combos.some(([x,y])=>t.includes(x)&&t.includes(y)))s+=seqP(P,t)}}return s}
+function uniq(list){const m=new Map();list.forEach(c=>{const k=c.join('-');if(!m.has(k))m.set(k,c)});return [...m.values()]}
+function unorderedP(P,combos){const sets=new Map();combos.forEach(c=>{const k=[...c].sort((a,b)=>a-b).join('-');if(!sets.has(k))sets.set(k,[...c])});
+  let s=0;sets.forEach(c=>{perms(c).forEach(q=>{s+=seqP(P,q)})});return {p:s,n:sets.size}}
+function buildExotics(models,cfg){
+  const t=cfg.tk/100,u=cfg.unit;
+  const live=models.filter(m=>raceMs(m.race.time)>Date.now());
+  const ranked=[...live].sort((a,b)=>b.top[0].p-a.top[0].p);
+  const strong=ranked.slice(0,3),weak=ranked.slice(3,5);
+  const mk=(m,type,combos,pFn,desc,alt)=>{
+    const P=m.top.map(r=>r.p);const divs=combos.map(c=>pFn(c));
+    const dv=divs.map(p=>p>0?10*(1-t)/p*(u/10):0);
+    return {m,type,combos,desc,cost:combos.length*u,dMin:Math.min(...dv),dMax:Math.max(...dv),alt,P};
+  };
+  const nm=(m,i)=>`${m.top[i].num} ${m.top[i].name}`;
+  const L=[];
+  strong.forEach((m,si)=>{
+    const P=m.top.map(r=>r.p);
+    const qpl=[[0,1],[0,2],[0,3]];
+    const qplS=mk(m,'位置Q 膽拖',qpl,c=>qplP(P,c[0],c[1]),`膽 ${nm(m,0)}／拖 ${[1,2,3].map(i=>m.top[i].num).join('、')}`);
+    qplS.hit=qplSetHit(P,qpl);
+    const qinC=uniq([0,1].flatMap(a=>[1,2,3].filter(b=>b!==a).map(b=>[Math.min(a,b),Math.max(a,b)])));
+    const qin=mk(m,'連贏 2×3',qinC,c=>qinP(P,c[0],c[1]),`膽 ${m.top[0].num}、${m.top[1].num}／拖 ${[1,2,3].map(i=>m.top[i].num).join('、')}（去重後 ${qinC.length} 注）`);
+    qin.hit=qinC.reduce((s,c)=>s+qinP(P,c[0],c[1]),0);
+    const L1={s:si,items:{qpl:qplS,qin}};
+    const tceC=[];[0,1].forEach(a=>[0,1,2].forEach(b=>[0,1,2,3].forEach(c=>{if(a!==b&&a!==c&&b!==c)tceC.push([a,b,c])})));
+    const tce=mk(m,'三重彩（次序）',tceC,c=>seqP(P,c),`頭二三名各揀：頭 ${m.top[0].num}、${m.top[1].num}／二 ${[0,1,2].map(i=>m.top[i].num).join('、')}／三 ${[0,1,2,3].map(i=>m.top[i].num).join('、')}`);
+    tce.hit=tceC.reduce((s,c)=>s+seqP(P,c),0);const ut=unorderedP(P,tceC);tce.alt=`改買單T（唔計次序）：${ut.n} 注 HK$${ut.n*u}，命中率 ${(ut.p*100).toFixed(1)}%`;
+    const qC=[];[0].forEach(a=>[1,2].forEach(b=>[1,2,3].forEach(c=>[1,2,3,4].forEach(d=>{if(new Set([a,b,c,d]).size===4)qC.push([a,b,c,d])}))));
+    const qtt=mk(m,'四重彩（次序）',qC,c=>seqP(P,c),`頭名膽 ${nm(m,0)}／二 ${[1,2].map(i=>m.top[i].num).join('、')}／三 ${[1,2,3].map(i=>m.top[i].num).join('、')}／四 ${[1,2,3,4].map(i=>m.top[i].num).join('、')}`);
+    qtt.hit=qC.reduce((s,c)=>s+seqP(P,c),0);const uq=unorderedP(P,qC);qtt.alt=`改買四連環（唔計次序）：${uq.n} 注 HK$${uq.n*u}，命中率 ${(uq.p*100).toFixed(1)}%`;
+    L.push({pr:[0,1,3][si]===undefined?0:0,k:'qpl'+si,it:qplS},{k:'qin'+si,it:qin});
+    if(si<2)L.push({k:'tce'+si,it:tce});
+    if(si===0)L.push({k:'qtt0',it:qtt});
+  });
+  weak.forEach((m,wi)=>{const P=m.top.map(r=>r.p);
+    const c=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+    const b=mk(m,'位置Q 互串（4選2）',c,x=>qplP(P,x[0],x[1]),`四匹互串：${[0,1,2,3].map(i=>nm(m,i)).join('、')}`);
+    b.hit=qplSetHit(P,c);L.push({k:'box'+wi,it:b});});
+  const order=['qpl0','qin0','qpl1','tce0','qpl2','qin1','qtt0','qin2','tce1','box0','box1'];
+  let rem=cfg.exBudget;const out=[];
+  order.forEach(k=>{const e=L.find(x=>x.k===k);if(e&&e.it.cost<=rem){rem-=e.it.cost;out.push(e.it)}});
+  out.sort((a,b)=>a.m.race.n-b.m.race.n);
+  return {list:out,cost:cfg.exBudget-rem};
+}
+const SNAP_TIME='10:30';
+const SNAP={
+1:{1:23,2:5.7,3:13,4:14,5:3.9,6:58,7:27,8:29,9:14,10:19,11:8.1,12:40,13:21,14:5.1},
+2:{1:6.7,2:14,3:21,4:49,5:7.9,6:9.8,7:6.5,8:13,9:6.2,10:6.8,11:11,12:12},
+3:{1:4.4,2:11,3:7.2,4:16,5:6.5,6:46,7:12,8:6.0,9:20,10:11,11:7.9,12:42},
+4:{1:39,2:61,3:2.1,4:23,5:40,6:5.8,7:9.6,8:13,9:7.0,10:14,11:22,12:30},
+5:{1:30,2:41,3:19,4:18,5:12,6:9.5,7:7.1,8:6.5,9:43,10:3.5,11:8.0,12:15,13:18,14:44},
+6:{1:7.4,2:11,3:30,4:3.4,5:23,6:23,7:17,8:20,9:57,10:17,11:8.5,12:6.3,13:17,14:13},
+7:{1:11,2:16,3:3.9,4:54,5:8.7,6:39,7:3.9,8:16,9:28,10:19,11:44,12:5.8,13:29,14:41},
+8:{1:23,2:4.5,3:7.4,4:7.9,5:65,6:31,7:18,8:27,9:2.5,10:17,11:35,12:24,13:32},
+9:{1:19,2:8.2,3:9.6,4:39,5:9.5,6:2.6,7:28,8:27,9:27,10:13,11:42,12:8.5,13:46,14:12},
+10:{1:7.2,2:4.6,3:12,4:3.6,5:10,6:18,7:8.3,8:14,9:20,10:25,11:18,12:42},
+11:{1:33,2:30,3:20,4:1.9,5:40,6:32,7:12,8:13,9:33,10:27,11:20,12:15,13:40,14:5.8}};
+function snapOdds(){const o={};Object.entries(SNAP).forEach(([r,h])=>Object.entries(h).forEach(([n,v])=>{o[r+'-'+n]=v}));return o}
+
+/* ---- time + paste helpers (pure) ---- */
+const hk=ms=>new Date(ms+288e5).toISOString().slice(11,16);
+const hkS=ms=>new Date(ms+288e5).toISOString().slice(11,19);
+const raceMs=t=>Date.parse('2026-11-08T'+t+':00+08:00');
+function parseOdds(t){
+  const rm=t.match(/第\s*(\d{1,2})\s*場/);const o={},pl={};
+  const re=/(?:^|\s)(\d{1,2})\s+([^\s\d()]{1,8})\s+(\d{1,2})\s+(\d{3})\s+([^\s\d()]{2,6})(?:\s*\(-?\d+\))?\s+([^\s\d()]{2,6})\s+(\d{1,3}(?:\.\d)?)\s+(\d{1,3}(?:\.\d)?)/g;
+  let m;while((m=re.exec(t))){const v=parseFloat(m[7]),w=parseFloat(m[8]);if(v>1){o[+m[1]]=v;if(w>=1&&w<v)pl[+m[1]]=w}}
+  return {race:rm?+rm[1]:null,odds:o,place:pl};
+}
+function cardJson(odds){
+  const o=odds||snapOdds();
+  return {
+    model:'libby-horsejai-card',
+    venue:'ST',
+    date:'2026-11-08',
+    races:RACES.map(r=>({
+      race:r.n,time:r.time,dist:r.dist,cls:r.cls,
+      runners:r.R.map(x=>{
+        const v=o[r.n+'-'+x[0]];
+        return {no:x[0],name:x[1],jockey:x[2],trainer:x[3],draw:x[4],wt:x[5],odds:v>1?v:null};
+      })
+    }))
+  };
+}
+function parseRegression(obj){
+  if(!obj||typeof obj!=='object'||obj.races==null) throw new Error('JSON 要有 races');
+  const out={};
+  const put=(raceNo,no,p)=>{
+    if(!Number.isFinite(raceNo)||!Number.isFinite(no)||!Number.isFinite(p)) return;
+    (out[raceNo]=out[raceNo]||{})[no]=p;
+  };
+  const fromRunner=(raceNo,h)=>{
+    if(!h||typeof h!=='object'||h.p_top3==null) return;
+    put(raceNo,+(h.no!=null?h.no:h.num),+h.p_top3);
+  };
+  if(Array.isArray(obj.races)){
+    obj.races.forEach(r=>{
+      const raceNo=+(r.race!=null?r.race:r.n);
+      (r.runners||[]).forEach(h=>fromRunner(raceNo,h));
+    });
+  }else{
+    Object.entries(obj.races).forEach(([rn,val])=>{
+      const raceNo=+rn;
+      if(val&&Array.isArray(val.runners)) val.runners.forEach(h=>fromRunner(raceNo,h));
+      else if(val&&typeof val==='object') Object.entries(val).forEach(([no,p])=>{
+        if(typeof p==='number') put(raceNo,+no,p);
+        else if(p&&typeof p==='object'&&p.p_top3!=null) put(raceNo,+no,+p.p_top3);
+      });
+    });
+  }
+  if(!Object.keys(out).length) throw new Error('搵唔到任何 p_top3');
+  return out;
+}
+/*UI*/
+const $=id=>document.getElementById(id);
+const clsL=c=>c?`第${c}班`:'三級賽';
+let state={cfg:{...DEFAULTS},J:{...JOCKEY_PRIOR},user:{},flags:{...FLAGS_DEFAULT},tab:1,reg:{},place:{}};
+try{const o=JSON.parse(localStorage.getItem('stkxin')||'null');if(o)state.user=o.user||{};
+  const s=JSON.parse(localStorage.getItem('stkxin2')||'null');if(s){state.cfg={...DEFAULTS,...s.cfg};state.J={...JOCKEY_PRIOR,...s.J};state.user=s.user||state.user;state.flags={...FLAGS_DEFAULT,...(s.flags||{})};state.reg=s.reg||{}}}catch(e){}
+
+// 之後讀到嘅賠率快照（HKJC 獨贏）
+const PLACE_PRESET={11:{1:6.7,2:6.6,3:5.3,4:1.3,5:13,6:7.9,7:2.7,8:2.2,9:4.6,10:5.7,11:6.1,12:3.9,13:13,14:2.0},10:{1:2.8,2:1.9,3:3.1,4:1.7,5:3.7,6:2.6,7:3.8,8:4.5,9:2.6,10:10,11:5.5,12:15},9:{1:10,2:2.4,3:3.4,4:20,5:2.7,6:1.0,7:10,8:7.6,9:10,10:3.6,11:14,12:3.9,13:16,14:3.7},8:{1:4.3,2:1.7,3:1.8,4:2.2,5:15,6:9.3,7:3.7,8:6.1,9:3.4,10:4.2,11:7.5,12:3.0,13:4.2},7:{1:3.1,2:5.7,3:1.7,4:18,5:2.8,6:15,7:1.0,8:4.5,9:7.5,10:7.1,11:13,12:2.4,13:11,14:14},6:{1:1.9,2:4.9,3:11,4:1.6,5:3.5,6:4.1,7:10,8:8.6,9:18,10:3.4,11:3.1,12:1.9,13:6.0,14:6.3},5:{1:10,2:13,3:5.8,4:4.0,5:4.9,6:3.3,7:3.0,8:1.3,9:14,10:1.6,11:3.3,12:5.0,13:5.4,14:15},4:{1:8.0,2:16,3:1.3,4:6.0,5:11,6:2.1,7:2.8,8:2.7,9:2.2,10:2.0,11:5.5,12:9.1},3:{1:1.9,2:3.8,3:2.1,4:3.6,5:2.3,6:13,7:4.6,8:2.3,9:9.7,10:4.0,11:1.9,12:12},2:{1:1.8,2:4.5,3:6.4,4:12,5:3.3,6:3.3,7:2.0,8:4.9,9:2.1,10:3.4,11:4.5,12:2.8}}; // R2 12:56
+const PRESET={1:{'12:30':{1:27,2:5.3,3:11,4:14,5:3.5,6:60,7:31,8:33,9:13,10:21,11:9.9,12:49,13:27,14:5.3}},
+ 2:{'12:38':{1:5.8,2:15,3:21,4:51,5:8.7,6:9.5,7:6.3,8:11,9:5.9,10:7.8,11:12,12:15},
+  '12:52':{1:4.7,2:15,3:26,4:50,5:9.3,6:11,7:5.7,8:15,9:5.5,10:9.1,11:10,12:17},
+  '12:56':{1:4.8,2:15,3:26,4:50,5:9.4,6:10,7:5.7,8:16,9:5.3,10:9.2,11:11,12:17}},
+ 3:{'13:10':{1:4.4,2:10,3:7.1,4:14,5:7.6,6:44,7:14,8:5.1,9:29,10:10,11:9.1,12:50},
+  '13:15':{1:4.5,2:10,3:7.2,4:15,5:6.8,6:44,7:14,8:5.2,9:29,10:10,11:9.0,12:48},
+  '13:23':{1:4.6,2:11,3:7.2,4:15,5:6.4,6:44,7:14,8:5.5,9:30,10:10,11:8.0,12:44},
+  '13:26':{1:4.6,2:12,3:7.0,4:15,5:6.4,6:47,7:14,8:5.7,9:32,10:11,11:6.6,12:45}},
+ 4:{'13:30':{1:45,2:73,3:2.1,4:25,5:49,6:5.5,7:9.6,8:11,9:6.6,10:17,11:25,12:37},
+  '13:55':{1:42,2:64,3:1.8,4:30,5:42,6:6.3,7:11,8:11,9:7.8,10:18,11:26,12:42}},
+ 11:{'17:17':{1:34,2:27,3:22,4:2.1,5:49,6:35,7:9.3,8:13,9:40,10:27,11:20,12:15,13:52,14:4.8},
+  '17:35':{1:39,2:44,3:28,4:3.5,5:68,6:41,7:2.0,8:13,9:44,10:36,11:29,12:26,13:74,14:8.7},'17:42':{1:37,2:41,3:28,4:3.3,5:65,6:42,7:2.2,8:12,9:44,10:35,11:28,12:24,13:66,14:7.9}},
+ 10:{'17:04':{1:7.8,2:5.5,3:10,4:2.6,5:12,6:20,7:10,8:15,9:20,10:42,11:21,12:56},
+  '17:08':{1:7.7,2:5.5,3:10,4:2.6,5:12,6:20,7:10,8:15,9:19,10:41,11:21,12:55}},
+ 9:{'16:04':{1:25,2:6.9,3:8.8,4:55,5:10,6:2.3,7:32,8:31,9:34,10:14,11:60,12:10,13:56,14:11},
+  '16:29':{1:36,2:7.4,3:9.9,4:70,5:7.2,6:2.2,7:39,8:33,9:41,10:13,11:59,12:13,13:69,14:13}},
+ 8:{'15:55':{1:18,2:3.1,3:4.4,4:6.2,5:75,6:39,7:7.2,8:29,9:10,10:23,11:36,12:21,13:39}},
+ 7:{'15:14':{1:12,2:26,3:3.3,4:101,5:10,6:73,7:3.9,8:24,9:48,10:36,11:73,12:3.6,13:54,14:60},
+  '15:22':{1:11,2:24,3:3.4,4:82,5:9.9,6:65,7:3.9,8:22,9:39,10:34,11:67,12:3.8,13:47,14:57},
+  '15:31':{1:10,2:24,3:3.5,4:79,5:10,6:64,7:3.3,8:21,9:38,10:31,11:63,12:4.7,13:45,14:58}},
+ 6:{'14:47':{1:6.3,2:18,3:52,4:2.2,5:30,6:30,7:37,8:30,9:94,10:20,11:9.9,12:5.7,13:26,14:22},
+  '14:50':{1:6.2,2:18,3:50,4:2.3,5:30,6:28,7:36,8:30,9:87,10:20,11:10,12:5.7,13:25,14:22},
+  '14:51':{1:6.2,2:17,3:49,4:2.4,5:30,6:27,7:35,8:29,9:85,10:19,11:10,12:5.8,13:23,14:22},
+  '14:55':{1:6.2,2:16,3:48,4:2.4,5:29,6:28,7:35,8:29,9:80,10:19,11:9.8,12:5.7,13:22,14:22}},
+ 5:{'14:19':{1:37,2:61,3:23,4:19,5:18,6:8.7,7:7.5,8:6.6,9:56,10:2.6,11:9.2,12:17,13:19,14:66},
+  '14:25':{1:39,2:64,3:24,4:17,5:18,6:9.4,7:8.4,8:5.4,9:59,10:2.6,11:10,12:18,13:20,14:66}}};
+function snapsFor(n){const m=new Map();m.set(SNAP_TIME,{...SNAP[n]});
+  Object.entries(PRESET[n]||{}).forEach(([t,o])=>m.set(t,{...o}));
+  Object.entries(state.user[n]||{}).forEach(([t,o])=>m.set(t,o));
+  return [...m.entries()].sort((a,b)=>a[0]<b[0]?-1:1).map(([t,o])=>({t,o}))}
+function latestOdds(){const o={};RACES.forEach(r=>{const s=snapsFor(r.n),l=s[s.length-1];Object.entries(l.o).forEach(([k,v])=>{o[r.n+'-'+k]=v})});return o}
+function chg(n,num){const s=snapsFor(n);if(s.length<2)return null;const p=s[s.length-2].o[num],c=s[s.length-1].o[num];
+  if(!p||!c)return null;return {p,c,pct:(c/p-1)*100}}
+function chgTxt(n,num){const c=chg(n,num);if(!c||Math.abs(c.pct)<1)return '';
+  const col=c.pct<=-20?'var(--accent)':c.pct>=20?'var(--warn)':'var(--muted)';
+  return `<span class="small num" style="color:${col}">${c.p} → ${c.c}（${c.pct>0?'+':''}${c.pct.toFixed(0)}%）</span>`}
+function save(){try{localStorage.setItem('stkxin2',JSON.stringify({cfg:state.cfg,J:state.J,user:state.user,flags:state.flags,reg:state.reg||{}}))}catch(e){}}
+const f1=x=>x.toFixed(1),pc=x=>(x*100).toFixed(1)+'%';
+
+/* ---- 每場全部投注項目建議 ---- */
+function top3P(P,a){const n=P.length;let s=P[a];
+  for(let b=0;b<n;b++){if(b===a)continue;s+=seqP(P,[b,a]);for(let c=0;c<n;c++){if(c===a||c===b)continue;s+=seqP(P,[b,c,a])}}return s}
+function top4P(P,a){const n=P.length;let tot=0;
+  (function dfs(used,pr,rem,d){if(d===4)return;for(let j=0;j<n;j++){if(used&(1<<j))continue;const q=pr*P[j]/rem;if(j===a){tot+=q;continue}dfs(used|(1<<j),q,rem-P[j],d+1)}})(0,1,1,0);return tot}
+function placeOddsFor(race,r){const pr=(state.place[race.n]&&state.place[race.n][r.num])||(PLACE_PRESET[race.n]&&PLACE_PRESET[race.n][r.num]);
+  if(pr)return {v:pr,est:false};return r.odds?{v:Math.round((1+0.2*(r.odds-1))*10)/10,est:true}:null}
+function raceBets(m,cfg){
+  const t=cfg.tk/100,u=cfg.unit,P=m.top.map(r=>r.p),T=m.top,n=T.length,nm=i=>`${T[i].num} ${T[i].name}`;
+  const nums=a=>a.map(i=>T[i].num).join('、');
+  const dv=p=>p>0?u*(1-t)/p:0;
+  const banker=P[0]>=0.30,out=[];
+  const comb=(arr,k)=>k===0?[[]]:arr.flatMap((x,i)=>comb(arr.slice(i+1),k-1).map(c=>[x,...c]));
+  const pool=(type,combos,hit,desc,tag,note,dmin,dmax)=>out.push({type,combos:combos.length,cost:combos.length*u,hit,desc,tag,note,dmin,dmax});
+  // 獨贏
+  const w=[...T.slice(0,3)].filter(r=>r.odds).sort((a,b)=>b.ev-a.ev)[0]||T[0];
+  const wi=T.indexOf(w);
+  if(w.odds){const f=(w.p*w.odds-1)/(w.odds-1);const stake=f>0?Math.max(10,Math.floor(Math.min(cfg.bank*cfg.cap/100,cfg.bank*cfg.kelly/100*f)/10)*10):0;
+    pool('獨贏',[0],w.p,`${nm(wi)}（賠率 ${w.odds}）`,w.ev>=.1?'主力':w.ev>=0?'細注':'放棄',`按 1/4 凱利注碼 HK$${stake}；模型 EV ${(w.ev*100).toFixed(0)}%`,w.odds*u,w.odds*u);
+    out[out.length-1].cost=stake;out[out.length-1].combos=stake?1:0}
+  else pool('獨贏',[0],w.p,`${nm(wi)}（未有賠率）`,'等賠率','公平賠率 '+f1(w.fair),null,null);
+  // 位置
+  const p3=top3P(P,0);pool('位置',[0],p3,nm(0),'穩陣',`估算派彩只係參考，位置賠率要睇 HKJC`,dv(p3)*0.6,dv(p3)*0.6);
+  if(banker){
+    const qpl=[[0,1],[0,2],[0,3]],qin=[[0,1],[0,2],[0,3]];
+    pool('位置Q',qpl,qplSetHit(P,qpl),`膽 ${nm(0)}／拖 ${nums([1,2,3])}`,'主力','',Math.min(...qpl.map(c=>dv(qplP(P,c[0],c[1])))),Math.max(...qpl.map(c=>dv(qplP(P,c[0],c[1])))));
+    const qC=uniq([0,1].flatMap(a=>[1,2,3].filter(b=>b!==a).map(b=>[Math.min(a,b),Math.max(a,b)])));
+    pool('連贏',qC,qC.reduce((x,c)=>x+qinP(P,c[0],c[1]),0),`膽 ${nums([0,1])}／拖 ${nums([1,2,3])}`,'細注','',Math.min(...qC.map(c=>dv(qinP(P,c[0],c[1])))),Math.max(...qC.map(c=>dv(qinP(P,c[0],c[1])))));
+    const tC=[];[0,1].forEach(a=>[0,1,2].forEach(b=>[0,1,2,3].forEach(c=>{if(a!==b&&a!==c&&b!==c)tC.push([a,b,c])})));
+    const th=tC.reduce((x,c)=>x+seqP(P,c),0);
+    pool('三重彩',tC,th,`頭 ${nums([0,1])}／二 ${nums([0,1,2])}／三 ${nums([0,1,2,3])}`,'彩票','要次序啱，命中率低',Math.min(...tC.map(c=>dv(seqP(P,c)))),Math.max(...tC.map(c=>dv(seqP(P,c)))));
+    const trC=comb([1,2,3,4],2).map(c=>[0,...c]);const tr=unorderedP(P,trC);
+    pool('單T（三T）',trC,tr.p,`膽 ${nm(0)}／拖 ${nums([1,2,3,4])} 揀二`,'穩陣',`唔計次序，比三重彩易中`,dv(tr.p/trC.length),dv(tr.p/trC.length));
+    const qtC=[];[0].forEach(a=>[1,2].forEach(b=>[1,2,3].forEach(c=>[1,2,3,4].forEach(d=>{if(new Set([a,b,c,d]).size===4)qtC.push([a,b,c,d])}))));
+    pool('四重彩',qtC,qtC.reduce((x,c)=>x+seqP(P,c),0),`頭 ${nm(0)}／二 ${nums([1,2])}／三 ${nums([1,2,3])}／四 ${nums([1,2,3,4])}`,'彩票','命中率極低，只當細額彩票',Math.min(...qtC.map(c=>dv(seqP(P,c)))),Math.max(...qtC.map(c=>dv(seqP(P,c)))));
+    const fC=comb([1,2,3,4],3).map(c=>[0,...c]);const f4=unorderedP(P,fC);
+    pool('四連環',fC,f4.p,`膽 ${nm(0)}／拖 ${nums([1,2,3,4])} 揀三`,'細注','唔計次序',dv(f4.p/fC.length),dv(f4.p/fC.length));
+  }else{
+    const c6=comb([0,1,2,3],2);
+    pool('位置Q 互串',c6,qplSetHit(P,c6),`四匹互串：${[0,1,2,3].map(nm).join('、')}`,'穩陣','頭馬唔夠突出，唔使硬揀膽',Math.min(...c6.map(c=>dv(qplP(P,c[0],c[1])))),Math.max(...c6.map(c=>dv(qplP(P,c[0],c[1])))));
+    pool('連贏 互串',c6,c6.reduce((x,c)=>x+qinP(P,c[0],c[1]),0),`四匹互串：${nums([0,1,2,3])}`,'細注','',Math.min(...c6.map(c=>dv(qinP(P,c[0],c[1])))),Math.max(...c6.map(c=>dv(qinP(P,c[0],c[1])))));
+    const t4=comb([0,1,2,3,4],3),tu=unorderedP(P,t4);
+    pool('單T（三T）',t4,tu.p,`五匹揀三互串：${nums([0,1,2,3,4])}`,'穩陣','唔計次序，10 注',dv(tu.p/t4.length),dv(tu.p/t4.length));
+    const f5=comb([0,1,2,3,4],4),fu=unorderedP(P,f5);
+    pool('四連環',f5,fu.p,`五匹揀四互串：${nums([0,1,2,3,4])}`,'細注','唔計次序',dv(fu.p/f5.length),dv(fu.p/f5.length));
+    pool('三重彩／四重彩',[],0,'不建議','放棄','本場冇突出頭馬，次序彩池命中率太低',null,null);
+  }
+  return {out,banker};
+}
+// 星島大票房：每匹馬大額單合計（千元，列表最近 100 筆；可能混有過關票）。只列資金前 5–6 名。
+const BIGMONEY={1:{2:4112,5:3235,14:1520,3:1440,10:1224},2:{6:4167,7:2786,1:2360,5:2270,11:1740,9:1737},3:{11:5637,3:5167,1:4485,8:1828,5:1331,10:1214},4:{6:5958,7:5765,3:5539,10:3512,11:3341,8:1928},5:{10:4408,8:3657,7:1456,11:1096,12:921},6:{4:5600,12:3230,1:2452,11:1733,10:1006},7:{3:6622,7:5881,12:3587,5:2167,1:1626},8:{2:4307,3:3372,4:1821,7:1386,1:850},9:{6:6818,5:2716,2:2546,10:1805,3:1789},10:{4:7896,2:6049,1:3293,3:2824,6:2075},11:{4:13050,7:9901,14:4852,3:4248,8:2690}};
+const RESULTS={10:[8,2,9,4],11:[7,12,4,14],1:[5,2,4,14],2:[8,5,1,7],3:[1,8,5,10],4:[6,4,11,12],5:[10,8,13,14],6:[4,12,13,8],7:[14,10,9,12],8:[7,8,4,10],9:[8,6,3,12]};
+const jk=r=>{const s=JSTAT[r.jock];return r.jock+(s?` <span class="muted">今季${s[0]}勝/${s[1]}出</span>`:'')};
+function moneyHtml(m){
+  const n=m.race.n,bm=BIGMONEY[n],res=RESULTS[n]||null,mrank={};m.top.forEach((r,i)=>mrank[r.num]=i+1);
+  const hit=h=>res?(res.includes(h)?' <span class="pill ok">入頭四</span>':' <span class="pill bad">冇入頭四</span>'):'';
+  let h='';
+  if(bm){const ord=Object.entries(bm).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    h+=ord.map(([k,v],i)=>{const num=+k,r=m.top.find(x=>x.num===num);if(!r)return '';const out=mrank[num]>4;
+      return `<div class="small" style="margin:3px 0">資金 #${i+1}：<b>${num} ${r.name}</b>（騎師 ${jk(r)}；賠率 ${r.odds??'—'}，模型第 ${mrank[num]}）· 大額單 ${v}K ${out?'<span class="pill warn">模型排外嘅資金馬</span>':''}${hit(num)}</div>`}).join('')}
+  const an=m.top.filter(r=>{const po=(PLACE_PRESET[n]||{})[r.num];return r.odds&&r.odds>=8&&po&&po<1+0.12*(r.odds-1)}).map(r=>`<div class="small" style="margin:3px 0"><b>${r.num} ${r.name}</b>（${r.jock}）：獨贏 ${r.odds} 但位置只 ${PLACE_PRESET[n][r.num]}，位置資金偏重 <span class="pill warn">位置賠率異常</span>${hit(r.num)}</div>`).join('');
+  if(!h&&!an)return '';
+  return `<h3 style="margin:18px 0 6px">資金同賠率線索（唔淨係睇熱門）</h3><div class="small muted">大額單數據來自星島大票房，只當線索，唔係買入訊號。已完賽場次有對照賽果。模型排名外但資金前 5 嘅馬，可考慮放入互串／拖腳做保障。</div>`+h+an}
+function runSim(m,shrink){
+  const N=10000,T=m.top,n=T.length;
+  const base=T.map(r=>shrink&&r.pm!=null?0.5*r.p+0.5*r.pm:r.p);
+  const sp=base.reduce((a,b)=>a+b,0),P0=base.map(x=>x/sp);
+  const win=Array(n).fill(0),t3=Array(n).fill(0),t4=Array(n).fill(0),ord={},cold={};
+  for(let k=0;k<N;k++){
+    const pool=P0.map((p,i)=>[i,p]),o=[];
+    while(o.length<4&&pool.length){const tot=pool.reduce((a,x)=>a+x[1],0);let r=Math.random()*tot,j=0;for(;j<pool.length-1;j++){r-=pool[j][1];if(r<=0)break}o.push(pool[j][0]);pool.splice(j,1)}
+    o.forEach((i,pos)=>{if(pos===0)win[i]++;if(pos<3)t3[i]++;t4[i]++});
+    const key=o.map(i=>T[i].num).join('-');ord[key]=(ord[key]||0)+1;
+    const c=o.slice(0,3).filter(i=>T[i].odds&&T[i].odds>=20).length;cold[c]=(cold[c]||0)+1;
+  }
+  const pc1=x=>(100*x/N).toFixed(1)+'%';
+  const rows=T.map((r,i)=>({r,i})).sort((a,b)=>t4[b.i]-t4[a.i]).slice(0,8).map(({r,i})=>`<tr><td class="num">${r.num}</td><td><b>${r.name}</b><br><span class="small muted">${jk(r)}</span></td><td class="r num">${r.odds??'—'}</td><td class="r num">${pc1(win[i])}</td><td class="r num">${pc1(t3[i])}</td><td class="r num">${pc1(t4[i])}</td></tr>`).join('');
+  const top=Object.entries(ord).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>`${k}（${pc1(v)}）`).join('；');
+  const c0=cold[0]||0,c1=cold[1]||0,c2=(cold[2]||0)+(cold[3]||0);
+  return `<div class="tablewrap"><table style="min-width:520px"><thead><tr><th>#</th><th>馬名</th><th class="r">賠率</th><th class="r">贏</th><th class="r">頭 3</th><th class="r">頭 4</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="small" style="margin-top:6px">最常見頭 4 名次序：${top}</div>
+  <div class="small">頭 3 名入面 20 倍以上冷馬：0 隻 ${pc1(c0)}；1 隻 ${pc1(c1)}；2 隻或以上 ${pc1(c2)}</div>
+  <div class="small muted">${shrink?'已將勝率向市場收縮 50%。':'用模型勝率直接模擬。'}模擬只係把勝率重複抽樣，唔係新資訊，亦冇計走位、起步同傷患。</div>`}
+function renderRaceBets(m){
+  const cfg=state.cfg,rb=raceBets(m,cfg),tagc=t=>t==='主力'?'ok':t==='放棄'||t==='等賠率'?'bad':'warn';
+  const rows=rb.out.map(b=>`<tr><td><b>${b.type}</b></td><td class="small">${b.desc}</td><td class="r num">${b.combos?b.combos+'×$'+cfg.unit:'—'}</td><td class="r num">${b.cost?'$'+b.cost:'—'}</td><td class="r num">${b.hit?(b.hit*100).toFixed(1)+'%':'—'}</td><td class="r num">${b.dmin==null?'—':(Math.round(b.dmin)===Math.round(b.dmax)?'$'+Math.round(b.dmin).toLocaleString():'$'+Math.round(b.dmin).toLocaleString()+'–'+Math.round(b.dmax).toLocaleString())}</td><td><span class="pill ${tagc(b.tag)}">${b.tag}</span>${b.note?` <span class="small muted">${b.note}</span>`:''}</td></tr>`).join('');
+  const total=rb.out.reduce((s,b)=>s+(b.tag==='放棄'||b.tag==='等賠率'?0:b.cost),0);
+  const P6=m.top.map(r=>r.p);
+  const lab=x=>x>=1.1?'<span class="pill ok">✅ 買</span>':x>=0.95?'<span class="pill warn">⚠️ 細注</span>':'<span class="pill bad">❌ 唔買</span>';
+  const all=m.top.map((r,i)=>({r,i,p3:top3P(P6,i),p4:top4P(P6,i)}));
+  const keep=all.filter(x=>x.p4>=0.08).slice(0,6),dropped=all.filter(x=>x.p4<0.08);
+  const top6=keep.map((x,k)=>{const {r,p3,p4}=x;const po=placeOddsFor(m.race,r);
+    const vw=r.odds?r.p*r.odds:null,vp=po?p3*po.v:null;
+    return `<tr><td class="num">${k+1}</td><td class="num">${r.num}</td><td><b>${r.name}</b><br><span class="small muted">${jk(r)}</span></td><td class="r num">${r.odds??'—'}</td><td class="r num">${pc(r.p)}</td><td class="r num vcol">${vw==null?'—':vw.toFixed(2)+'x'}</td><td class="vcol">${vw==null?'—':lab(vw)}</td><td class="r num">${po?po.v+(po.est?'估':''):'—'}</td><td class="r num">${pc(p3)}</td><td class="r num vcol">${vp==null?'—':vp.toFixed(2)+'x'}</td><td class="vcol">${vp==null?'—':lab(vp)}</td><td class="r num">${pc(p4)}</td></tr>`}).join('');
+  const top6Html=`<h3 style="margin:18px 0 6px">本場頭 6 名（模型排名）</h3><div class="small muted"><button type="button" class="reset" onclick="document.getElementById('racebets').classList.toggle('showv')" style="margin-right:8px">顯示／收埋 值搏率同買唔買標籤</button>值搏率 = 模型機率 × 賠率，只係參考，唔係買入訊號。1.10x 或以上 ✅ 買；0.95–1.10x ⚠️ 細注；低過 0.95x ❌ 唔買。位置賠率有「估」字係我按獨贏賠率粗估，貼 HKJC 獨贏／位置頁後會換成真賠率。</div><div class="tablewrap"><table style="min-width:760px"><thead><tr><th>名次</th><th>馬號</th><th>馬名</th><th class="r">獨贏</th><th class="r">勝率</th><th class="r vcol">值搏率</th><th class="vcol">獨贏</th><th class="r">位置賠率</th><th class="r">上名率</th><th class="r vcol">值搏率</th><th class="vcol">位置</th><th class="r">頭4名率</th></tr></thead><tbody>${top6}</tbody></table></div>${dropped.length?`<div class="small muted">已剔除（頭4名機會低過 8%）：${dropped.map(x=>x.r.num+' '+x.r.name).join('、')}</div>`:''}`;
+  const P0=m.top.map(r=>r.p);
+  const cold=m.top.map((r,i)=>({r,i,p3:top3P(P0,i)})).filter(x=>x.r.odds&&x.r.odds>=10).sort((x,y)=>y.p3-x.p3).slice(0,2);
+  const coldHtml=cold.length?`<h3 style="margin:18px 0 6px">本場冷馬（賠率 10 倍以上）</h3>`+cold.map(({r,p3})=>{const edge=r.p*r.odds;
+    const v=r.flag==='risk'?'<span class="pill bad">有傷患疑慮，避</span>':edge>=1.15&&p3>=.2?'<span class="pill ok">✅ 有機會，博 HK$'+state.cfg.unit+'（獨贏或位置）</span>':p3>=.2?'<span class="pill warn">⚠️ 有少少機會，位置細注</span>':'<span class="pill bad">❌ 機會細，唔使買</span>';
+    return `<div class="small" style="margin:4px 0"><b>${r.num} ${r.name}</b>（騎師 ${jk(r)}；賠率 ${r.odds}）· 模型勝率 ${pc(r.p)} · 上名率 ${pc(p3)} ${v}${r.reasons.length?'<br><span class="muted">'+r.reasons.slice(0,2).join('；')+'</span>':''}</div>`}).join(''):`<div class="small muted" style="margin-top:14px">本場冇賠率 10 倍以上而有機會嘅冷馬。</div>`;
+  $('racebets').innerHTML=top6Html+coldHtml+moneyHtml(m)+`<h3 style="margin:18px 0 6px">本場投注建議（第${m.race.n}場）</h3>
+  <div class="small muted">${rb.banker?'本場頭馬較突出：用膽拖。':'本場頭馬唔夠突出：改用互串，唔硬揀膽。'}派彩係模型估算（每注 $${cfg.unit}，抽水 ${cfg.tk}%），位置同彩池實際賠率要以 HKJC 為準。</div>
+  <div class="tablewrap"><table style="min-width:640px"><thead><tr><th>項目</th><th>買法</th><th class="r">注數</th><th class="r">成本</th><th class="r">命中率</th><th class="r">預計派彩</th><th>建議</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="small">本場全部建議合計 <b class="num">HK$${total}</b>。唔需要全買，按資金同信心揀；T-2 見到賠率變咗，獨贏要重新睇 EV。</div>
+  <h3 style="margin:18px 0 6px">模擬賽跑</h3>
+  <div class="small"><button type="button" class="reset" id="simbtn">模擬 10,000 場</button> <label style="margin-left:8px"><input type="checkbox" id="simshr"> 勝率向市場收縮 50%</label></div><div id="simout"></div>`;
+  $('simbtn').onclick=()=>{$('simout').innerHTML=runSim(m,$('simshr').checked)};
+}
+
+/* ---- 冷腳精選：賠率 >=10、模型認為被低估 ---- */
+function renderLongshots(models,cfg){
+  const c=[];
+  models.forEach(m=>{const P=m.top.map(r=>r.p);
+    m.top.forEach((r,i)=>{if(r.odds&&r.odds>=10&&r.p>=0.04&&r.ev>0&&r.flag!=='risk'){
+      const p3=top3P(P,i),imp=1/r.odds;
+      c.push({m,r,p3,edge:r.p/imp,k:r.ev})}})});
+  c.sort((a,b)=>b.k-a.k);const pick=c.slice(0,3);
+  const u=cfg.unit;
+  $('lssub').textContent=pick.length?`賠率10倍或以上、模型勝率高過市場隱含 · ${pick.length} 隻`:'暫時冇符合條件';
+  $('longshots').innerHTML=pick.map(({m,r,p3,edge})=>`<article class="pick">
+    <div class="pick-top"><div><div class="race-tag">第${m.race.n}場 ${m.race.time} · ${m.race.dist}米</div>
+    <div class="horse"><span class="no">${r.num}</span>${r.name}</div>
+    <div class="small muted">${r.jock} / ${r.trn} · ${r.draw==null?'—':r.draw+'檔'} · ${r.wt==null?'—':r.wt+'磅'}</div></div>
+    <div class="conf"><div class="big num">${r.odds}</div><div class="lbl">賠率</div></div></div>
+    <div class="kv"><div><small>模型勝率</small><b>${pc(r.p)}</b></div><div><small>市場隱含</small><b>${pc(1/r.odds)}</b></div><div><small>買唔買</small><b>${r.ev>=0.1?'✅ 細注買':'⚠️ 貼價'}</b></div></div>
+    <ul class="reasons">${r.reasons.slice(0,3).map(t=>`<li>${t}</li>`).join('')}</ul>
+    <div class="small">建議細注：<b>獨贏 HK$${u}</b>，或 <b>位置 HK$${u}</b>（模型上名率 ${pc(p3)}）。唔好加注，冷腳命中率低。</div>
+  </article>`).join('');
+  $('lsnote').textContent=`條件：最新賠率 ≥10、模型勝率 ≥4%、EV 大過 0；按 EV 排序取三隻。冷腳 EV 對模型誤差最敏感（賠率越高，勝率差少少 EV 就差好遠），所以只當細注。已扣除有「有傷患疑慮」旗標嘅馬。`;
+}
+function render(){
+  const {cfg,J}=state;const odds=latestOdds();
+  const models=RACES.map(r=>modelRace(r,cfg,J,odds,state.flags,state.reg||{}));
+  const picks=selectPicks(models,cfg),plan=stakePlan(picks,cfg);
+  $('bankLbl').textContent=cfg.bank;
+  const hasOdds=picks.some(x=>x.r.odds);
+  $('picksub').textContent=hasOdds?'已按你輸入嘅賠率重排':'未有賠率，暫按模型信心排序';
+  $('picks').innerHTML=plan.map(({m,r,stake,prov,skip})=>{
+    const evPill=r.ev==null?`<span class="pill warn">等緊賠率</span>`:
+      r.ev>=0.1?`<span class="pill ok">✅ 買（賠率抵）</span>`:
+      r.ev>=0?`<span class="pill warn">⚠️ 細注（賠率貼價）</span>`:`<span class="pill bad">❌ 唔買（賠率太低）</span>`;
+    return `<article class="pick">
+      <div class="pick-top"><div><div class="race-tag">第${m.race.n}場 ${m.race.time} · ${m.race.dist}米 · ${clsL(m.race.cls)}</div>
+      <div class="horse"><span class="no">${r.num}</span>${r.name}</div>
+      <div class="small muted">${r.jock} / ${r.trn} · ${r.draw==null?'—':r.draw+'檔'} · ${r.wt==null?'—':r.wt+'磅'}</div></div>
+      <div class="conf"><div class="big num">${r.conf}</div><div class="lbl">信心分數</div></div></div>
+      <div class="bar" aria-hidden="true"><i style="width:${r.conf}%"></i></div>
+      <div class="kv"><div><small>模型勝率</small><b>${pc(r.p)}</b></div><div><small>公平賠率</small><b>${f1(r.fair)}</b></div><div><small>最低入場賠率</small><b>${f1(r.minOdds)}</b></div></div>
+      <ul class="reasons">${r.reasons.map(t=>`<li>${t}</li>`).join('')}</ul>
+      <div class="oddsrow"><label for="o-${m.race.n}-${r.num}">實際賠率</label>
+        <input type="number" step="0.1" min="1" inputmode="decimal" id="o-${m.race.n}-${r.num}" data-k="${m.race.n}-${r.num}" value="${r.odds??''}" placeholder="例 5.6">
+        ${chgTxt(m.race.n,r.num)}${evPill}
+        <div class="stake"><small class="muted">${skip?'不建議落注':prov?'暫定注碼':'建議注碼'}</small><br><b class="num">HK$${stake}</b></div></div>
+    </article>`}).join('');
+  const total=plan.reduce((s,x)=>s+x.stake,0),worst=total;
+  const evSum=plan.filter(x=>x.r.odds).reduce((s,x)=>s+x.stake*x.r.ev,0);
+  $('plan').innerHTML=`
+    <div class="kv"><div><small>總投注</small><b>HK$${total}</b></div><div><small>全部落空最多輸</small><b>HK$${worst}</b></div><div><small>餘下現金</small><b>HK$${cfg.bank-total}</b></div></div>
+    <div class="small">${hasOdds?`按你輸入嘅賠率，模型預期盈虧 <b class="num" style="color:var(--${evSum>=0?'accent':'bad'})">${evSum>=0?'+':''}HK$${evSum.toFixed(0)}</b>（只計有賠率嗰幾注，係模型自己嘅估算）。`:'未輸入賠率，現時注碼係暫定嘅保守分配。輸入賠率後會改用 1/4 凱利，並將無價值嘅馬扣到 HK$0。'}</div>
+    <ul class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px">
+      <li>總注碼上限 ${cfg.expo}%，單注上限 ${cfg.cap}%，凱利比例 ${cfg.kelly}%，全部以 HK$10 為單位。</li>
+      <li>賠率低過「最低入場賠率」就唔好買，即使信心高都係。長期靠價錢而唔係靠揀中。</li>
+      <li>最後決定喺 T-2：按最新賠率睇返，變成「❌ 唔買」或者賠率低過「最低入場賠率」就放棄。臨場退出或換騎要重新加快照。</li>
+      <li>以 HK$${cfg.bank} 靠賽馬維生唔現實：期望值為負嘅遊戲，注碼再細心都只係減慢輸錢速度。只用輸得起嘅錢。</li></ul>`;
+  renderLongshots(models,cfg);
+  const ex=buildExotics(models,cfg);
+  $('exsub').textContent=`未開跑場次 · 合計 HK$${ex.cost}／預算 HK$${cfg.exBudget}`;
+  $('exotics').innerHTML=ex.list.map(e=>`<article class="pick">
+    <div><div class="race-tag">第${e.m.race.n}場 ${e.m.race.time} · ${e.m.race.dist}米</div><h3>${e.type}</h3></div>
+    <div class="small">${e.desc}</div>
+    <div class="kv"><div><small>組合 × 單位</small><b>${e.combos.length}×$${cfg.unit}</b></div><div><small>成本</small><b>HK$${e.cost}</b></div><div><small>命中率</small><b>${(e.hit*100).toFixed(1)}%</b></div></div>
+    <div class="kv" style="grid-template-columns:1fr 1fr"><div><small>預計派彩（每注最低）</small><b>HK$${Math.round(e.dMin).toLocaleString()}</b></div><div><small>預計派彩（每注最高）</small><b>HK$${Math.round(e.dMax).toLocaleString()}</b></div></div>
+    ${e.alt?`<div class="small muted">${e.alt}</div>`:''}
+  </article>`).join('');
+  $('exnote').innerHTML=`預計派彩 = 每注單位 ×（1 − 抽水 ${cfg.tk}%）÷ 該組合模型命中率，即係「如果市場定價同模型一致」嘅派彩，實際以 HKJC 賠率為準。抽水比率係假設值，我未核實，可喺模型設定調整。如果市場定價同模型一致，長期預期仍然係輸 ${cfg.tk}%，呢啲玩法係用細命中率博大派彩，穩陣嘅做法係少注、揀高集中度場次。三重彩同四重彩要跑出確實次序，命中率低，當細額彩票睇。`;
+  renderTabs(models);
+  document.querySelectorAll('input[data-k]').forEach(el=>el.addEventListener('change',onOdds));
+}
+function onOdds(e){const [r,n]=e.target.dataset.k.split('-').map(Number),v=parseFloat(e.target.value);
+  const sn=snapsFor(r),last=sn[sn.length-1],o={...last.o};
+  if(v>1)o[n]=v;else delete o[n];
+  (state.user[r]=state.user[r]||{})[last.t]=o;save();render()}
+function renderTabs(models){
+  $('tabs').innerHTML=RACES.map(r=>`<button class="tab" role="tab" aria-selected="${r.n===state.tab}" data-t="${r.n}">R${r.n} ${r.time}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{state.tab=+b.dataset.t;render()}));
+  const m=models[state.tab-1],race=m.race,snaps=snapsFor(race.n),shown=snaps.slice(-4),last=shown[shown.length-1];
+  const rows=[...m.rows].sort((a,b)=>b.p-a.p);
+  const showReg=!!m.hasReg;
+  $('snappanel').innerHTML=`<div class="kv" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+    <div><small>第${race.n}場 開跑 ${race.time}</small><b class="num" id="cdsel">—</b></div>
+    <div><small>T-6 睇賠率走勢</small><b class="num">${hk(raceMs(race.time)-360000)}</b></div>
+    <div><small>T-2 落注決定</small><b class="num">${hk(raceMs(race.time)-120000)}</b></div>
+    <div><small>已存快照</small><b class="num">${snaps.map(x=>x.t).join(' ')}</b></div></div>
+    <div class="small muted">做法：T-6 同 T-2 各貼一次 HKJC 賠率頁（全選複製），或者叫我讀。每次會加一個快照，表入面睇每匹馬升跌。</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start">
+      <textarea id="pastebox" rows="3" placeholder="喺 bet.hkjc.com 獨贏頁全選複製，貼喺度" style="flex:1 1 260px;min-width:0;font:inherit;font-family:var(--f-mono);font-size:12px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px"></textarea>
+      <div style="display:flex;flex-direction:column;gap:6px"><label class="small muted" for="snapt">快照時間</label>
+      <input type="text" id="snapt" value="${hk(Date.now())}" style="width:84px">
+      <button class="reset" id="addsnap" type="button">加入快照</button>
+      <button class="reset" id="copysnap" type="button">複製上次</button>
+      <button class="reset" id="askc" type="button">叫 Claude 更新</button></div></div>
+    <div class="small" id="snapmsg" aria-live="polite"></div>`;
+  $('addsnap').addEventListener('click',()=>{
+    const p=parseOdds($('pastebox').value),n=Object.keys(p.odds).length,t=($('snapt').value||'').trim();
+    if(!/^\d\d:\d\d$/.test(t)){$('snapmsg').textContent='時間格式要係 HH:MM，例如 12:24。';return}
+    if(n<5){$('snapmsg').textContent='讀唔到足夠賠率。請喺 HKJC 獨贏／位置頁全選複製再貼上。';return}
+    const r=p.race||state.tab;(state.user[r]=state.user[r]||{})[t]=p.odds;if(Object.keys(p.place||{}).length)state.place[r]={...p.place};save();state.tab=r;render();
+    $('snapmsg').textContent=`已加入第${r}場 ${t} 快照，共 ${n} 匹馬。`});
+  $('copysnap').addEventListener('click',()=>{const t=($('snapt').value||'').trim();
+    if(!/^\d\d:\d\d$/.test(t))return;const l=snaps[snaps.length-1];(state.user[race.n]=state.user[race.n]||{})[t]={...l.o};save();render()});
+  $('askc').addEventListener('click',()=>{
+    const nx=raceMs(race.time)>Date.now()?race:(RACES.find(r=>raceMs(r.time)>Date.now())||race);
+    const txt=`更新第${nx.n}場賠率：用瀏覽器讀 HKJC 獨贏賠率，加入 ${hk(Date.now())} 快照，重新發佈並話我知邊隻變動最大、T-2 應否落注。`;
+    const msg=$('snapmsg');
+    const done=()=>{msg.textContent='已複製指令，貼去同 Claude 嘅對話按送出，佢會讀 HKJC 並重新發佈（刷新本頁睇新版）。'};
+    const fb=()=>{msg.textContent='請手動複製並貼去對話：'+txt};
+    try{navigator.clipboard.writeText(txt).then(done,fb)}catch(e){fb()}});
+  $('racetable').innerHTML=`<thead><tr><th>#</th><th>馬名</th><th>騎師 / 練馬師</th><th class="r">檔</th><th class="r">磅</th><th class="r">狀態分</th><th class="r">專家</th><th>模型勝率</th>`+(showReg?`<th class="r">迴歸三甲</th>`:'')+`<th class="r">公平賠率</th>`+
+    shown.slice(0,-1).map(x=>`<th class="r">${x.t}</th>`).join('')+`<th>最新 ${last.t}</th><th>變動</th><th>旗標</th><th class="r">買唔買</th></tr></thead><tbody>`+
+  rows.map((r,i)=>{const c=chg(race.n,r.num);
+    const pill=!c||Math.abs(c.pct)<1?'<span class="muted">—</span>':c.pct<=-20?`<span class="pill ok">▼ ${c.pct.toFixed(0)}%</span>`:c.pct>=20?`<span class="pill warn">▲ +${c.pct.toFixed(0)}%</span>`:`<span class="num small muted">${c.pct>0?'▲ +':'▼ '}${c.pct.toFixed(0)}%</span>`;
+    return `<tr class="${i===0?'top':''}"><td class="num">${r.num}</td><td><b>${r.name}</b></td><td class="small">${r.jock} / ${r.trn}</td>
+    <td class="r num">${r.draw??'—'}</td><td class="r num">${r.wt??'—'}</td><td class="r num">${r.score??'—'}</td>
+    <td class="r num small">${r.cnt}/5 · ${r.panel}</td>
+    <td><div class="probbar"><div class="bar"><i style="width:${Math.min(100,r.p*250)}%"></i></div><span class="num">${pc(r.p)}</span></div></td>
+    ${showReg?`<td class="r num">${r.pTop3==null?'—':(r.pTop3*100).toFixed(1)+'%'}</td>`:''}
+    <td class="r num">${f1(r.fair)}</td>
+    ${shown.slice(0,-1).map(x=>`<td class="r num muted">${x.o[r.num]??'—'}</td>`).join('')}
+    <td><input type="number" step="0.1" min="1" inputmode="decimal" aria-label="${r.name} 賠率" data-k="${race.n}-${r.num}" value="${r.odds??''}"></td>
+    <td>${pill}</td>
+    <td><select class="flagsel" aria-label="${r.name} 狀態旗標" data-f="${race.n}-${r.num}">${Object.entries(FLAGS).map(([k,v])=>`<option value="${k}"${r.flag===k?' selected':''}>${v[0]}</option>`).join('')}</select></td>
+    <td class="r num" style="color:${r.ev==null?'var(--muted)':r.ev>=0?'var(--accent)':'var(--bad)'}">${r.ev==null?'—':r.ev>=0.1?'✅買':r.ev>=0?'⚠️細注':'❌唔買'}</td></tr>`}).join('')+'</tbody>';
+  $('racetable').querySelectorAll('input[data-k]').forEach(el=>el.addEventListener('change',onOdds));
+  $('racetable').querySelectorAll('select[data-f]').forEach(el=>el.addEventListener('change',e=>{state.flags[e.target.dataset.f]=e.target.value;save();render()}));
+  const matched=rows.some(r=>r.pTop3!=null);
+  const regNote=!showReg?'':!matched?' 迴歸檔有呢場，但馬號對唔上。':(+state.cfg.bReg?` 已載入迴歸三甲，權重 ${state.cfg.bReg}，標準分已加入效用。`:' 已載入迴歸三甲（權重 0，未影響勝率）。');
+  $('racenote').textContent=`第${race.n}場 ${race.dist}米 ${clsL(race.cls)}。專家欄：on.cc 五位貼士入選人數 · HKDN 面板票數。賠率下降 20% 或以上標綠（資金流入），上升 20% 或以上標橙。${m.full?'本場賠率齊全，已融合市場賠率。':''}${regNote}`;
+  renderRaceBets(m);
+  tick();
+}
+function tick(){
+  const now=Date.now();
+  const ns=RACES.filter(r=>raceMs(r.time)<=now).length;
+  if(window.__ns!==undefined&&window.__ns!==ns){window.__ns=ns;render();return}
+  window.__ns=ns;
+  const nx=RACES.find(r=>raceMs(r.time)>now);
+  const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+  if($('nextbox')){
+    $('nextbox').innerHTML=nx?`<div class="kv" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+      <div><small>香港時間</small><b class="num">${hkS(now)}</b></div>
+      <div><small>下一場 R${nx.n} 開跑 ${nx.time}</small><b class="num">${fmt(raceMs(nx.time)-now)}</b></div>
+      <div><small>距離 T-6（${hk(raceMs(nx.time)-360000)}）</small><b class="num">${now>=raceMs(nx.time)-360000?'已到':fmt(raceMs(nx.time)-360000-now)}</b></div>
+      <div><small>距離 T-2（${hk(raceMs(nx.time)-120000)}）</small><b class="num">${now>=raceMs(nx.time)-120000?'落注窗口':fmt(raceMs(nx.time)-120000-now)}</b></div></div>`:'<div class="small muted">今日賽事已完。</div>';
+  }
+  if($('timetable'))$('timetable').innerHTML='<thead><tr><th>場次</th><th class="r">開跑</th><th class="r">T-6 睇走勢</th><th class="r">T-2 落注</th><th>狀態</th></tr></thead><tbody>'+RACES.map(r=>{
+    const t=raceMs(r.time),st=now>=t?'<span class="muted">已開跑</span>':now>=t-120000?'<span class="pill ok">落注窗口</span>':now>=t-360000?'<span class="pill warn">睇賠率走勢</span>':'<span class="muted">等候</span>';
+    return `<tr><td class="num">R${r.n}</td><td class="r num">${r.time}</td><td class="r num">${hk(t-360000)}</td><td class="r num">${hk(t-120000)}</td><td>${st}</td></tr>`}).join('')+'</tbody>';
+  if($('cdsel')){const r=RACES[state.tab-1],t=raceMs(r.time);$('cdsel').textContent=now>=t?'已開跑':fmt(t-now)}
+}
+setInterval(tick,1000);
+const CTL=[['temp','勝率收斂（越低越保守）',.4,1.2,.05],['bCons','專家共識權重',0,1.5,.05],['bForm','狀態分權重',0,1.5,.05],['bDraw','檔位權重（用今日真實檔位統計）',0,2,.05],['bTrn','練馬師權重（今季勝出率）',0,1,.05],['bWt','負磅權重',0,.6,.05],['bMkt','市場融合權重',0,1,.05],['bMoney','大額資金權重（星島大票房）',0,1,.05],['bReg','迴歸三甲權重',0,1.5,.05],
+ ['nPicks','單式精選匹數',4,6,1],['exBudget','連串彩池預算 (HK$)',100,800,50],['unit','每注單位 (HK$)',10,50,10],['tk','假設抽水 %',10,30,.5],['bank','資金 (HK$)',200,5000,50],['expo','總注碼上限 %',20,100,5],['kelly','凱利比例 %',5,50,5],['cap','單注上限 %',5,40,5]];
+function buildControls(){
+  $('controls').innerHTML=CTL.map(([k,l,mn,mx,st])=>`<div class="ctl"><div class="row"><label for="c-${k}">${l}</label><span class="num" id="v-${k}">${state.cfg[k]}</span></div><input type="range" id="c-${k}" min="${mn}" max="${mx}" step="${st}" value="${state.cfg[k]}"></div>`).join('');
+  CTL.forEach(([k])=>$('c-'+k).addEventListener('input',e=>{state.cfg[k]=parseFloat(e.target.value);$('v-'+k).textContent=state.cfg[k];save();render()}));
+  const js=[...new Set(RACES.flatMap(r=>r.R.map(x=>x[2])))].sort();
+  $('jgrid').innerHTML=js.map(j=>`<label>${j}<input type="number" step="0.05" min="-1" max="1" id="j-${j}" value="${state.J[j]||0}"></label>`).join('');
+  js.forEach(j=>$('j-'+j).addEventListener('change',e=>{state.J[j]=parseFloat(e.target.value)||0;save();render()}));
+}
+$('reset').addEventListener('click',()=>{
+  const reg=state.reg||{};
+  state={cfg:{...DEFAULTS},J:{...JOCKEY_PRIOR},user:{},flags:{...FLAGS_DEFAULT},tab:state.tab,reg};
+  save();buildControls();render();
+});
+
+
+/* ---- 賽後檢討（每日一份，之後賽馬日照格式加落 REVIEWS） ---- */
+const REVIEWS=[{date:'2026-11-08',venue:'沙田',note:'HK$1000 角色扮演，11 場。模型貼士 = 每場 T-2 最後一個賠率快照嘅輸出。',
+ // [場次, 模型頭四, 實際頭四, 贏馬喺模型排第幾, 模型頭名勝率%, 頭名賠率, 贏馬官方獨贏派彩(每$10)或null, 位置Q中?, 單T中?, 贏馬最後快照賠率]
+ rows:[[1,[2,5,14,3],[5,2,4,14],2,29,5.3,null,1,1,3.5],[2,[1,7,9,5],[8,5,1,7],11,35,4.8,null,1,0,16],[3,[1,5,3,2],[1,8,5,10],1,33,4.6,null,1,0,4.6],[4,[3,6,8,10],[6,4,11,12],2,64,1.8,null,0,0,6.3],[5,[10,6,8,7],[10,8,13,14],1,50,2.6,null,1,1,2.6],[6,[1,4,12,11],[4,12,13,8],2,25,6.2,null,1,0,2.4],[7,[3,7,12,5],[14,10,9,12],14,32,3.5,null,0,0,58],[8,[2,3,4,7],[7,8,4,10],4,34,3.1,null,0,0,7.2],[9,[6,10,5,2],[8,6,3,12],10,61,2.2,null,0,0,33],[10,[4,2,1,3],[8,2,9,4],8,39,2.6,190.5,0,0,15],[11,[4,14,7,8],[7,12,4,14],3,41,3.3,58.5,1,0,2.2]],
+ lessons:[
+  ['成績','模型頭名贏 2/11（R3、R5），頭名入頭三 6/11。位置Q 膽拖/互串 中 6/11（R1、2、3、5、6、11），單T 只中 2/11（R1、R5）。冇逐場實際派彩對數，所以唔報全日盈虧。'],
+  ['過度自信','模型畀 61–64% 嘅大熱（R4 @1.8、R9 @2.2）兩場都食白果：R4 頭名第 2 都未入，R9 贏咗嘅係 8 號 $33。以後頭名勝率 ≥55% 當 45% 計，唔好單靠一隻做膽，改互串。'],
+  ['冷馬好多','11 場有 4 場贏馬 ≥ $16（R2 $16、R7 $58、R9 $33、R10 $19）。模型排名 R2 第 11、R7 第 14、R9 第 10、R10 第 8。呢類賽事賽前線索好弱：大額資金頭 2 名回測約 8/16 入頭四（同擲銀仔差唔多），位置飛數異常 1/3。只買獨贏熱門長期會輸。'],
+  ['單T／四重彩','單T 2/11，四重彩全日冇中，當彩票。位置Q 係勝率最穩嘅玩法，但期望值仍然係負。'],
+  ['T-8 賠率唔等於收盤','R11 美麗星晨 17:17–17:35 由 9.3 衝落 2.0（星島大票房獨贏約 75 萬），17:42 彈到 2.2，收盤 $5.85，最後贏馬。方向啱，但 T-6 見到嘅低賠率唔等於最後賠率，睇資金排名多過賠率水平。只係 1 場，唔能當規律。'],
+  ['玩法紀律','贏錢日預先定止賺線（例如 +2000 即收工），輸錢日唔追。最後兩場我都建議 skip 或最多 $30 位置Q。'],
+  ['下次做法','1) 每場記錄 T-6、T-2 快照同貼士；2) 賽後即讀官方派彩，填入呢頁；3) 頭名勝率 ≥55% 改互串；4) 單T／四重彩唔食；5) 資金只作線索，唔加大注。']
+ ]}];
+function renderReview(){
+  const box=$('reviewbox');if(!box)return;
+  box.innerHTML=REVIEWS.map(d=>{
+    const hits=d.rows.filter(r=>r[2][0]===r[1][0]).length,top3=d.rows.filter(r=>r[2].slice(0,3).includes(r[1][0])).length,q=d.rows.filter(r=>r[7]).length,t=d.rows.filter(r=>r[8]).length,N=d.rows.length;
+    const body=d.rows.map(r=>`<tr><td>R${r[0]}</td><td>${r[1].join('-')}</td><td><b>${r[2].join('-')}</b></td><td class="r">${r[3]}</td><td class="r">${r[4]}%@${r[5]}</td><td class="r">$${(r[6]?r[6]/10:r[9])}</td><td>${r[7]?'✅':'❌'}</td><td>${r[8]?'✅':'❌'}</td></tr>`).join('');
+    return `<details open><summary><b>${d.date} ${d.venue}</b> <span class="muted small">頭名贏 ${hits}/${N}｜頭名入頭三 ${top3}/${N}｜位置Q ${q}/${N}｜單T ${t}/${N}</span></summary>
+    <p class="small muted">${d.note}</p>
+    <div class="tablewrap"><table style="min-width:560px"><thead><tr><th>場</th><th>模型頭四</th><th>實際頭四</th><th class="r">贏馬模型排名</th><th class="r">模型頭名</th><th class="r">贏馬賠率</th><th>位置Q</th><th>單T</th></tr></thead><tbody>${body}</tbody></table></div>
+    <div class="small muted" style="margin-top:6px">贏馬賠率：R10、R11 係官方獨贏派彩，其餘係 T-2 最後快照賠率。</div>
+    <h3 style="margin:16px 0 6px">反思重點</h3>
+    ${d.lessons.map(l=>`<p style="margin:6px 0"><b>${l[0]}：</b>${l[1]}</p>`).join('')}</details>`}).join('');
+}
+renderReview();
+
+/* ---- 主選單分頁 ---- */
+const PANES=[['race','逐場'],['picks','精選'],['pool','彩池'],['review','檢討'],['set','設定']];
+function setPane(p,fromHash){
+  if(!PANES.some(x=>x[0]===p))p='race';
+  document.querySelectorAll('[data-pane]').forEach(el=>{el.hidden=el.dataset.pane!==p});
+  $('mainnav').innerHTML=PANES.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${k===p}" data-p="${k}">${l}</button>`).join('');
+  $('mainnav').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{setPane(b.dataset.p);window.scrollTo(0,0)}));
+  if(!fromHash){try{history.replaceState(null,'','#'+p)}catch(e){}}
+}
+window.addEventListener('hashchange',()=>setPane((location.hash||'').slice(1),true));
+{const nx=RACES.find(r=>raceMs(r.time)>Date.now());if(nx)state.tab=nx.n}
+buildControls();render();
+function loadRegressionText(text){
+  state.reg=parseRegression(JSON.parse(text));
+  save();
+  $('regmsg').textContent='已載入迴歸三甲：'+Object.keys(state.reg).length+' 場。調高「迴歸三甲權重」先會影響勝率。';
+  render();
+}
+$('exportcard').addEventListener('click',()=>{
+  const text=JSON.stringify(cardJson(latestOdds()),null,2);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+  a.download='libby-horsejai-card.json';
+  a.click();
+  $('regmsg').textContent='已下載 libby-horsejai-card.json（馬場 ST，賠率用最新快照）。';
+});
+$('regfile').addEventListener('change',()=>{
+  const f=$('regfile').files&&$('regfile').files[0];
+  if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{try{loadRegressionText(String(rd.result))}catch(err){$('regmsg').textContent='讀唔到呢份 JSON：'+(err&&err.message||err)}};
+  rd.readAsText(f);
+});
+if(state.reg&&Object.keys(state.reg).length){
+  $('regmsg').textContent='已還原上次載入嘅迴歸三甲：'+Object.keys(state.reg).length+' 場。';
+}
+setPane((location.hash||'').slice(1)||'race',true);
+</script>

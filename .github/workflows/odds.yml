@@ -1,0 +1,62 @@
+name: auto-update-odds
+# 賽日一次開跑，內部每 2 分鐘讀（開跑前 3 分鐘至開跑後改每 10 秒讀大票房）馬會賠率／賽果／東網貼士／星島大額注單，直到最後一場有賽果（最遲 HKT 23:45）。
+# （GitHub 嘅 */5 排程唔可靠，之前成日唔觸發；改用長跑 job + 每小時一次嘅排程作後備）
+on:
+  schedule:
+    - cron: '17 2-13 * * 0,3,6'   # 後備：GitHub 排程成日漏，所以每小時開幾次；已有 job 行緊就會排隊唔重覆
+    - cron: '2 2-13 * * 0,3,6'
+    - cron: '32 2-13 * * 0,3,6'
+    - cron: '47 2-13 * * 0,3,6'
+  workflow_dispatch:
+  push:
+    paths: ['.kick']   # 排程漏觸發時，改 .kick 就可以即刻起 loop
+concurrency:
+  group: odds-fast
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  odds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/st1114-odds-tipsidx
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 輪詢到 HKT 23:45
+        run: |
+          git config user.name "odds-bot"
+          git config user.email "odds-bot@users.noreply.github.com"
+          START=$(date +%s)
+          while true; do
+            if [ $(( $(date +%s) - START )) -gt 20400 ]; then echo '跑滿 5h40m，正常結束（下個排程會接力）'; break; fi
+            NOW=$(TZ=Asia/Hong_Kong date +%H%M)
+            if [ "$NOW" -ge 2345 ] || [ "$NOW" -lt 1000 ]; then echo "out of window ($NOW), stop"; break; fi
+            # 最後一場有賽果就收工
+            if node -e "const h=require('fs').readFileSync('index.html','utf8');const s=h.indexOf('/*ODDS_START*/'),e=h.indexOf('/*ODDS_END*/');const d=new Function(h.slice(s+14,e)+';return RESULTS')();const n=(h.match(/\\n\\{n:\\d+,time:/g)||[]).length;process.exit(n&&Object.values(d).filter(a=>a&&a.length>=4).length>=n?0:1)"; then echo "全部賽事完咗，停"; break; fi
+            MODE=$(node scripts/is_fast.mjs || echo 120)
+            if [ "$MODE" = "F" ]; then
+              # T-3…開跑後：每 10 秒讀大票房＋同步馬會開跑時間
+              T0=$(date +%s)
+              FAST=1 node scripts/sync_times.mjs || true
+              FAST=1 node scripts/fetch_livebet.mjs || true
+            else
+            D=$(TZ=Asia/Hong_Kong date +%F)
+            node scripts/update_odds.mjs --date "$D" --venue ST || node scripts/update_odds.mjs --date "$D" --venue HV || node scripts/update_odds_oncc.mjs || true
+            node scripts/fetch_tips.mjs || true
+            node scripts/fetch_livebet.mjs || true
+            node scripts/fetch_japan.mjs || true
+            fi
+            if [ -n "$(git status --porcelain)" ]; then
+              git add -A
+              git commit -qm "auto: odds $(TZ=Asia/Hong_Kong date +%H:%M)"
+              git pull --rebase -q origin claude/st1114-odds-tipsidx || git rebase --abort
+              git push -q origin HEAD:claude/st1114-odds-tipsidx || echo "push failed, retry next loop"
+            else
+              git pull --rebase -q origin claude/st1114-odds-tipsidx || true
+            fi
+            if [ "$MODE" = "F" ]; then EL=$(( $(date +%s) - T0 )); [ "$EL" -lt 10 ] && sleep $(( 10 - EL )); true; elif [ "$MODE" -ge 15 ] 2>/dev/null; then sleep "$MODE"; else sleep 120; fi
+          done

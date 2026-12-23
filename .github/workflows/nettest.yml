@@ -1,0 +1,19 @@
+name: nettest
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/st1114-odds-tipsidx
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/nettest.mjs
+      - run: |
+          git config user.name "odds-bot"; git config user.email "odds-bot@users.noreply.github.com"
+          git add -f data/nettest.txt data/samples; git commit -qm "nettest result" || exit 0
+          git pull --rebase -q origin claude/st1114-odds-tipsidx; git push -q origin HEAD:claude/st1114-odds-tipsidx
