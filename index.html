@@ -1152,7 +1152,7 @@ function aiHtml(m){
     <li>唔買：${[...ex].sort((a,b)=>a-b).join('、')||'冇'}（唔入主力同腳）</li></ul>
     <div class="small muted">每隻馬只會喺主力、腳、唔買其中一欄出現；下面各表同呢度一致。</div></div>`);
   if(jkH.length)L.push(`<div style="margin-top:6px;background:var(--warn-soft);border-radius:8px;padding:8px 10px"><b>👑 騎師王馬匹（要留意）</b><ul style="margin:4px 0;padding-left:18px">${jkH.map(x=>{const v=x.r.today;return `<li><b>${nm(x)}</b>：${x.r.jock} 今日 ${v.w}冠${v.s}亞${v.t}季（${v.pts} 分）・獨贏 ${x.r.odds??'—'}・上名率 ${pc(x.p3)}・${core.includes(x)?'已入主力':'做腳'}</li>`}).join('')}</ul></div>`);
-  const resLine=res?(()=>{const t3=res.slice(0,3),h=core.filter(x=>t3.includes(x.r.num)).length;return `<div class="small" style="margin-top:6px"><b>賽後對照：</b>頭 3 名 ${t3.join('-')}，主力入咗 ${h} 隻${h>=2?'，位置Q 有中':'，位置Q 落空'}。${jkH.length?'👑 騎師王坐騎：'+jkH.map(x=>'#'+x.r.num+'（'+x.r.jock+'）'+(res.indexOf(x.r.num)>=0?'跑第 '+(res.indexOf(x.r.num)+1):'未入頭 4')).join('、')+'（逐場記錄，用嚟驗證）':''}</div>`})():'';
+  const resLineF=()=>res?(()=>{const t3=res.slice(0,3),h=core.filter(x=>t3.includes(x.r.num)).length,t4=res.slice(0,4),qOK=!!(typeof qB!=='undefined'&&qB&&t3.includes(qB.x.r.num)&&qLegs.some(c=>t3.includes(c.x.r.num))),sOK=!!(st&&st.sbs&&st.sbs.every(x=>t4.includes(x.r.num))&&st.dg.filter(x=>t4.includes(x.r.num)).length>=2);return `<div class="small" style="margin-top:6px"><b>賽後對照：</b>頭 3 名 ${t3.join('-')}，主力入咗 ${h} 隻。按實際落注：位置Q（膽 ${qB?qB.x.r.num:'-'}）${qOK?'✅ 有中':'❌ 落空'}；四連環（頭 4 名 ${t4.join('-')}）${sOK?'✅ 有中':'❌ 落空'}。${jkH.length?'👑 騎師王坐騎：'+jkH.map(x=>'#'+x.r.num+'（'+x.r.jock+'）'+(res.indexOf(x.r.num)>=0?'跑第 '+(res.indexOf(x.r.num)+1):'未入頭 4')).join('、')+'（逐場記錄，用嚟驗證）':''}</div>`})():'';
   const verdict=skip?'<span class="pill bad">skip／最細注</span>':strong?'<span class="pill ok">膽拖</span>':'<span class="pill warn">互串</span>';
   const mins=t=>{const m=/^(\d\d):(\d\d)$/.exec(t||'');return m?+m[1]*60+ +m[2]:null};
   const lt=mins(last&&last.t),rt=mins(race.time);
@@ -1297,7 +1297,7 @@ function aiHtml(m){
   return `<div class="plan" style="gap:4px;border-color:var(--accent)" id="${tid}"><h3 style="margin:0">投注建議 ${hdr}</h3>
     <div class="rtabs" style="display:flex;gap:6px;margin:8px 0 4px">${[['a','建議'],['b','💰 票房＋飛數'],['d','資料']].map(([k,t],ix)=>`<button type="button" class="rtbtn" data-k="${k}" onclick="rtSel('${tid}','${k}')" style="flex:1;padding:12px 2px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:${ix?'var(--surface)':'var(--accent)'};color:${ix?'var(--ink)':'var(--accent-ink)'};font-weight:700">${t}</button>`).join('')}</div>
     ${pane('a',dec2)}${pane('b',moneyTab)}
-    ${pane('d',restL.join('')+`<div class="small muted" style="margin-top:4px">過往結論：近績分最高、上仗受阻經 900 場回測冇額外資訊；大票房第 1 多數只反映大熱；模型用公開資料未贏過市場。有紀律嘅揀法，唔係穩賺。</div><!--KEYSLOT-->`)}${resLine}</div>`;
+    ${pane('d',restL.join('')+`<div class="small muted" style="margin-top:4px">過往結論：近績分最高、上仗受阻經 900 場回測冇額外資訊；大票房第 1 多數只反映大熱；模型用公開資料未贏過市場。有紀律嘅揀法，唔係穩賺。</div><!--KEYSLOT-->`)}${resLineF()}</div>`;
 }
 /* ---- 本場重點：最佳做膽 + 冷馬候選 ---- */
 function keyHtml(m,onlyInc){
