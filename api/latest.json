@@ -2,7 +2,7 @@
  "app": "libby-horsejai",
  "date": "2026-12-26",
  "venue": "ST",
- "generated_at": "2026-12-26T09:15:56.012Z",
+ "generated_at": "2026-12-26T09:18:02.269Z",
  "note": "模型勝率以市場賠率為底，900 場回測未證明贏到市場。只供參考，唔係投注建議。",
  "races": [
   {
@@ -16,7 +16,7 @@
     "why": "由最新賠率快照嘅模型組合產生，未經人手覆核"
    },
    "money_detail": null,
-   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 13 | 快樂寶寶 | 杜苑欣 |  |  | 8.8 |  |  |  |\n| 2 | 2 | 萬里雲 | 艾兆禮 |  |  | 8.1 |  |  |  |\n| 3 | 7 | 海鑽石 | 黎應揚 |  |  | 7.8 |  |  |  |\n| 4 | 3 | 大才 | 袁幸堯 |  |  | 7.6 |  |  |  |\n| 5 | 9 | 牛精豪情 | 田泰安 |  |  | 7.5 |  |  |  |\n| 6 | 4 | 電子騰飛 | 奧爾民 |  |  | 7.2 |  |  |  |\n| 7 | 11 | 桃花多 | 鍾易禮 |  |  | 7 |  |  |  |\n| 8 | 14 | 紅旺繽紛 | 蔡明紹 |  |  | 6.9 |  |  |  |\n| 9 | 1 | 疾風財子 | 麥文堅 |  |  | 6.8 |  |  |  |\n| 10 | 6 | 錶之無限 | 黃智弘 |  |  | 6.8 |  |  |  |\n| 11 | 12 | 八里旺 | 楊明綸 |  |  | 6.5 |  |  |  |\n| 12 | 8 | 明亮光輝 | 金誠剛 |  |  | 6.5 |  |  |  |\n| 13 | 5 | 前衛火影 | 梁家俊 |  |  | 6.3 |  |  |  |\n| 14 | 10 | 摘星聲升 | 巴度 |  |  | 6.1 |  |  |  |",
+   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 13 | 快樂寶寶 | 杜苑欣 |  |  | 8.7 |  |  |  |\n| 2 | 2 | 萬里雲 | 艾兆禮 |  |  | 8.5 |  |  |  |\n| 3 | 7 | 海鑽石 | 黎應揚 |  |  | 7.7 |  |  |  |\n| 4 | 3 | 大才 | 袁幸堯 |  |  | 7.6 |  |  |  |\n| 5 | 9 | 牛精豪情 | 田泰安 |  |  | 7.5 |  |  |  |\n| 6 | 4 | 電子騰飛 | 奧爾民 |  |  | 7.2 |  |  |  |\n| 7 | 14 | 紅旺繽紛 | 蔡明紹 |  |  | 7.1 |  |  |  |\n| 8 | 11 | 桃花多 | 鍾易禮 |  |  | 6.9 |  |  |  |\n| 9 | 1 | 疾風財子 | 麥文堅 |  |  | 6.8 |  |  |  |\n| 10 | 6 | 錶之無限 | 黃智弘 |  |  | 6.7 |  |  |  |\n| 11 | 12 | 八里旺 | 楊明綸 |  |  | 6.5 |  |  |  |\n| 12 | 8 | 明亮光輝 | 金誠剛 |  |  | 6.5 |  |  |  |\n| 13 | 5 | 前衛火影 | 梁家俊 |  |  | 6.3 |  |  |  |\n| 14 | 10 | 摘星聲升 | 巴度 |  |  | 6 |  |  |  |",
    "status": "finished",
    "snapshots": [],
    "cold_horses": [],
@@ -30,7 +30,7 @@
      "draw": 8,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 8.8,
+     "model_win_pct": 8.7,
      "form_score": 17,
      "cold": null
     },
@@ -43,7 +43,7 @@
      "draw": 3,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 8.1,
+     "model_win_pct": 8.5,
      "form_score": 34,
      "cold": null
     },
@@ -56,7 +56,7 @@
      "draw": 4,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 7.8,
+     "model_win_pct": 7.7,
      "form_score": 21,
      "cold": null
     },
@@ -101,19 +101,6 @@
     },
     {
      "rank": 7,
-     "no": 11,
-     "name": "桃花多",
-     "jockey": "鍾易禮",
-     "trainer": "鄭俊偉",
-     "draw": 2,
-     "win_odds": null,
-     "place_odds": null,
-     "model_win_pct": 7,
-     "form_score": 20,
-     "cold": null
-    },
-    {
-     "rank": 8,
      "no": 14,
      "name": "紅旺繽紛",
      "jockey": "蔡明紹",
@@ -121,8 +108,21 @@
      "draw": 13,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.9,
+     "model_win_pct": 7.1,
      "form_score": 32,
+     "cold": null
+    },
+    {
+     "rank": 8,
+     "no": 11,
+     "name": "桃花多",
+     "jockey": "鍾易禮",
+     "trainer": "鄭俊偉",
+     "draw": 2,
+     "win_odds": null,
+     "place_odds": null,
+     "model_win_pct": 6.9,
+     "form_score": 20,
      "cold": null
     },
     {
@@ -147,7 +147,7 @@
      "draw": 10,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.8,
+     "model_win_pct": 6.7,
      "form_score": 18,
      "cold": null
     },
@@ -199,7 +199,7 @@
      "draw": 9,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.1,
+     "model_win_pct": 6,
      "form_score": 8,
      "cold": null
     }
@@ -211,7 +211,7 @@
      "type": "位置Q 互串",
      "desc": "四匹互串：13 快樂寶寶、2 萬里雲、7 海鑽石、3 大才",
      "cost": 60,
-     "model_hit_pct": 22
+     "model_hit_pct": 22.2
     },
     {
      "type": "四連環",
@@ -223,19 +223,19 @@
      "type": "位置",
      "desc": "13 快樂寶寶",
      "cost": 10,
-     "model_hit_pct": 25.9
+     "model_hit_pct": 25.8
     },
     {
      "type": "連贏 互串",
      "desc": "四匹互串：13、2、7、3",
      "cost": 60,
-     "model_hit_pct": 8.5
+     "model_hit_pct": 8.6
     },
     {
      "type": "單T（三T）",
      "desc": "五匹揀三互串：13、2、7、3、9",
      "cost": 100,
-     "model_hit_pct": 3.9
+     "model_hit_pct": 4
     },
     {
      "type": "三重彩／四重彩",
@@ -265,7 +265,7 @@
     "why": "由最新賠率快照嘅模型組合產生，未經人手覆核"
    },
    "money_detail": null,
-   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 13 | 上市魅力 | 杜苑欣 |  |  | 9.7 |  |  |  |\n| 2 | 3 | 我最好 | 袁幸堯 |  |  | 9.2 |  |  |  |\n| 3 | 11 | 知恩圖報 | 田泰安 |  |  | 9.2 |  |  |  |\n| 4 | 6 | 東方魅影 | 黃寶妮 |  |  | 8.7 |  |  |  |\n| 5 | 2 | 光輝歲月 | 霍宏聲 |  |  | 7.5 |  |  |  |\n| 6 | 5 | 連連好運 | 奧爾民 |  |  | 7.5 |  |  |  |\n| 7 | 1 | 家傳之寶 | 麥文堅 |  |  | 7 |  |  |  |\n| 8 | 12 | 怪獸叉燒 | 蔡明紹 |  |  | 6.8 |  |  |  |\n| 9 | 4 | 大輝煌 | 黎應揚 |  |  | 6.8 |  |  |  |\n| 10 | 8 | 海洋帝君 | 鍾易禮 |  |  | 5.9 |  |  |  |\n| 11 | 10 | 巴閉佬 | 楊明綸 |  |  | 5.8 |  |  |  |\n| 12 | 14 | 快樂之友 | 巫顯東 |  |  | 5.4 |  |  |  |\n| 13 | 7 | 光明傳承 | 梁家俊 |  |  | 5.3 |  |  |  |\n| 14 | 9 | 悠悠乾坤 | 紀仁安 |  |  | 5.1 |  |  |  |",
+   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 13 | 上市魅力 | 杜苑欣 |  |  | 9.7 |  |  |  |\n| 2 | 3 | 我最好 | 袁幸堯 |  |  | 9.2 |  |  |  |\n| 3 | 11 | 知恩圖報 | 田泰安 |  |  | 9.2 |  |  |  |\n| 4 | 6 | 東方魅影 | 黃寶妮 |  |  | 8.7 |  |  |  |\n| 5 | 2 | 光輝歲月 | 霍宏聲 |  |  | 7.5 |  |  |  |\n| 6 | 5 | 連連好運 | 奧爾民 |  |  | 7.4 |  |  |  |\n| 7 | 12 | 怪獸叉燒 | 蔡明紹 |  |  | 7.1 |  |  |  |\n| 8 | 1 | 家傳之寶 | 麥文堅 |  |  | 7 |  |  |  |\n| 9 | 4 | 大輝煌 | 黎應揚 |  |  | 6.8 |  |  |  |\n| 10 | 8 | 海洋帝君 | 鍾易禮 |  |  | 5.9 |  |  |  |\n| 11 | 10 | 巴閉佬 | 楊明綸 |  |  | 5.8 |  |  |  |\n| 12 | 14 | 快樂之友 | 巫顯東 |  |  | 5.3 |  |  |  |\n| 13 | 7 | 光明傳承 | 梁家俊 |  |  | 5.3 |  |  |  |\n| 14 | 9 | 悠悠乾坤 | 紀仁安 |  |  | 5.1 |  |  |  |",
    "status": "finished",
    "snapshots": [],
    "cold_horses": [],
@@ -344,12 +344,25 @@
      "draw": 10,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 7.5,
+     "model_win_pct": 7.4,
      "form_score": 37,
      "cold": null
     },
     {
      "rank": 7,
+     "no": 12,
+     "name": "怪獸叉燒",
+     "jockey": "蔡明紹",
+     "trainer": "丁冠豪",
+     "draw": 3,
+     "win_odds": null,
+     "place_odds": null,
+     "model_win_pct": 7.1,
+     "form_score": 18,
+     "cold": null
+    },
+    {
+     "rank": 8,
      "no": 1,
      "name": "家傳之寶",
      "jockey": "麥文堅",
@@ -359,19 +372,6 @@
      "place_odds": null,
      "model_win_pct": 7,
      "form_score": 20,
-     "cold": null
-    },
-    {
-     "rank": 8,
-     "no": 12,
-     "name": "怪獸叉燒",
-     "jockey": "蔡明紹",
-     "trainer": "丁冠豪",
-     "draw": 3,
-     "win_odds": null,
-     "place_odds": null,
-     "model_win_pct": 6.8,
-     "form_score": 18,
      "cold": null
     },
     {
@@ -422,7 +422,7 @@
      "draw": 5,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 5.4,
+     "model_win_pct": 5.3,
      "form_score": 10,
      "cold": null
     },
@@ -460,7 +460,7 @@
      "type": "位置Q 互串",
      "desc": "四匹互串：13 上市魅力、3 我最好、11 知恩圖報、6 東方魅影",
      "cost": 60,
-     "model_hit_pct": 27.7
+     "model_hit_pct": 27.6
     },
     {
      "type": "四連環",
@@ -472,19 +472,19 @@
      "type": "位置",
      "desc": "13 上市魅力",
      "cost": 10,
-     "model_hit_pct": 28.4
+     "model_hit_pct": 28.3
     },
     {
      "type": "連贏 互串",
      "desc": "四匹互串：13、3、11、6",
      "cost": 60,
-     "model_hit_pct": 11.2
+     "model_hit_pct": 11.1
     },
     {
      "type": "單T（三T）",
      "desc": "五匹揀三互串：13、3、11、6、2",
      "cost": 100,
-     "model_hit_pct": 5.6
+     "model_hit_pct": 5.5
     },
     {
      "type": "三重彩／四重彩",
@@ -514,7 +514,7 @@
     "why": "由最新賠率快照嘅模型組合產生，未經人手覆核"
    },
    "money_detail": null,
-   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 2 | 紫荊傳令 | 麥文堅 |  |  | 17.6 |  |  |  |\n| 2 | 3 | 勇謀神駒 | 杜苑欣 |  |  | 15.2 |  |  |  |\n| 3 | 8 | 昭易搵 | 巴度 |  |  | 13.6 |  |  |  |\n| 4 | 4 | 奔放 | 田泰安 |  |  | 12.6 |  |  |  |\n| 5 | 1 | 安騁 | 艾兆禮 |  |  | 11.1 |  |  |  |\n| 6 | 5 | 非惟僥倖 | 梁家俊 |  |  | 10.5 |  |  |  |\n| 7 | 7 | 川河靈駒 | 蔡明紹 |  |  | 10 |  |  |  |\n| 8 | 6 | 勇霸神駒 | 黃智弘 |  |  | 9.5 |  |  |  |",
+   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 2 | 紫荊傳令 | 麥文堅 |  |  | 17.4 |  |  |  |\n| 2 | 3 | 勇謀神駒 | 杜苑欣 |  |  | 15.1 |  |  |  |\n| 3 | 8 | 昭易搵 | 巴度 |  |  | 13.5 |  |  |  |\n| 4 | 4 | 奔放 | 田泰安 |  |  | 12.4 |  |  |  |\n| 5 | 1 | 安騁 | 艾兆禮 |  |  | 11.5 |  |  |  |\n| 6 | 5 | 非惟僥倖 | 梁家俊 |  |  | 10.4 |  |  |  |\n| 7 | 7 | 川河靈駒 | 蔡明紹 |  |  | 10.3 |  |  |  |\n| 8 | 6 | 勇霸神駒 | 黃智弘 |  |  | 9.4 |  |  |  |",
    "status": "finished",
    "snapshots": [],
    "cold_horses": [],
@@ -528,7 +528,7 @@
      "draw": 2,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 17.6,
+     "model_win_pct": 17.4,
      "form_score": 59,
      "cold": null
     },
@@ -541,7 +541,7 @@
      "draw": 4,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 15.2,
+     "model_win_pct": 15.1,
      "form_score": 32,
      "cold": null
     },
@@ -554,7 +554,7 @@
      "draw": 7,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 13.6,
+     "model_win_pct": 13.5,
      "form_score": 44,
      "cold": null
     },
@@ -567,7 +567,7 @@
      "draw": 8,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 12.6,
+     "model_win_pct": 12.4,
      "form_score": 60,
      "cold": null
     },
@@ -580,7 +580,7 @@
      "draw": 1,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 11.1,
+     "model_win_pct": 11.5,
      "form_score": 26,
      "cold": null
     },
@@ -593,7 +593,7 @@
      "draw": 6,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 10.5,
+     "model_win_pct": 10.4,
      "form_score": 18,
      "cold": null
     },
@@ -606,7 +606,7 @@
      "draw": 3,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 10,
+     "model_win_pct": 10.3,
      "form_score": 14,
      "cold": null
     },
@@ -619,7 +619,7 @@
      "draw": 5,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 9.5,
+     "model_win_pct": 9.4,
      "form_score": 8,
      "cold": null
     }
@@ -631,7 +631,7 @@
      "type": "位置Q 互串",
      "desc": "四匹互串：2 紫荊傳令、3 勇謀神駒、8 昭易搵、4 奔放",
      "cost": 60,
-     "model_hit_pct": 63.1
+     "model_hit_pct": 62.3
     },
     {
      "type": "四連環",
@@ -643,13 +643,13 @@
      "type": "位置",
      "desc": "2 紫荊傳令",
      "cost": 10,
-     "model_hit_pct": 49.4
+     "model_hit_pct": 49
     },
     {
      "type": "連贏 互串",
      "desc": "四匹互串：2、3、8、4",
      "cost": 60,
-     "model_hit_pct": 30.5
+     "model_hit_pct": 29.9
     },
     {
      "type": "單T（三T）",
@@ -680,12 +680,12 @@
    "dist": 1650,
    "cls": 4,
    "advice": {
-    "main": "位置Q 互串 四匹互串：1 超加加、7 喜駿昇星、13 林寶精神、6 金玉良言 · HK$60",
-    "extra": "連贏 互串 四匹互串：1、7、13、6 · HK$60",
+    "main": "位置Q 互串 四匹互串：1 超加加、7 喜駿昇星、6 金玉良言、13 林寶精神 · HK$60",
+    "extra": "連贏 互串 四匹互串：1、7、6、13 · HK$60",
     "why": "由最新賠率快照嘅模型組合產生，未經人手覆核"
    },
    "money_detail": null,
-   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 1 | 超加加 | 麥文堅 |  |  | 11.7 |  |  |  |\n| 2 | 7 | 喜駿昇星 | 杜苑欣 |  |  | 8.5 |  |  |  |\n| 3 | 13 | 林寶精神 | 金誠剛 |  |  | 7.7 |  |  |  |\n| 4 | 6 | 金玉良言 | 艾兆禮 |  |  | 7.4 |  |  |  |\n| 5 | 12 | 孤風潛影 | 紀仁安 |  |  | 7.1 |  |  |  |\n| 6 | 3 | 光年程祥 | 霍宏聲 |  |  | 7.1 |  |  |  |\n| 7 | 2 | 深心星 | 黃智弘 |  |  | 7 |  |  |  |\n| 8 | 4 | 喜豐年 | 黎應揚 |  |  | 6.9 |  |  |  |\n| 9 | 8 | 風繼續吹 | 楊明綸 |  |  | 6.7 |  |  |  |\n| 10 | 9 | 睿智多寶 | 巴度 |  |  | 6.6 |  |  |  |\n| 11 | 10 | 加州星馳 | 鍾易禮 |  |  | 6.4 |  |  |  |\n| 12 | 5 | 豐勝多彩 | 班德禮 |  |  | 6.3 |  |  |  |\n| 13 | 14 | 銀騎士 | 蔡明紹 |  |  | 5.7 |  |  |  |\n| 14 | 11 | 好運多彩 | 潘明輝 |  |  | 5.1 |  |  |  |",
+   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 1 | 超加加 | 麥文堅 |  |  | 11.6 |  |  |  |\n| 2 | 7 | 喜駿昇星 | 杜苑欣 |  |  | 8.4 |  |  |  |\n| 3 | 6 | 金玉良言 | 艾兆禮 |  |  | 7.7 |  |  |  |\n| 4 | 13 | 林寶精神 | 金誠剛 |  |  | 7.6 |  |  |  |\n| 5 | 12 | 孤風潛影 | 紀仁安 |  |  | 7.1 |  |  |  |\n| 6 | 3 | 光年程祥 | 霍宏聲 |  |  | 7 |  |  |  |\n| 7 | 2 | 深心星 | 黃智弘 |  |  | 7 |  |  |  |\n| 8 | 4 | 喜豐年 | 黎應揚 |  |  | 6.9 |  |  |  |\n| 9 | 8 | 風繼續吹 | 楊明綸 |  |  | 6.7 |  |  |  |\n| 10 | 9 | 睿智多寶 | 巴度 |  |  | 6.6 |  |  |  |\n| 11 | 10 | 加州星馳 | 鍾易禮 |  |  | 6.3 |  |  |  |\n| 12 | 5 | 豐勝多彩 | 班德禮 |  |  | 6.2 |  |  |  |\n| 13 | 14 | 銀騎士 | 蔡明紹 |  |  | 5.8 |  |  |  |\n| 14 | 11 | 好運多彩 | 潘明輝 |  |  | 5 |  |  |  |",
    "status": "finished",
    "snapshots": [],
    "cold_horses": [],
@@ -699,7 +699,7 @@
      "draw": 4,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 11.7,
+     "model_win_pct": 11.6,
      "form_score": 53,
      "cold": null
     },
@@ -712,25 +712,12 @@
      "draw": 11,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 8.5,
+     "model_win_pct": 8.4,
      "form_score": 34,
      "cold": null
     },
     {
      "rank": 3,
-     "no": 13,
-     "name": "林寶精神",
-     "jockey": "金誠剛",
-     "trainer": "廖康銘",
-     "draw": 7,
-     "win_odds": null,
-     "place_odds": null,
-     "model_win_pct": 7.7,
-     "form_score": 48,
-     "cold": null
-    },
-    {
-     "rank": 4,
      "no": 6,
      "name": "金玉良言",
      "jockey": "艾兆禮",
@@ -738,8 +725,21 @@
      "draw": 5,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 7.4,
+     "model_win_pct": 7.7,
      "form_score": 19,
+     "cold": null
+    },
+    {
+     "rank": 4,
+     "no": 13,
+     "name": "林寶精神",
+     "jockey": "金誠剛",
+     "trainer": "廖康銘",
+     "draw": 7,
+     "win_odds": null,
+     "place_odds": null,
+     "model_win_pct": 7.6,
+     "form_score": 48,
      "cold": null
     },
     {
@@ -764,7 +764,7 @@
      "draw": 9,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 7.1,
+     "model_win_pct": 7,
      "form_score": 35,
      "cold": null
     },
@@ -829,7 +829,7 @@
      "draw": 3,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.4,
+     "model_win_pct": 6.3,
      "form_score": 14,
      "cold": null
     },
@@ -842,7 +842,7 @@
      "draw": 6,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.3,
+     "model_win_pct": 6.2,
      "form_score": 8,
      "cold": null
     },
@@ -855,7 +855,7 @@
      "draw": 12,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 5.7,
+     "model_win_pct": 5.8,
      "form_score": 14,
      "cold": null
     },
@@ -868,7 +868,7 @@
      "draw": 10,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 5.1,
+     "model_win_pct": 5,
      "form_score": 8,
      "cold": null
     }
@@ -878,31 +878,31 @@
    "bets": [
     {
      "type": "位置Q 互串",
-     "desc": "四匹互串：1 超加加、7 喜駿昇星、13 林寶精神、6 金玉良言",
+     "desc": "四匹互串：1 超加加、7 喜駿昇星、6 金玉良言、13 林寶精神",
      "cost": 60,
-     "model_hit_pct": 25.3
+     "model_hit_pct": 25.6
     },
     {
      "type": "四連環",
-     "desc": "五匹揀四互串：1、7、13、6、12",
+     "desc": "五匹揀四互串：1、7、6、13、12",
      "cost": 50,
-     "model_hit_pct": 1
+     "model_hit_pct": 1.1
     },
     {
      "type": "位置",
      "desc": "1 超加加",
      "cost": 10,
-     "model_hit_pct": 33.3
+     "model_hit_pct": 33.1
     },
     {
      "type": "連贏 互串",
-     "desc": "四匹互串：1、7、13、6",
+     "desc": "四匹互串：1、7、6、13",
      "cost": 60,
-     "model_hit_pct": 10.1
+     "model_hit_pct": 10.2
     },
     {
      "type": "單T（三T）",
-     "desc": "五匹揀三互串：1、7、13、6、12",
+     "desc": "五匹揀三互串：1、7、6、13、12",
      "cost": 100,
      "model_hit_pct": 4.7
     },
@@ -929,12 +929,12 @@
    "dist": 1200,
    "cls": 4,
    "advice": {
-    "main": "位置Q 互串 四匹互串：1 千杯不醉、4 錶之萬里、2 晨曦鳳凰、12 皇龍天將 · HK$60",
-    "extra": "連贏 互串 四匹互串：1、4、2、12 · HK$60",
+    "main": "位置Q 互串 四匹互串：1 千杯不醉、2 晨曦鳳凰、4 錶之萬里、12 皇龍天將 · HK$60",
+    "extra": "連贏 互串 四匹互串：1、2、4、12 · HK$60",
     "why": "由最新賠率快照嘅模型組合產生，未經人手覆核"
    },
    "money_detail": null,
-   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 1 | 千杯不醉 | 黎應揚 |  |  | 9.9 |  |  |  |\n| 2 | 4 | 錶之萬里 | 杜苑欣 |  |  | 9.6 |  |  |  |\n| 3 | 2 | 晨曦鳳凰 | 何澤堯 |  |  | 8.7 |  |  |  |\n| 4 | 12 | 皇龍天將 | 蔡明紹 |  |  | 8.1 |  |  |  |\n| 5 | 9 | 王者無雙 | 麥文堅 |  |  | 7.6 |  |  |  |\n| 6 | 14 | 神箭 | 田泰安 |  |  | 7.6 |  |  |  |\n| 7 | 5 | 時尚風靡 | 潘明輝 |  |  | 7.4 |  |  |  |\n| 8 | 6 | 但求添運 | 梁家俊 |  |  | 6.7 |  |  |  |\n| 9 | 3 | 祥勝將鋒 | 紀仁安 |  |  | 6.6 |  |  |  |\n| 10 | 11 | 笑看風雲 | 楊明綸 |  |  | 6.1 |  |  |  |\n| 11 | 10 | 極速寶寶 | 艾兆禮 |  |  | 6.1 |  |  |  |\n| 12 | 13 | 威力飛騰 | 巫顯東 |  |  | 5.5 |  |  |  |\n| 13 | 7 | 威泰王者 | 鍾易禮 |  |  | 5.2 |  |  |  |\n| 14 | 8 | 浪淘金 | 金誠剛 |  |  | 5 |  |  |  |",
+   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 1 | 千杯不醉 | 黎應揚 |  |  | 9.8 |  |  |  |\n| 2 | 2 | 晨曦鳳凰 | 何澤堯 |  |  | 9.5 |  |  |  |\n| 3 | 4 | 錶之萬里 | 杜苑欣 |  |  | 9.4 |  |  |  |\n| 4 | 12 | 皇龍天將 | 蔡明紹 |  |  | 8.2 |  |  |  |\n| 5 | 9 | 王者無雙 | 麥文堅 |  |  | 7.5 |  |  |  |\n| 6 | 14 | 神箭 | 田泰安 |  |  | 7.4 |  |  |  |\n| 7 | 5 | 時尚風靡 | 潘明輝 |  |  | 7.3 |  |  |  |\n| 8 | 6 | 但求添運 | 梁家俊 |  |  | 6.6 |  |  |  |\n| 9 | 3 | 祥勝將鋒 | 紀仁安 |  |  | 6.5 |  |  |  |\n| 10 | 10 | 極速寶寶 | 艾兆禮 |  |  | 6.3 |  |  |  |\n| 11 | 11 | 笑看風雲 | 楊明綸 |  |  | 6 |  |  |  |\n| 12 | 13 | 威力飛騰 | 巫顯東 |  |  | 5.4 |  |  |  |\n| 13 | 7 | 威泰王者 | 鍾易禮 |  |  | 5.1 |  |  |  |\n| 14 | 8 | 浪淘金 | 金誠剛 |  |  | 4.9 |  |  |  |",
    "status": "finished",
    "snapshots": [],
    "cold_horses": [],
@@ -948,25 +948,12 @@
      "draw": 8,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 9.9,
+     "model_win_pct": 9.8,
      "form_score": 41,
      "cold": null
     },
     {
      "rank": 2,
-     "no": 4,
-     "name": "錶之萬里",
-     "jockey": "杜苑欣",
-     "trainer": "呂健威",
-     "draw": 6,
-     "win_odds": null,
-     "place_odds": null,
-     "model_win_pct": 9.6,
-     "form_score": null,
-     "cold": null
-    },
-    {
-     "rank": 3,
      "no": 2,
      "name": "晨曦鳳凰",
      "jockey": "何澤堯",
@@ -974,8 +961,21 @@
      "draw": 4,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 8.7,
+     "model_win_pct": 9.5,
      "form_score": 44,
+     "cold": null
+    },
+    {
+     "rank": 3,
+     "no": 4,
+     "name": "錶之萬里",
+     "jockey": "杜苑欣",
+     "trainer": "呂健威",
+     "draw": 6,
+     "win_odds": null,
+     "place_odds": null,
+     "model_win_pct": 9.4,
+     "form_score": null,
      "cold": null
     },
     {
@@ -987,7 +987,7 @@
      "draw": 5,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 8.1,
+     "model_win_pct": 8.2,
      "form_score": 30,
      "cold": null
     },
@@ -1000,7 +1000,7 @@
      "draw": 1,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 7.6,
+     "model_win_pct": 7.5,
      "form_score": 19,
      "cold": null
     },
@@ -1013,7 +1013,7 @@
      "draw": 10,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 7.6,
+     "model_win_pct": 7.4,
      "form_score": 24,
      "cold": null
     },
@@ -1026,7 +1026,7 @@
      "draw": 3,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 7.4,
+     "model_win_pct": 7.3,
      "form_score": 60,
      "cold": null
     },
@@ -1039,7 +1039,7 @@
      "draw": 7,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.7,
+     "model_win_pct": 6.6,
      "form_score": null,
      "cold": null
     },
@@ -1052,25 +1052,12 @@
      "draw": 9,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.6,
+     "model_win_pct": 6.5,
      "form_score": null,
      "cold": null
     },
     {
      "rank": 10,
-     "no": 11,
-     "name": "笑看風雲",
-     "jockey": "楊明綸",
-     "trainer": "鄭俊偉",
-     "draw": 2,
-     "win_odds": null,
-     "place_odds": null,
-     "model_win_pct": 6.1,
-     "form_score": 8,
-     "cold": null
-    },
-    {
-     "rank": 11,
      "no": 10,
      "name": "極速寶寶",
      "jockey": "艾兆禮",
@@ -1078,7 +1065,20 @@
      "draw": 13,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.1,
+     "model_win_pct": 6.3,
+     "form_score": 8,
+     "cold": null
+    },
+    {
+     "rank": 11,
+     "no": 11,
+     "name": "笑看風雲",
+     "jockey": "楊明綸",
+     "trainer": "鄭俊偉",
+     "draw": 2,
+     "win_odds": null,
+     "place_odds": null,
+     "model_win_pct": 6,
      "form_score": 8,
      "cold": null
     },
@@ -1091,7 +1091,7 @@
      "draw": 14,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 5.5,
+     "model_win_pct": 5.4,
      "form_score": 8,
      "cold": null
     },
@@ -1104,7 +1104,7 @@
      "draw": 12,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 5.2,
+     "model_win_pct": 5.1,
      "form_score": 8,
      "cold": null
     },
@@ -1117,7 +1117,7 @@
      "draw": 11,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 5,
+     "model_win_pct": 4.9,
      "form_score": 8,
      "cold": null
     }
@@ -1127,13 +1127,13 @@
    "bets": [
     {
      "type": "位置Q 互串",
-     "desc": "四匹互串：1 千杯不醉、4 錶之萬里、2 晨曦鳳凰、12 皇龍天將",
+     "desc": "四匹互串：1 千杯不醉、2 晨曦鳳凰、4 錶之萬里、12 皇龍天將",
      "cost": 60,
-     "model_hit_pct": 27
+     "model_hit_pct": 27.9
     },
     {
      "type": "四連環",
-     "desc": "五匹揀四互串：1、4、2、12、9",
+     "desc": "五匹揀四互串：1、2、4、12、9",
      "cost": 50,
      "model_hit_pct": 1.3
     },
@@ -1141,19 +1141,19 @@
      "type": "位置",
      "desc": "1 千杯不醉",
      "cost": 10,
-     "model_hit_pct": 28.9
+     "model_hit_pct": 28.5
     },
     {
      "type": "連贏 互串",
-     "desc": "四匹互串：1、4、2、12",
+     "desc": "四匹互串：1、2、4、12",
      "cost": 60,
-     "model_hit_pct": 10.8
+     "model_hit_pct": 11.3
     },
     {
      "type": "單T（三T）",
-     "desc": "五匹揀三互串：1、4、2、12、9",
+     "desc": "五匹揀三互串：1、2、4、12、9",
      "cost": 100,
-     "model_hit_pct": 5.4
+     "model_hit_pct": 5.6
     },
     {
      "type": "三重彩／四重彩",
@@ -1183,7 +1183,7 @@
     "why": "由最新賠率快照嘅模型組合產生，未經人手覆核"
    },
    "money_detail": null,
-   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 1 | 八玲瓏 | 艾兆禮 |  |  | 9.5 |  |  |  |\n| 2 | 14 | 小魔怪 | 杜苑欣 |  |  | 9.4 |  |  |  |\n| 3 | 7 | 太康銘耀 | 麥文堅 |  |  | 9 |  |  |  |\n| 4 | 6 | 非凡節拍 | 黃智弘 |  |  | 8.4 |  |  |  |\n| 5 | 3 | 砂漿麒星 | 鍾易禮 |  |  | 7 |  |  |  |\n| 6 | 12 | 鋁主角 | 何澤堯 |  |  | 7 |  |  |  |\n| 7 | 10 | 溫暖旋風 | 袁幸堯 |  |  | 6.8 |  |  |  |\n| 8 | 5 | 電子歡騰 | 奧爾民 |  |  | 6.7 |  |  |  |\n| 9 | 8 | 焰風雲 | 班德禮 |  |  | 6.7 |  |  |  |\n| 10 | 9 | 維德天下 | 田泰安 |  |  | 6.4 |  |  |  |\n| 11 | 4 | 領駿輝煌 | 潘明輝 |  |  | 6.2 |  |  |  |\n| 12 | 2 | 星火燎原 | 巫顯東 |  |  | 6.1 |  |  |  |\n| 13 | 11 | 時時歡笑 | 黎應揚 |  |  | 6 |  |  |  |\n| 14 | 13 | 布丁快跑 | 金誠剛 |  |  | 4.8 |  |  |  |",
+   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 1 | 八玲瓏 | 艾兆禮 |  |  | 9.9 |  |  |  |\n| 2 | 14 | 小魔怪 | 杜苑欣 |  |  | 9.3 |  |  |  |\n| 3 | 7 | 太康銘耀 | 麥文堅 |  |  | 8.9 |  |  |  |\n| 4 | 6 | 非凡節拍 | 黃智弘 |  |  | 8.3 |  |  |  |\n| 5 | 12 | 鋁主角 | 何澤堯 |  |  | 7.6 |  |  |  |\n| 6 | 3 | 砂漿麒星 | 鍾易禮 |  |  | 6.9 |  |  |  |\n| 7 | 10 | 溫暖旋風 | 袁幸堯 |  |  | 6.7 |  |  |  |\n| 8 | 5 | 電子歡騰 | 奧爾民 |  |  | 6.6 |  |  |  |\n| 9 | 8 | 焰風雲 | 班德禮 |  |  | 6.6 |  |  |  |\n| 10 | 9 | 維德天下 | 田泰安 |  |  | 6.3 |  |  |  |\n| 11 | 4 | 領駿輝煌 | 潘明輝 |  |  | 6.1 |  |  |  |\n| 12 | 2 | 星火燎原 | 巫顯東 |  |  | 6 |  |  |  |\n| 13 | 11 | 時時歡笑 | 黎應揚 |  |  | 5.9 |  |  |  |\n| 14 | 13 | 布丁快跑 | 金誠剛 |  |  | 4.8 |  |  |  |",
    "status": "finished",
    "snapshots": [],
    "cold_horses": [],
@@ -1197,7 +1197,7 @@
      "draw": 3,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 9.5,
+     "model_win_pct": 9.9,
      "form_score": 51,
      "cold": null
     },
@@ -1210,7 +1210,7 @@
      "draw": 2,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 9.4,
+     "model_win_pct": 9.3,
      "form_score": 27,
      "cold": null
     },
@@ -1223,7 +1223,7 @@
      "draw": 1,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 9,
+     "model_win_pct": 8.9,
      "form_score": null,
      "cold": null
     },
@@ -1236,25 +1236,12 @@
      "draw": 8,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 8.4,
+     "model_win_pct": 8.3,
      "form_score": 45,
      "cold": null
     },
     {
      "rank": 5,
-     "no": 3,
-     "name": "砂漿麒星",
-     "jockey": "鍾易禮",
-     "trainer": "告東尼",
-     "draw": 5,
-     "win_odds": null,
-     "place_odds": null,
-     "model_win_pct": 7,
-     "form_score": 51,
-     "cold": null
-    },
-    {
-     "rank": 6,
      "no": 12,
      "name": "鋁主角",
      "jockey": "何澤堯",
@@ -1262,8 +1249,21 @@
      "draw": 12,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 7,
+     "model_win_pct": 7.6,
      "form_score": 30,
+     "cold": null
+    },
+    {
+     "rank": 6,
+     "no": 3,
+     "name": "砂漿麒星",
+     "jockey": "鍾易禮",
+     "trainer": "告東尼",
+     "draw": 5,
+     "win_odds": null,
+     "place_odds": null,
+     "model_win_pct": 6.9,
+     "form_score": 51,
      "cold": null
     },
     {
@@ -1275,7 +1275,7 @@
      "draw": 4,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.8,
+     "model_win_pct": 6.7,
      "form_score": 20,
      "cold": null
     },
@@ -1288,7 +1288,7 @@
      "draw": 7,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.7,
+     "model_win_pct": 6.6,
      "form_score": null,
      "cold": null
     },
@@ -1301,7 +1301,7 @@
      "draw": 14,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.7,
+     "model_win_pct": 6.6,
      "form_score": 45,
      "cold": null
     },
@@ -1314,7 +1314,7 @@
      "draw": 9,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.4,
+     "model_win_pct": 6.3,
      "form_score": null,
      "cold": null
     },
@@ -1327,7 +1327,7 @@
      "draw": 11,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.2,
+     "model_win_pct": 6.1,
      "form_score": 30,
      "cold": null
     },
@@ -1340,7 +1340,7 @@
      "draw": 10,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.1,
+     "model_win_pct": 6,
      "form_score": 17,
      "cold": null
     },
@@ -1353,7 +1353,7 @@
      "draw": 6,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6,
+     "model_win_pct": 5.9,
      "form_score": 8,
      "cold": null
     },
@@ -1382,27 +1382,27 @@
     },
     {
      "type": "四連環",
-     "desc": "五匹揀四互串：1、14、7、6、3",
+     "desc": "五匹揀四互串：1、14、7、6、12",
      "cost": 50,
-     "model_hit_pct": 1.2
+     "model_hit_pct": 1.3
     },
     {
      "type": "位置",
      "desc": "1 八玲瓏",
      "cost": 10,
-     "model_hit_pct": 27.9
+     "model_hit_pct": 28.8
     },
     {
      "type": "連贏 互串",
      "desc": "四匹互串：1、14、7、6",
      "cost": 60,
-     "model_hit_pct": 10.9
+     "model_hit_pct": 11
     },
     {
      "type": "單T（三T）",
-     "desc": "五匹揀三互串：1、14、7、6、3",
+     "desc": "五匹揀三互串：1、14、7、6、12",
      "cost": 100,
-     "model_hit_pct": 5.2
+     "model_hit_pct": 5.5
     },
     {
      "type": "三重彩／四重彩",
@@ -1432,7 +1432,7 @@
     "why": "由最新賠率快照嘅模型組合產生，未經人手覆核"
    },
    "money_detail": null,
-   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 12 | 奮鬥心 | 杜苑欣 |  |  | 9.7 |  |  |  |\n| 2 | 2 | 滿心星 | 麥文堅 |  |  | 9.6 |  |  |  |\n| 3 | 7 | 安泰 | 艾兆禮 |  |  | 8.7 |  |  |  |\n| 4 | 1 | 華麗再勝 | 黎應揚 |  |  | 8.6 |  |  |  |\n| 5 | 13 | 精明選擇 | 巴度 |  |  | 8.1 |  |  |  |\n| 6 | 11 | 哪吒 | 潘明輝 |  |  | 7.9 |  |  |  |\n| 7 | 9 | 榮利雙收 | 班德禮 |  |  | 7.2 |  |  |  |\n| 8 | 5 | 泰坦 | 奧爾民 |  |  | 7.1 |  |  |  |\n| 9 | 8 | 開心宇宙 | 梁家俊 |  |  | 7 |  |  |  |\n| 10 | 10 | 暴風之子 | 黃寶妮 |  |  | 6.8 |  |  |  |\n| 11 | 6 | 勁勇皇駒 | 何澤堯 |  |  | 6.7 |  |  |  |\n| 12 | 3 | 皇龍飛將 | 蔡明紹 |  |  | 6.7 |  |  |  |\n| 13 | 4 | 專業大師 | 霍宏聲 |  |  | 5.7 |  |  |  |",
+   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 12 | 奮鬥心 | 杜苑欣 |  |  | 9.6 |  |  |  |\n| 2 | 2 | 滿心星 | 麥文堅 |  |  | 9.5 |  |  |  |\n| 3 | 7 | 安泰 | 艾兆禮 |  |  | 9 |  |  |  |\n| 4 | 1 | 華麗再勝 | 黎應揚 |  |  | 8.5 |  |  |  |\n| 5 | 13 | 精明選擇 | 巴度 |  |  | 8 |  |  |  |\n| 6 | 11 | 哪吒 | 潘明輝 |  |  | 7.8 |  |  |  |\n| 7 | 6 | 勁勇皇駒 | 何澤堯 |  |  | 7.4 |  |  |  |\n| 8 | 9 | 榮利雙收 | 班德禮 |  |  | 7.1 |  |  |  |\n| 9 | 5 | 泰坦 | 奧爾民 |  |  | 7 |  |  |  |\n| 10 | 8 | 開心宇宙 | 梁家俊 |  |  | 6.9 |  |  |  |\n| 11 | 3 | 皇龍飛將 | 蔡明紹 |  |  | 6.8 |  |  |  |\n| 12 | 10 | 暴風之子 | 黃寶妮 |  |  | 6.7 |  |  |  |\n| 13 | 4 | 專業大師 | 霍宏聲 |  |  | 5.7 |  |  |  |",
    "status": "finished",
    "snapshots": [],
    "cold_horses": [],
@@ -1446,7 +1446,7 @@
      "draw": 9,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 9.7,
+     "model_win_pct": 9.6,
      "form_score": 41,
      "cold": null
     },
@@ -1459,7 +1459,7 @@
      "draw": 5,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 9.6,
+     "model_win_pct": 9.5,
      "form_score": 46,
      "cold": null
     },
@@ -1472,7 +1472,7 @@
      "draw": 2,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 8.7,
+     "model_win_pct": 9,
      "form_score": 26,
      "cold": null
     },
@@ -1485,7 +1485,7 @@
      "draw": 1,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 8.6,
+     "model_win_pct": 8.5,
      "form_score": 22,
      "cold": null
     },
@@ -1498,7 +1498,7 @@
      "draw": 4,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 8.1,
+     "model_win_pct": 8,
      "form_score": 66,
      "cold": null
     },
@@ -1511,64 +1511,12 @@
      "draw": 13,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 7.9,
+     "model_win_pct": 7.8,
      "form_score": 36,
      "cold": null
     },
     {
      "rank": 7,
-     "no": 9,
-     "name": "榮利雙收",
-     "jockey": "班德禮",
-     "trainer": "大衛希斯",
-     "draw": 8,
-     "win_odds": null,
-     "place_odds": null,
-     "model_win_pct": 7.2,
-     "form_score": 38,
-     "cold": null
-    },
-    {
-     "rank": 8,
-     "no": 5,
-     "name": "泰坦",
-     "jockey": "奧爾民",
-     "trainer": "游達榮",
-     "draw": 7,
-     "win_odds": null,
-     "place_odds": null,
-     "model_win_pct": 7.1,
-     "form_score": 24,
-     "cold": null
-    },
-    {
-     "rank": 9,
-     "no": 8,
-     "name": "開心宇宙",
-     "jockey": "梁家俊",
-     "trainer": "丁冠豪",
-     "draw": 11,
-     "win_odds": null,
-     "place_odds": null,
-     "model_win_pct": 7,
-     "form_score": 48,
-     "cold": null
-    },
-    {
-     "rank": 10,
-     "no": 10,
-     "name": "暴風之子",
-     "jockey": "黃寶妮",
-     "trainer": "徐雨石",
-     "draw": 3,
-     "win_odds": null,
-     "place_odds": null,
-     "model_win_pct": 6.8,
-     "form_score": 36,
-     "cold": null
-    },
-    {
-     "rank": 11,
      "no": 6,
      "name": "勁勇皇駒",
      "jockey": "何澤堯",
@@ -1576,12 +1524,51 @@
      "draw": 10,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.7,
+     "model_win_pct": 7.4,
      "form_score": 52,
      "cold": null
     },
     {
-     "rank": 12,
+     "rank": 8,
+     "no": 9,
+     "name": "榮利雙收",
+     "jockey": "班德禮",
+     "trainer": "大衛希斯",
+     "draw": 8,
+     "win_odds": null,
+     "place_odds": null,
+     "model_win_pct": 7.1,
+     "form_score": 38,
+     "cold": null
+    },
+    {
+     "rank": 9,
+     "no": 5,
+     "name": "泰坦",
+     "jockey": "奧爾民",
+     "trainer": "游達榮",
+     "draw": 7,
+     "win_odds": null,
+     "place_odds": null,
+     "model_win_pct": 7,
+     "form_score": 24,
+     "cold": null
+    },
+    {
+     "rank": 10,
+     "no": 8,
+     "name": "開心宇宙",
+     "jockey": "梁家俊",
+     "trainer": "丁冠豪",
+     "draw": 11,
+     "win_odds": null,
+     "place_odds": null,
+     "model_win_pct": 6.9,
+     "form_score": 48,
+     "cold": null
+    },
+    {
+     "rank": 11,
      "no": 3,
      "name": "皇龍飛將",
      "jockey": "蔡明紹",
@@ -1589,8 +1576,21 @@
      "draw": 6,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.7,
+     "model_win_pct": 6.8,
      "form_score": 17,
+     "cold": null
+    },
+    {
+     "rank": 12,
+     "no": 10,
+     "name": "暴風之子",
+     "jockey": "黃寶妮",
+     "trainer": "徐雨石",
+     "draw": 3,
+     "win_odds": null,
+     "place_odds": null,
+     "model_win_pct": 6.7,
+     "form_score": 36,
      "cold": null
     },
     {
@@ -1626,7 +1626,7 @@
      "type": "位置",
      "desc": "12 奮鬥心",
      "cost": 10,
-     "model_hit_pct": 28.6
+     "model_hit_pct": 28.2
     },
     {
      "type": "連贏 互串",
@@ -1638,7 +1638,7 @@
      "type": "單T（三T）",
      "desc": "五匹揀三互串：12、2、7、1、13",
      "cost": 100,
-     "model_hit_pct": 5.8
+     "model_hit_pct": 5.7
     },
     {
      "type": "三重彩／四重彩",
@@ -1663,12 +1663,12 @@
    "dist": 1000,
    "cls": 3,
    "advice": {
-    "main": "位置Q 互串 四匹互串：5 㩒住贏、14 祥勝鷹駒、4 阿米之光、3 領創優勢 · HK$60",
-    "extra": "連贏 互串 四匹互串：5、14、4、3 · HK$60",
+    "main": "位置Q 互串 四匹互串：5 㩒住贏、14 祥勝鷹駒、1 好好戀愛、4 阿米之光 · HK$60",
+    "extra": "連贏 互串 四匹互串：5、14、1、4 · HK$60",
     "why": "由最新賠率快照嘅模型組合產生，未經人手覆核"
    },
    "money_detail": {
-    "as_of": "17:15（星島大票房，更新 2026/12/26 17:15；Q／PQ 計入每隻腳）",
+    "as_of": "17:18（星島大票房，更新 2026/12/26 17:18；Q／PQ 計入每隻腳）",
     "win_k": {
      "1": 401,
      "2": 2734,
@@ -1706,7 +1706,7 @@
      "16:08 2-9PQ 58"
     ]
    },
-   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 5 | 㩒住贏 | 杜苑欣 |  |  | 12.3 | 931.0 | 132.0 | 124.1 |\n| 2 | 14 | 祥勝鷹駒 | 艾兆禮 |  |  | 9.6 | 2251.4 | 460.3 | 267.6 |\n| 3 | 4 | 阿米之光 | 梁家俊 |  |  | 8.4 | 1744.4 | 315.2 | 220.0 |\n| 4 | 3 | 領創優勢 | 黎應揚 |  |  | 8 | 1409.6 | 280.6 | 177.4 |\n| 5 | 1 | 好好戀愛 | 何澤堯 |  |  | 7.7 | 559.7 | 40.1 | 124.0 |\n| 6 | 2 | 好評如潮 | 潘明輝 |  |  | 7.3 | 1731.8 | 273.4 | 228.1 |\n| 7 | 11 | 青春飛馳 | 班德禮 |  |  | 6.4 | 312.3 | 48.8 | 66.3 |\n| 8 | 7 | 八拾加八 | 黃智弘 |  |  | 6.1 | 21.9 |  | 7.7 |\n| 9 | 9 | 神衝萬里 | 鍾易禮 |  |  | 6.1 | 523.4 | 69.0 | 69.1 |\n| 10 | 13 | 超力量 | 袁幸堯 |  |  | 6 | 360.3 | 61.6 | 59.7 |\n| 11 | 8 | 安路 | 田泰安 |  |  | 5.9 |  |  |  |\n| 12 | 6 | 叻叻熊 | 紀仁安 |  |  | 5.6 | 133.6 | 25.5 | 19.2 |\n| 13 | 10 | 嶺翰英雄 | 蔡明紹 |  |  | 5.4 | 17.3 |  | 4.2 |\n| 14 | 12 | 滬上金尊 | 巫顯東 |  |  | 5.2 |  |  |  |",
+   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 5 | 㩒住贏 | 杜苑欣 |  |  | 12.1 | 931.0 | 132.0 | 124.1 |\n| 2 | 14 | 祥勝鷹駒 | 艾兆禮 |  |  | 9.9 | 2251.4 | 460.3 | 267.6 |\n| 3 | 1 | 好好戀愛 | 何澤堯 |  |  | 8.3 | 559.7 | 40.1 | 124.0 |\n| 4 | 4 | 阿米之光 | 梁家俊 |  |  | 8.3 | 1744.4 | 315.2 | 220.0 |\n| 5 | 3 | 領創優勢 | 黎應揚 |  |  | 7.9 | 1409.6 | 280.6 | 177.4 |\n| 6 | 2 | 好評如潮 | 潘明輝 |  |  | 7.2 | 1731.8 | 273.4 | 228.1 |\n| 7 | 11 | 青春飛馳 | 班德禮 |  |  | 6.3 | 312.3 | 48.8 | 66.3 |\n| 8 | 7 | 八拾加八 | 黃智弘 |  |  | 6 | 21.9 |  | 7.7 |\n| 9 | 9 | 神衝萬里 | 鍾易禮 |  |  | 6 | 523.4 | 69.0 | 69.1 |\n| 10 | 13 | 超力量 | 袁幸堯 |  |  | 5.9 | 360.3 | 61.6 | 59.7 |\n| 11 | 8 | 安路 | 田泰安 |  |  | 5.8 |  |  |  |\n| 12 | 6 | 叻叻熊 | 紀仁安 |  |  | 5.5 | 133.6 | 25.5 | 19.2 |\n| 13 | 10 | 嶺翰英雄 | 蔡明紹 |  |  | 5.5 | 17.3 |  | 4.2 |\n| 14 | 12 | 滬上金尊 | 巫顯東 |  |  | 5.1 |  |  |  |",
    "status": "finished",
    "snapshots": [],
    "cold_horses": [],
@@ -1720,7 +1720,7 @@
      "draw": 8,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 12.3,
+     "model_win_pct": 12.1,
      "form_score": 51,
      "cold": null
     },
@@ -1733,38 +1733,12 @@
      "draw": 9,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 9.6,
+     "model_win_pct": 9.9,
      "form_score": 63,
      "cold": null
     },
     {
      "rank": 3,
-     "no": 4,
-     "name": "阿米之光",
-     "jockey": "梁家俊",
-     "trainer": "甘敏斯",
-     "draw": 1,
-     "win_odds": null,
-     "place_odds": null,
-     "model_win_pct": 8.4,
-     "form_score": null,
-     "cold": null
-    },
-    {
-     "rank": 4,
-     "no": 3,
-     "name": "領創優勢",
-     "jockey": "黎應揚",
-     "trainer": "伍鵬志",
-     "draw": 4,
-     "win_odds": null,
-     "place_odds": null,
-     "model_win_pct": 8,
-     "form_score": 14,
-     "cold": null
-    },
-    {
-     "rank": 5,
      "no": 1,
      "name": "好好戀愛",
      "jockey": "何澤堯",
@@ -1772,8 +1746,34 @@
      "draw": 3,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 7.7,
+     "model_win_pct": 8.3,
      "form_score": 38,
+     "cold": null
+    },
+    {
+     "rank": 4,
+     "no": 4,
+     "name": "阿米之光",
+     "jockey": "梁家俊",
+     "trainer": "甘敏斯",
+     "draw": 1,
+     "win_odds": null,
+     "place_odds": null,
+     "model_win_pct": 8.3,
+     "form_score": null,
+     "cold": null
+    },
+    {
+     "rank": 5,
+     "no": 3,
+     "name": "領創優勢",
+     "jockey": "黎應揚",
+     "trainer": "伍鵬志",
+     "draw": 4,
+     "win_odds": null,
+     "place_odds": null,
+     "model_win_pct": 7.9,
+     "form_score": 14,
      "cold": null
     },
     {
@@ -1785,7 +1785,7 @@
      "draw": 10,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 7.3,
+     "model_win_pct": 7.2,
      "form_score": 29,
      "cold": null
     },
@@ -1798,7 +1798,7 @@
      "draw": 13,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.4,
+     "model_win_pct": 6.3,
      "form_score": null,
      "cold": null
     },
@@ -1811,7 +1811,7 @@
      "draw": 2,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.1,
+     "model_win_pct": 6,
      "form_score": null,
      "cold": null
     },
@@ -1824,7 +1824,7 @@
      "draw": 5,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6.1,
+     "model_win_pct": 6,
      "form_score": 33,
      "cold": null
     },
@@ -1837,7 +1837,7 @@
      "draw": 12,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 6,
+     "model_win_pct": 5.9,
      "form_score": 8,
      "cold": null
     },
@@ -1850,7 +1850,7 @@
      "draw": 11,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 5.9,
+     "model_win_pct": 5.8,
      "form_score": null,
      "cold": null
     },
@@ -1863,7 +1863,7 @@
      "draw": 7,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 5.6,
+     "model_win_pct": 5.5,
      "form_score": null,
      "cold": null
     },
@@ -1876,7 +1876,7 @@
      "draw": 14,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 5.4,
+     "model_win_pct": 5.5,
      "form_score": null,
      "cold": null
     },
@@ -1889,7 +1889,7 @@
      "draw": 6,
      "win_odds": null,
      "place_odds": null,
-     "model_win_pct": 5.2,
+     "model_win_pct": 5.1,
      "form_score": 8,
      "cold": null
     }
@@ -1948,33 +1948,33 @@
    "bets": [
     {
      "type": "位置Q 互串",
-     "desc": "四匹互串：5 㩒住贏、14 祥勝鷹駒、4 阿米之光、3 領創優勢",
+     "desc": "四匹互串：5 㩒住贏、14 祥勝鷹駒、1 好好戀愛、4 阿米之光",
      "cost": 60,
-     "model_hit_pct": 29.6
+     "model_hit_pct": 30.1
     },
     {
      "type": "四連環",
-     "desc": "五匹揀四互串：5、14、4、3、1",
+     "desc": "五匹揀四互串：5、14、1、4、3",
      "cost": 50,
-     "model_hit_pct": 1.5
+     "model_hit_pct": 1.7
     },
     {
      "type": "位置",
      "desc": "5 㩒住贏",
      "cost": 10,
-     "model_hit_pct": 34.8
+     "model_hit_pct": 34.4
     },
     {
      "type": "連贏 互串",
-     "desc": "四匹互串：5、14、4、3",
+     "desc": "四匹互串：5、14、1、4",
      "cost": 60,
-     "model_hit_pct": 12.1
+     "model_hit_pct": 12.4
     },
     {
      "type": "單T（三T）",
-     "desc": "五匹揀三互串：5、14、4、3、1",
+     "desc": "五匹揀三互串：5、14、1、4、3",
      "cost": 100,
-     "model_hit_pct": 6.2
+     "model_hit_pct": 6.5
     },
     {
      "type": "三重彩／四重彩",
@@ -1999,13 +1999,13 @@
    "dist": 1400,
    "cls": 4,
    "advice": {
-    "t": "17:15",
-    "main": "位置Q 互串 四匹互串：5 牽旺富星、3 幸運多彩、1 八仟好運、9 盈妮威楓 · HK$60",
-    "extra": "連贏 互串 四匹互串：5、3、1、9 · HK$60",
+    "t": "17:17",
+    "main": "位置Q 互串 四匹互串：5 牽旺富星、1 八仟好運、3 幸運多彩、9 盈妮威楓 · HK$60",
+    "extra": "連贏 互串 四匹互串：5、1、3、9 · HK$60",
     "why": "由最新賠率快照嘅模型組合產生，未經人手覆核"
    },
    "money_detail": {
-    "as_of": "17:15（星島大票房，更新 2026/12/26 17:15；Q／PQ 計入每隻腳）",
+    "as_of": "17:18（星島大票房，更新 2026/12/26 17:18；Q／PQ 計入每隻腳）",
     "win_k": {
      "1": 4765,
      "2": 718,
@@ -2045,9 +2045,9 @@
      "16:38 2-4Q 43"
     ]
    },
-   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 5 | 牽旺富星 | 梁家俊 | 3.6 | 1.6 | 24.8 | 2215.5 | 431.2 | 340.5 |\n| 2 | 3 | 幸運多彩 | 麥文堅 | 4.7 | 1.9 | 18.1 | 805.9 | 129.8 | 217.7 |\n| 3 | 1 | 八仟好運 | 艾兆禮 | 4.7 | 2.2 | 18 | 2334.7 | 476.5 | 398.5 |\n| 4 | 9 | 盈妮威楓 | 紀仁安 | 10 | 1.8 | 8.8 | 813.6 | 168.7 | 131.8 |\n| 5 | 13 | 久久為軍 | 鍾易禮 | 10 | 3.5 | 6.2 | 686.1 | 78.4 | 180.2 |\n| 6 | 4 | 開心三寶 | 黎應揚 | 18 | 2.6 | 6 | 1354.4 | 269.5 | 199.5 |\n| 7 | 2 | 彪形勇將 | 奧爾民 | 17 | 4.8 | 4.9 | 556.5 | 71.8 | 106.8 |\n| 8 | 14 | 準希望 | 巴度 | 16 | 6 | 4.3 | 1305.8 | 236.8 | 216.9 |\n| 9 | 11 | 戀愛狂 | 田泰安 | 15 | 5.6 | 3.7 | 130.8 | 5.8 | 35.3 |\n| 10 | 8 | 馬馳登 | 杜苑欣 | 22 | 8.1 | 2.6 | 76.8 | 18.6 | 21.6 |\n| 11 | 10 | 天風雲 | 班德禮 | 55 | 13 | 1 | 6.8 |  | 6.8 |\n| 12 | 12 | 心中之星 | 何澤堯 | 72 | 19 | 0.7 | 4.8 |  | 4.8 |\n| 13 | 6 | 綫路桂冠 | 潘明輝 | 111 | 28 | 0.5 | 27.3 | 5.8 | 21.5 |\n| 14 | 7 | 高度評價 | 蔡明紹 | 116 | 26 | 0.5 |  |  |  |",
+   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 5 | 牽旺富星 | 梁家俊 | 3.6 | 1.6 | 24.5 | 2215.5 | 431.2 | 340.5 |\n| 2 | 1 | 八仟好運 | 艾兆禮 | 4.7 | 2.2 | 18.7 | 2334.7 | 476.5 | 398.5 |\n| 3 | 3 | 幸運多彩 | 麥文堅 | 4.7 | 1.9 | 17.9 | 805.9 | 129.8 | 217.7 |\n| 4 | 9 | 盈妮威楓 | 紀仁安 | 10 | 1.8 | 8.7 | 813.6 | 168.7 | 131.8 |\n| 5 | 13 | 久久為軍 | 鍾易禮 | 10 | 3.5 | 6.1 | 686.1 | 78.4 | 180.2 |\n| 6 | 4 | 開心三寶 | 黎應揚 | 18 | 2.6 | 5.9 | 1354.4 | 269.5 | 199.5 |\n| 7 | 2 | 彪形勇將 | 奧爾民 | 17 | 4.8 | 4.9 | 556.5 | 71.8 | 106.8 |\n| 8 | 14 | 準希望 | 巴度 | 16 | 6 | 4.3 | 1305.8 | 236.8 | 216.9 |\n| 9 | 11 | 戀愛狂 | 田泰安 | 15 | 5.6 | 3.6 | 130.8 | 5.8 | 35.3 |\n| 10 | 8 | 馬馳登 | 杜苑欣 | 22 | 8.1 | 2.6 | 76.8 | 18.6 | 21.6 |\n| 11 | 10 | 天風雲 | 班德禮 | 55 | 13 | 1 | 6.8 |  | 6.8 |\n| 12 | 12 | 心中之星 | 何澤堯 | 72 | 19 | 0.8 | 4.8 |  | 4.8 |\n| 13 | 6 | 綫路桂冠 | 潘明輝 | 111 | 28 | 0.5 | 27.3 | 5.8 | 21.5 |\n| 14 | 7 | 高度評價 | 蔡明紹 | 116 | 26 | 0.5 |  |  |  |",
    "status": "finished",
-   "odds_snapshot": "17:15",
+   "odds_snapshot": "17:17",
    "snapshots": [
     "16:08",
     "16:10",
@@ -2075,7 +2075,8 @@
     "17:04",
     "17:06",
     "17:13",
-    "17:15"
+    "17:15",
+    "17:17"
    ],
    "cold_horses": [],
    "runners": [
@@ -2088,25 +2089,12 @@
      "draw": 6,
      "win_odds": 3.6,
      "place_odds": 1.6,
-     "model_win_pct": 24.8,
+     "model_win_pct": 24.5,
      "form_score": 80,
      "cold": null
     },
     {
      "rank": 2,
-     "no": 3,
-     "name": "幸運多彩",
-     "jockey": "麥文堅",
-     "trainer": "游達榮",
-     "draw": 1,
-     "win_odds": 4.7,
-     "place_odds": 1.9,
-     "model_win_pct": 18.1,
-     "form_score": 16,
-     "cold": null
-    },
-    {
-     "rank": 3,
      "no": 1,
      "name": "八仟好運",
      "jockey": "艾兆禮",
@@ -2114,8 +2102,21 @@
      "draw": 8,
      "win_odds": 4.7,
      "place_odds": 2.2,
-     "model_win_pct": 18,
+     "model_win_pct": 18.7,
      "form_score": 54,
+     "cold": null
+    },
+    {
+     "rank": 3,
+     "no": 3,
+     "name": "幸運多彩",
+     "jockey": "麥文堅",
+     "trainer": "游達榮",
+     "draw": 1,
+     "win_odds": 4.7,
+     "place_odds": 1.9,
+     "model_win_pct": 17.9,
+     "form_score": 16,
      "cold": null
     },
     {
@@ -2127,7 +2128,7 @@
      "draw": 13,
      "win_odds": 10,
      "place_odds": 1.8,
-     "model_win_pct": 8.8,
+     "model_win_pct": 8.7,
      "form_score": 44,
      "cold": null
     },
@@ -2140,7 +2141,7 @@
      "draw": 10,
      "win_odds": 10,
      "place_odds": 3.5,
-     "model_win_pct": 6.2,
+     "model_win_pct": 6.1,
      "form_score": 40,
      "cold": null
     },
@@ -2153,7 +2154,7 @@
      "draw": 4,
      "win_odds": 18,
      "place_odds": 2.6,
-     "model_win_pct": 6,
+     "model_win_pct": 5.9,
      "form_score": 17,
      "cold": null
     },
@@ -2192,7 +2193,7 @@
      "draw": 5,
      "win_odds": 15,
      "place_odds": 5.6,
-     "model_win_pct": 3.7,
+     "model_win_pct": 3.6,
      "form_score": 32,
      "cold": null
     },
@@ -2231,7 +2232,7 @@
      "draw": 2,
      "win_odds": 72,
      "place_odds": 19,
-     "model_win_pct": 0.7,
+     "model_win_pct": 0.8,
      "form_score": 19,
      "cold": null
     },
@@ -2339,33 +2340,33 @@
    "bets": [
     {
      "type": "位置Q 互串",
-     "desc": "四匹互串：5 牽旺富星、3 幸運多彩、1 八仟好運、9 盈妮威楓",
+     "desc": "四匹互串：5 牽旺富星、1 八仟好運、3 幸運多彩、9 盈妮威楓",
      "cost": 60,
-     "model_hit_pct": 75.3
+     "model_hit_pct": 75.6
     },
     {
      "type": "四連環",
-     "desc": "五匹揀四互串：5、3、1、9、13",
+     "desc": "五匹揀四互串：5、1、3、9、13",
      "cost": 50,
-     "model_hit_pct": 16.2
+     "model_hit_pct": 16.3
     },
     {
      "type": "位置",
      "desc": "5 牽旺富星",
      "cost": 10,
-     "model_hit_pct": 63.3
+     "model_hit_pct": 63
     },
     {
      "type": "連贏 互串",
-     "desc": "四匹互串：5、3、1、9",
+     "desc": "四匹互串：5、1、3、9",
      "cost": 60,
-     "model_hit_pct": 43.4
+     "model_hit_pct": 43.7
     },
     {
      "type": "單T（三T）",
-     "desc": "五匹揀三互串：5、3、1、9、13",
+     "desc": "五匹揀三互串：5、1、3、9、13",
      "cost": 100,
-     "model_hit_pct": 33.1
+     "model_hit_pct": 33.3
     },
     {
      "type": "三重彩／四重彩",
@@ -2584,13 +2585,13 @@
    "dist": 1200,
    "cls": 3,
    "advice": {
-    "t": "17:15",
+    "t": "17:17",
     "main": "位置Q 互串 四匹互串：1 重新出發、5 環保巨星、13 輝煌猛將、4 開心指數 · HK$60",
     "extra": "連贏 互串 四匹互串：1、5、13、4 · HK$60",
     "why": "由最新賠率快照嘅模型組合產生，未經人手覆核"
    },
    "money_detail": {
-    "as_of": "17:15（星島大票房，更新 2026/12/26 17:15；Q／PQ 計入每隻腳）",
+    "as_of": "17:18（星島大票房，更新 2026/12/26 17:18；Q／PQ 計入每隻腳）",
     "win_k": {
      "1": 7830,
      "3": 1166,
@@ -2626,9 +2627,9 @@
      "17:13 1-14PQ 86"
     ]
    },
-   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 1 | 重新出發 | 梁家俊 | 3.4 | 1.4 | 30 | 2801.2 | 783.0 | 402.6 |\n| 2 | 5 | 環保巨星 | 麥文堅 | 5.3 | 2.2 | 15.5 | 814.1 | 120.7 | 166.1 |\n| 3 | 13 | 輝煌猛將 | 杜苑欣 | 6.1 | 2.4 | 15.2 | 517.1 | 86.3 | 164.3 |\n| 4 | 4 | 開心指數 | 何澤堯 | 8.5 | 1.8 | 10 | 1278.4 | 295.4 | 235.6 |\n| 5 | 9 | 精英高球 | 班德禮 | 11 | 2.2 | 8.9 | 847.1 | 160.2 | 108.8 |\n| 6 | 3 | 火尖槍 | 奧爾民 | 9.5 | 3.7 | 6.1 | 734.3 | 116.6 | 124.2 |\n| 7 | 6 | 飛躍英雄 | 黎應揚 | 21 | 6.4 | 3.4 | 465.8 | 97.4 | 96.4 |\n| 8 | 10 | 爆冷猴王 | 巴度 | 18 | 5.6 | 3.3 | 609.6 | 118.1 | 115.5 |\n| 9 | 14 | 客家福星 | 艾兆禮 | 22 | 8.4 | 2.5 | 709.1 | 145.7 | 147.8 |\n| 10 | 8 | 比特風雲 | 田泰安 | 25 | 10 | 1.6 | 5.9 |  | 5.9 |\n| 11 | 2 | 遙遙領先 | 楊明綸 | 32 | 9.9 | 1.5 | 28.9 |  | 24.1 |\n| 12 | 12 | 八威昇騰 | 黃寶妮 | 40 | 11 | 1.1 |  |  |  |\n| 13 | 11 | 青泉寶 | 潘明輝 | 66 | 19 | 0.7 |  |  |  |\n| 14 | 7 | 睿明途嘉 | 蔡明紹 | 120 | 29 | 0.4 |  |  |  |",
-   "status": "upcoming",
-   "odds_snapshot": "17:15",
+   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 1 | 重新出發 | 梁家俊 | 3.4 | 1.4 | 29.6 | 2801.2 | 783.0 | 402.6 |\n| 2 | 5 | 環保巨星 | 麥文堅 | 5.3 | 2.2 | 15.3 | 814.1 | 120.7 | 166.1 |\n| 3 | 13 | 輝煌猛將 | 杜苑欣 | 6.1 | 2.4 | 15 | 517.1 | 86.3 | 164.3 |\n| 4 | 4 | 開心指數 | 何澤堯 | 8.5 | 1.8 | 10.9 | 1278.4 | 295.4 | 235.6 |\n| 5 | 9 | 精英高球 | 班德禮 | 11 | 2.2 | 8.8 | 847.1 | 160.2 | 108.8 |\n| 6 | 3 | 火尖槍 | 奧爾民 | 9.5 | 3.7 | 6 | 734.3 | 116.6 | 124.2 |\n| 7 | 6 | 飛躍英雄 | 黎應揚 | 21 | 6.4 | 3.3 | 465.8 | 97.4 | 96.4 |\n| 8 | 10 | 爆冷猴王 | 巴度 | 18 | 5.6 | 3.3 | 609.6 | 118.1 | 115.5 |\n| 9 | 14 | 客家福星 | 艾兆禮 | 22 | 8.4 | 2.6 | 709.1 | 145.7 | 147.8 |\n| 10 | 8 | 比特風雲 | 田泰安 | 25 | 10 | 1.6 | 5.9 |  | 5.9 |\n| 11 | 2 | 遙遙領先 | 楊明綸 | 32 | 9.9 | 1.5 | 28.9 |  | 24.1 |\n| 12 | 12 | 八威昇騰 | 黃寶妮 | 40 | 11 | 1.1 |  |  |  |\n| 13 | 11 | 青泉寶 | 潘明輝 | 66 | 19 | 0.7 |  |  |  |\n| 14 | 7 | 睿明途嘉 | 蔡明紹 | 120 | 29 | 0.4 |  |  |  |",
+   "status": "finished",
+   "odds_snapshot": "17:17",
    "snapshots": [
     "16:08",
     "16:10",
@@ -2656,7 +2657,8 @@
     "17:04",
     "17:06",
     "17:13",
-    "17:15"
+    "17:15",
+    "17:17"
    ],
    "cold_horses": [],
    "runners": [
@@ -2669,7 +2671,7 @@
      "draw": 1,
      "win_odds": 3.4,
      "place_odds": 1.4,
-     "model_win_pct": 30,
+     "model_win_pct": 29.6,
      "form_score": 80,
      "cold": null
     },
@@ -2682,7 +2684,7 @@
      "draw": 7,
      "win_odds": 5.3,
      "place_odds": 2.2,
-     "model_win_pct": 15.5,
+     "model_win_pct": 15.3,
      "form_score": 80,
      "cold": null
     },
@@ -2695,7 +2697,7 @@
      "draw": 2,
      "win_odds": 6.1,
      "place_odds": 2.4,
-     "model_win_pct": 15.2,
+     "model_win_pct": 15,
      "form_score": 19,
      "cold": null
     },
@@ -2708,7 +2710,7 @@
      "draw": 6,
      "win_odds": 8.5,
      "place_odds": 1.8,
-     "model_win_pct": 10,
+     "model_win_pct": 10.9,
      "form_score": 29,
      "cold": null
     },
@@ -2721,7 +2723,7 @@
      "draw": 3,
      "win_odds": 11,
      "place_odds": 2.2,
-     "model_win_pct": 8.9,
+     "model_win_pct": 8.8,
      "form_score": 39,
      "cold": null
     },
@@ -2734,7 +2736,7 @@
      "draw": 10,
      "win_odds": 9.5,
      "place_odds": 3.7,
-     "model_win_pct": 6.1,
+     "model_win_pct": 6,
      "form_score": 45,
      "cold": null
     },
@@ -2747,7 +2749,7 @@
      "draw": 8,
      "win_odds": 21,
      "place_odds": 6.4,
-     "model_win_pct": 3.4,
+     "model_win_pct": 3.3,
      "form_score": null,
      "cold": null
     },
@@ -2773,7 +2775,7 @@
      "draw": 14,
      "win_odds": 22,
      "place_odds": 8.4,
-     "model_win_pct": 2.5,
+     "model_win_pct": 2.6,
      "form_score": null,
      "cold": null
     },
@@ -2914,31 +2916,31 @@
      "type": "位置Q 互串",
      "desc": "四匹互串：1 重新出發、5 環保巨星、13 輝煌猛將、4 開心指數",
      "cost": 60,
-     "model_hit_pct": 76.5
+     "model_hit_pct": 76.9
     },
     {
      "type": "四連環",
      "desc": "五匹揀四互串：1、5、13、4、9",
      "cost": 50,
-     "model_hit_pct": 22
+     "model_hit_pct": 22.4
     },
     {
      "type": "位置",
      "desc": "1 重新出發",
      "cost": 10,
-     "model_hit_pct": 71
+     "model_hit_pct": 70.5
     },
     {
      "type": "連贏 互串",
      "desc": "四匹互串：1、5、13、4",
      "cost": 60,
-     "model_hit_pct": 44.2
+     "model_hit_pct": 44.6
     },
     {
      "type": "單T（三T）",
      "desc": "五匹揀三互串：1、5、13、4、9",
      "cost": 100,
-     "model_hit_pct": 39.5
+     "model_hit_pct": 39.9
     },
     {
      "type": "三重彩／四重彩",
@@ -3143,7 +3145,12 @@
     },
     "updated": "2026-12-26T17:05:32.042+08:00"
    },
-   "result": null,
+   "result": [
+    4,
+    14,
+    7,
+    2
+   ],
    "reflection": null
   },
   {
@@ -3152,15 +3159,15 @@
    "dist": 1400,
    "cls": 3,
    "advice": {
-    "t": "17:15",
+    "t": "17:17",
     "main": "位置Q 膽 13 美麗大獎／拖 2、6、5 · HK$30",
     "extra": "連贏 膽 13、2／拖 2、6、5 · HK$50",
     "why": "由最新賠率快照嘅模型組合產生，未經人手覆核"
    },
    "money_detail": null,
-   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 13 | 美麗大獎 | 艾兆禮 | 2.3 | 1.5 | 40.2 |  |  |  |\n| 2 | 2 | 星月飛雲 | 杜苑欣 | 6.5 | 2 | 14.4 |  |  |  |\n| 3 | 6 | 競駿皇者 | 霍宏聲 | 5.8 | 2.1 | 13.2 |  |  |  |\n| 4 | 5 | 富國兄弟 | 袁幸堯 | 13 | 2.4 | 6.1 |  |  |  |\n| 5 | 12 | 發發發 | 班德禮 | 13 | 3.5 | 5.4 |  |  |  |\n| 6 | 14 | 國千金 | 巴度 | 15 | 3.8 | 4.8 |  |  |  |\n| 7 | 7 | 天王星 | 金誠剛 | 16 | 4.3 | 3.5 |  |  |  |\n| 8 | 4 | 星運少爵 | 麥文堅 | 24 | 5.4 | 3.3 |  |  |  |\n| 9 | 3 | 偵探之神 | 田泰安 | 32 | 7.8 | 2.1 |  |  |  |\n| 10 | 10 | 萬事順 | 黃寶妮 | 35 | 8.9 | 1.6 |  |  |  |\n| 11 | 9 | 開心鑽寶 | 何澤堯 | 48 | 10 | 1.5 |  |  |  |\n| 12 | 1 | 會當凌 | 鍾易禮 | 45 | 10 | 1.4 |  |  |  |\n| 13 | 8 | 獅子精神 | 巫顯東 | 36 | 10 | 1.3 |  |  |  |\n| 14 | 11 | 寰宇神采 | 楊明綸 | 53 | 11 | 1.2 |  |  |  |",
+   "table_md": "| # | 馬號 | 馬名 | 騎師 | 獨贏 | 位置 | 模型% | 大飛(萬) | 獨贏飛 | 位置飛 |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | 13 | 美麗大獎 | 艾兆禮 | 2.3 | 1.5 | 40.8 |  |  |  |\n| 2 | 2 | 星月飛雲 | 杜苑欣 | 6.2 | 1.9 | 14.8 |  |  |  |\n| 3 | 6 | 競駿皇者 | 霍宏聲 | 5.7 | 1.9 | 13.6 |  |  |  |\n| 4 | 5 | 富國兄弟 | 袁幸堯 | 13 | 2.5 | 5.8 |  |  |  |\n| 5 | 12 | 發發發 | 班德禮 | 13 | 3.7 | 5.1 |  |  |  |\n| 6 | 14 | 國千金 | 巴度 | 16 | 3.9 | 4.5 |  |  |  |\n| 7 | 7 | 天王星 | 金誠剛 | 17 | 4.3 | 3.3 |  |  |  |\n| 8 | 4 | 星運少爵 | 麥文堅 | 23 | 5.4 | 3.3 |  |  |  |\n| 9 | 3 | 偵探之神 | 田泰安 | 33 | 7.9 | 1.9 |  |  |  |\n| 10 | 10 | 萬事順 | 黃寶妮 | 33 | 7.5 | 1.7 |  |  |  |\n| 11 | 9 | 開心鑽寶 | 何澤堯 | 50 | 11 | 1.5 |  |  |  |\n| 12 | 1 | 會當凌 | 鍾易禮 | 45 | 10 | 1.3 |  |  |  |\n| 13 | 8 | 獅子精神 | 巫顯東 | 38 | 10 | 1.3 |  |  |  |\n| 14 | 11 | 寰宇神采 | 楊明綸 | 55 | 12 | 1.1 |  |  |  |",
    "status": "upcoming",
-   "odds_snapshot": "17:15",
+   "odds_snapshot": "17:17",
    "snapshots": [
     "16:08",
     "16:10",
@@ -3188,7 +3195,8 @@
     "17:04",
     "17:06",
     "17:13",
-    "17:15"
+    "17:15",
+    "17:17"
    ],
    "cold_horses": [],
    "runners": [
@@ -3201,7 +3209,7 @@
      "draw": 1,
      "win_odds": 2.3,
      "place_odds": 1.5,
-     "model_win_pct": 40.2,
+     "model_win_pct": 40.8,
      "form_score": 70,
      "cold": null
     },
@@ -3212,9 +3220,9 @@
      "jockey": "杜苑欣",
      "trainer": "韋達",
      "draw": 10,
-     "win_odds": 6.5,
-     "place_odds": 2,
-     "model_win_pct": 14.4,
+     "win_odds": 6.2,
+     "place_odds": 1.9,
+     "model_win_pct": 14.8,
      "form_score": 35,
      "cold": null
     },
@@ -3225,9 +3233,9 @@
      "jockey": "霍宏聲",
      "trainer": "游達榮",
      "draw": 7,
-     "win_odds": 5.8,
-     "place_odds": 2.1,
-     "model_win_pct": 13.2,
+     "win_odds": 5.7,
+     "place_odds": 1.9,
+     "model_win_pct": 13.6,
      "form_score": 34,
      "cold": null
     },
@@ -3239,8 +3247,8 @@
      "trainer": "葉楚航",
      "draw": 13,
      "win_odds": 13,
-     "place_odds": 2.4,
-     "model_win_pct": 6.1,
+     "place_odds": 2.5,
+     "model_win_pct": 5.8,
      "form_score": 47,
      "cold": null
     },
@@ -3252,8 +3260,8 @@
      "trainer": "桂福特",
      "draw": 3,
      "win_odds": 13,
-     "place_odds": 3.5,
-     "model_win_pct": 5.4,
+     "place_odds": 3.7,
+     "model_win_pct": 5.1,
      "form_score": 28,
      "cold": null
     },
@@ -3264,9 +3272,9 @@
      "jockey": "巴度",
      "trainer": "黎昭昇",
      "draw": 5,
-     "win_odds": 15,
-     "place_odds": 3.8,
-     "model_win_pct": 4.8,
+     "win_odds": 16,
+     "place_odds": 3.9,
+     "model_win_pct": 4.5,
      "form_score": 20,
      "cold": null
     },
@@ -3277,9 +3285,9 @@
      "jockey": "金誠剛",
      "trainer": "大衛希斯",
      "draw": 11,
-     "win_odds": 16,
+     "win_odds": 17,
      "place_odds": 4.3,
-     "model_win_pct": 3.5,
+     "model_win_pct": 3.3,
      "form_score": 33,
      "cold": null
     },
@@ -3290,7 +3298,7 @@
      "jockey": "麥文堅",
      "trainer": "方嘉柏",
      "draw": 14,
-     "win_odds": 24,
+     "win_odds": 23,
      "place_odds": 5.4,
      "model_win_pct": 3.3,
      "form_score": 38,
@@ -3303,9 +3311,9 @@
      "jockey": "田泰安",
      "trainer": "文家良",
      "draw": 8,
-     "win_odds": 32,
-     "place_odds": 7.8,
-     "model_win_pct": 2.1,
+     "win_odds": 33,
+     "place_odds": 7.9,
+     "model_win_pct": 1.9,
      "form_score": 8,
      "cold": null
     },
@@ -3316,9 +3324,9 @@
      "jockey": "黃寶妮",
      "trainer": "告東尼",
      "draw": 4,
-     "win_odds": 35,
-     "place_odds": 8.9,
-     "model_win_pct": 1.6,
+     "win_odds": 33,
+     "place_odds": 7.5,
+     "model_win_pct": 1.7,
      "form_score": null,
      "cold": null
     },
@@ -3329,8 +3337,8 @@
      "jockey": "何澤堯",
      "trainer": "呂健威",
      "draw": 9,
-     "win_odds": 48,
-     "place_odds": 10,
+     "win_odds": 50,
+     "place_odds": 11,
      "model_win_pct": 1.5,
      "form_score": 8,
      "cold": null
@@ -3344,7 +3352,7 @@
      "draw": 12,
      "win_odds": 45,
      "place_odds": 10,
-     "model_win_pct": 1.4,
+     "model_win_pct": 1.3,
      "form_score": 8,
      "cold": null
     },
@@ -3355,7 +3363,7 @@
      "jockey": "巫顯東",
      "trainer": "徐雨石",
      "draw": 2,
-     "win_odds": 36,
+     "win_odds": 38,
      "place_odds": 10,
      "model_win_pct": 1.3,
      "form_score": 8,
@@ -3368,31 +3376,31 @@
      "jockey": "楊明綸",
      "trainer": "鄭俊偉",
      "draw": 6,
-     "win_odds": 53,
-     "place_odds": 11,
-     "model_win_pct": 1.2,
+     "win_odds": 55,
+     "place_odds": 12,
+     "model_win_pct": 1.1,
      "form_score": null,
      "cold": null
     }
    ],
    "biggest_movers": [
     {
-     "no": 3,
-     "from": 34,
-     "to": 32,
-     "pct": -6
+     "no": 14,
+     "from": 15,
+     "to": 16,
+     "pct": 7
     },
     {
-     "no": 10,
+     "no": 7,
+     "from": 16,
+     "to": 17,
+     "pct": 6
+    },
+    {
+     "no": 8,
      "from": 36,
-     "to": 35,
-     "pct": -3
-    },
-    {
-     "no": 6,
-     "from": 5.7,
-     "to": 5.8,
-     "pct": 2
+     "to": 38,
+     "pct": 6
     }
    ],
    "big_money_rank": null,
@@ -3401,240 +3409,240 @@
      "type": "位置Q",
      "desc": "膽 13 美麗大獎／拖 2、6、5",
      "cost": 30,
-     "model_hit_pct": 68.6
+     "model_hit_pct": 70.3
     },
     {
      "type": "四連環",
      "desc": "膽 13 美麗大獎／拖 2、6、5、12 揀三",
      "cost": 40,
-     "model_hit_pct": 15.4
+     "model_hit_pct": 16.1
     },
     {
      "type": "位置",
      "desc": "13 美麗大獎",
      "cost": 10,
-     "model_hit_pct": 82.7
+     "model_hit_pct": 83.5
     },
     {
      "type": "連贏",
      "desc": "膽 13、2／拖 2、6、5",
      "cost": 50,
-     "model_hit_pct": 44.5
+     "model_hit_pct": 46.3
     },
     {
      "type": "三重彩",
      "desc": "頭 13、2／二 13、2、6／三 13、2、6、5",
      "cost": 80,
-     "model_hit_pct": 12.3
+     "model_hit_pct": 13.4
     },
     {
      "type": "單T（三T）",
      "desc": "膽 13 美麗大獎／拖 2、6、5、12 揀二",
      "cost": 60,
-     "model_hit_pct": 31.4
+     "model_hit_pct": 32.7
     },
     {
      "type": "四重彩",
      "desc": "頭 13 美麗大獎／二 2、6／三 2、6、5／四 2、6、5、12",
      "cost": 80,
-     "model_hit_pct": 3.2
+     "model_hit_pct": 3.4
     }
    ],
    "pool_investment": {
-    "PLA": 1934764,
-    "QIN": 2982384,
-    "QPL": 3228020,
-    "WIN": 2739921,
-    "total": 1314338582
+    "PLA": 2156861,
+    "QIN": 3262732,
+    "QPL": 3449331,
+    "WIN": 3018973,
+    "total": 1315366528
    },
    "pool_odds": {
     "QIN": {
-     "2,13": 6,
-     "6,13": 6.9,
+     "2,13": 6.1,
+     "6,13": 7,
      "13,14": 11,
-     "2,6": 14,
+     "2,6": 15,
      "12,13": 16,
      "5,13": 17,
      "7,13": 21,
-     "4,13": 27,
+     "4,13": 28,
      "2,5": 32,
-     "9,13": 33,
-     "6,14": 37,
-     "2,12": 39,
+     "9,13": 34,
+     "2,12": 38,
+     "6,14": 38,
      "6,12": 44,
      "2,14": 47,
      "5,6": 51,
      "3,13": 53,
      "2,7": 54,
-     "6,7": 55,
-     "2,4": 57,
-     "1,13": 61,
+     "6,7": 54,
+     "2,4": 56,
+     "1,13": 60,
+     "12,14": 81,
      "10,13": 82,
-     "12,14": 83,
-     "7,12": 95,
-     "5,14": 97,
-     "4,6": 97,
-     "7,14": 104,
-     "4,5": 109,
-     "11,13": 110,
+     "7,12": 94,
+     "4,6": 95,
+     "5,14": 96,
+     "7,14": 102,
+     "11,13": 105,
+     "4,5": 106,
      "8,13": 117,
-     "5,12": 120,
-     "1,2": 138,
-     "2,3": 140,
-     "5,7": 165,
-     "6,9": 171,
-     "4,14": 176,
-     "9,14": 180,
-     "3,6": 181,
-     "4,7": 189,
-     "2,9": 197,
-     "2,10": 202,
+     "5,12": 117,
+     "1,2": 135,
+     "2,3": 137,
+     "5,7": 157,
+     "4,14": 169,
+     "6,9": 172,
+     "3,6": 179,
+     "9,14": 182,
+     "4,7": 183,
+     "2,9": 198,
+     "2,10": 200,
      "1,6": 204,
-     "4,12": 212,
-     "10,14": 255,
-     "8,9": 266,
-     "1,5": 273,
-     "6,10": 278,
-     "5,10": 289,
-     "2,11": 291,
-     "10,12": 299,
-     "2,8": 299,
-     "3,12": 308,
-     "6,11": 317,
-     "1,4": 320,
-     "3,14": 331,
-     "11,14": 337,
-     "1,14": 337,
-     "6,8": 355,
-     "11,12": 360,
-     "3,4": 361,
-     "3,5": 362,
-     "1,12": 381,
-     "7,9": 381,
-     "8,12": 400,
-     "3,7": 406,
-     "3,9": 413,
-     "5,9": 415,
-     "7,11": 416,
-     "9,12": 421,
-     "5,8": 423,
-     "4,9": 454,
-     "1,7": 463,
-     "5,11": 474,
-     "7,8": 515,
-     "1,3": 519,
-     "7,10": 555,
-     "4,10": 562,
-     "3,8": 581,
-     "4,11": 598,
-     "10,11": 623,
-     "1,10": 623,
-     "1,11": 633,
-     "1,9": 646,
-     "4,8": 646,
-     "8,14": 649,
-     "3,10": 675,
-     "8,10": 681,
-     "9,10": 702,
-     "3,11": 718,
-     "1,8": 754,
-     "8,11": 766,
-     "9,11": 774
+     "4,12": 208,
+     "10,14": 252,
+     "2,11": 261,
+     "1,5": 265,
+     "8,9": 272,
+     "6,10": 274,
+     "5,10": 283,
+     "3,12": 287,
+     "2,8": 291,
+     "10,12": 295,
+     "6,11": 305,
+     "1,4": 307,
+     "3,14": 315,
+     "1,14": 316,
+     "11,14": 323,
+     "6,8": 343,
+     "3,5": 351,
+     "11,12": 351,
+     "3,4": 355,
+     "1,12": 358,
+     "7,9": 389,
+     "3,7": 398,
+     "8,12": 398,
+     "7,11": 401,
+     "5,8": 408,
+     "9,12": 413,
+     "5,9": 414,
+     "3,9": 417,
+     "4,9": 452,
+     "1,7": 455,
+     "5,11": 467,
+     "1,3": 500,
+     "7,8": 510,
+     "7,10": 552,
+     "4,10": 566,
+     "3,8": 574,
+     "4,11": 585,
+     "1,10": 606,
+     "1,11": 610,
+     "8,14": 617,
+     "10,11": 625,
+     "4,8": 626,
+     "1,9": 638,
+     "3,10": 663,
+     "8,10": 680,
+     "9,10": 703,
+     "3,11": 711,
+     "9,11": 720,
+     "1,8": 744,
+     "8,11": 761
     },
     "QPL": {
      "2,13": 2.5,
      "6,13": 3,
      "2,6": 4.3,
-     "13,14": 5.4,
+     "13,14": 5.3,
      "12,13": 5.7,
-     "5,13": 7.1,
-     "7,13": 8.7,
-     "2,5": 8.9,
+     "5,13": 7.2,
+     "2,5": 8.8,
+     "7,13": 8.8,
      "2,12": 10,
      "6,12": 11,
      "4,13": 11,
      "6,14": 11,
      "9,13": 13,
-     "5,6": 14,
      "2,14": 14,
+     "5,6": 14,
      "2,4": 14,
-     "2,7": 15,
      "6,7": 15,
-     "3,13": 19,
-     "12,14": 20,
+     "2,7": 15,
+     "12,14": 19,
+     "3,13": 20,
      "7,12": 23,
-     "1,13": 24,
+     "1,13": 23,
      "5,14": 26,
      "4,6": 26,
      "4,5": 27,
-     "10,13": 28,
      "5,12": 28,
+     "10,13": 28,
      "7,14": 31,
      "2,3": 35,
-     "1,2": 37,
-     "11,13": 38,
-     "4,14": 39,
-     "8,13": 43,
-     "6,9": 43,
-     "5,7": 44,
-     "9,14": 46,
-     "2,9": 47,
+     "1,2": 36,
+     "11,13": 36,
+     "4,14": 38,
+     "5,7": 43,
+     "8,13": 44,
+     "6,9": 44,
+     "9,14": 47,
+     "2,9": 48,
      "3,6": 50,
      "2,10": 51,
-     "4,7": 55,
+     "4,7": 53,
      "4,12": 56,
      "1,6": 60,
      "5,10": 62,
-     "10,12": 62,
      "1,5": 63,
+     "10,12": 63,
      "6,10": 68,
-     "3,14": 71,
-     "3,12": 75,
-     "5,9": 75,
+     "3,12": 69,
+     "3,14": 70,
+     "2,11": 73,
+     "5,9": 76,
+     "6,11": 78,
      "2,8": 79,
-     "2,11": 80,
-     "6,11": 80,
-     "1,4": 83,
-     "7,9": 84,
+     "1,4": 79,
      "3,5": 85,
-     "11,12": 87,
-     "1,14": 88,
-     "6,8": 90,
-     "3,4": 90,
-     "1,12": 93,
+     "1,14": 85,
+     "7,9": 85,
+     "11,12": 86,
+     "6,8": 88,
+     "1,12": 89,
+     "3,4": 89,
+     "9,12": 95,
      "8,12": 95,
      "3,7": 95,
-     "9,12": 97,
-     "5,8": 99,
+     "5,8": 97,
      "3,9": 100,
-     "4,9": 104,
-     "8,9": 107,
+     "4,9": 102,
+     "8,9": 109,
      "7,11": 115,
-     "5,11": 118,
-     "1,3": 122,
-     "10,14": 122,
+     "10,14": 117,
+     "5,11": 117,
+     "11,14": 119,
+     "1,3": 121,
+     "1,7": 123,
      "3,8": 124,
-     "1,7": 125,
-     "11,14": 125,
-     "7,8": 133,
-     "4,10": 134,
-     "1,11": 143,
+     "7,8": 132,
+     "4,10": 133,
+     "1,11": 140,
      "10,11": 149,
-     "7,10": 150,
-     "1,10": 151,
-     "3,11": 152,
-     "4,11": 153,
-     "8,14": 154,
-     "8,10": 155,
+     "3,11": 149,
+     "1,10": 150,
+     "8,14": 150,
+     "7,10": 151,
+     "4,11": 152,
+     "8,10": 156,
      "1,9": 160,
-     "9,10": 167,
-     "4,8": 169,
-     "8,11": 175,
-     "9,11": 175,
-     "3,10": 176,
-     "1,8": 185
+     "4,8": 165,
+     "9,10": 169,
+     "9,11": 170,
+     "3,10": 175,
+     "8,11": 176,
+     "1,8": 182
     },
-    "updated": "2026-12-26T17:15:29.943+08:00"
+    "updated": "2026-12-26T17:17:41.952+08:00"
    },
    "result": null,
    "reflection": null
