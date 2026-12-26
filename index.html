@@ -524,14 +524,14 @@ function buildExotics(models,cfg){
   return {list:out,cost:cfg.exBudget-rem};
 }
 /*ODDS_START*/
-const SNAP_TIME='';
+const SNAP_TIME="";
 const SNAP={};
 const PLACE_PRESET={};
 const PRESET={};
 const POOL_ODDS={};
 const POOL_INV={};
-const BIGMONEY={};
-const MONEYDETAIL={};
+const BIGMONEY={"8":{"1":338,"2":487,"3":456,"4":987,"5":125,"7":30,"11":268,"14":874}};
+const MONEYDETAIL={"8":{"t":"16:03（星島大票房，更新 2026/12/26 16:03；Q／PQ 計入每隻腳）","w":{"1":46,"2":115,"3":351,"4":685,"5":46,"7":20,"11":223,"14":737},"p":{"1":196,"2":276,"3":53,"4":302,"5":79,"7":10,"14":40},"latest":["16:03 4PLA 97","16:03 3W 340","16:03 4W 53","16:03 11W 86","16:03 14W 52","16:03 1PLA 61","16:03 2PLA 71","16:03 2W 41"]}};
 const ADVICE={};
 const RESULTS={};
 /*ODDS_END*/
@@ -556,7 +556,7 @@ function snapOdds(){const o={};Object.entries(SNAP).forEach(([r,h])=>Object.entr
 const hk=ms=>new Date(ms+288e5).toISOString().slice(11,16);
 const hkS=ms=>new Date(ms+288e5).toISOString().slice(11,19);
 const raceMs=t=>Date.parse('2026-12-26T'+t+':00+08:00')+(OSDATE[t]||0);
-/*OFF_START*/const OFF={"4":1798027969915,"5":1798029662084,"6":1798031470632,"7":1798033589404,"8":1798035480441,"9":1798037629055};/*OFF_END*/   // 馬會獨贏彩池「停止投注」＝真正開跑（bot 寫入每場時間戳）
+/*OFF_START*/const OFF={};/*OFF_END*/   // 馬會獨贏彩池「停止投注」＝真正開跑（bot 寫入每場時間戳）
 const isOff=n=>!!OFF[n]||!!(typeof RESULTS!=='undefined'&&RESULTS[n]);
 // GPT 排名／標記／步速係某一個賽日嘅資料（GPT_DATE）；頁面換咗新賽日就唔用，避免舊馬號對錯新一日嘅馬
 const GPT_DATE='2026-11-29';
