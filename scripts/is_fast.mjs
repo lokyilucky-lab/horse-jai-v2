@@ -7,7 +7,7 @@ const date=(html.match(/raceMs=t=>Date\.parse\('(\d{4}-\d{2}-\d{2})T/)||[])[1];
 const re=/\{n:(\d+),time:'(\d{2}:\d{2})'/g;let m,best=1e9;
 while((m=re.exec(html))){const d=(Date.parse(`${date}T${m[2]}:00+08:00`)-Date.now())/60000;
   if(OFFS[m[1]]&&OFFS[m[1]].off)continue;   // 馬會已停止投注＝開跑，唔使再拎
-  if(d<-1&&d>=-8&&snapAge(date,m[1])<45){console.log('F');process.exit(0)}   // 過咗開跑時間但彩池快照仲有更新（未真正開跑）→ 繼續
+  if(d<-1&&d>=-8){console.log('F');process.exit(0)}   // 過咗牌示時間，但馬會未出 STOP_SELL（未真正開跑）→ 繼續，以馬會停止投注為準（最多到 +8 分鐘）
   if(d<=3&&d>=-1){console.log('F');process.exit(0)}
   if(d>3)best=Math.min(best,(d-3)*60)}
 console.log(Math.max(15,Math.min(120,Math.floor(best))));

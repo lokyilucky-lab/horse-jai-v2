@@ -14,7 +14,7 @@ if(date!==today){console.log('page date '+date+' != today '+today);process.exit(
 const dir=path.join(ROOT,'data','livebet',date);fs.mkdirSync(dir,{recursive:true});
 for(const [n,t] of Object.entries(times)){
   const diff=(Date.parse(`${date}T${t}:00+08:00`)-Date.now())/60000;
-  if(process.env.FAST){let off=false;try{off=!!JSON.parse(fs.readFileSync(path.join(ROOT,'data','off',date+'.json'),'utf8'))[n].off}catch(e){}if(off||diff>3.2||diff<-8||(diff<-1&&snapAge(date,n)>=45))continue}else if(diff>20||diff<-4)continue;
+  if(process.env.FAST){let off=false;try{off=!!JSON.parse(fs.readFileSync(path.join(ROOT,'data','off',date+'.json'),'utf8'))[n].off}catch(e){}if(off||diff>3.2||diff<-8)continue}else if(diff>20||diff<-4)continue;
   try{
     const r=await fetch(`https://racing.stheadline.com/api/liveBet/latest?raceNo=${n}`,{headers:{'user-agent':'Mozilla/5.0','accept':'application/json'}});
     const txt=await r.text();
