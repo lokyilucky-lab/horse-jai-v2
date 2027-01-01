@@ -1176,7 +1176,8 @@ function aiHtml(m){
   const comps=all.map(comp).sort((a,b)=>b.total-a.total);
   const cOK=comps.filter(c=>okB(c.x));
   // 膽一定要有實力底（上名率 ≥30%），飛數只係加分，唔可以靠飛數將冷馬推上膽
-  const bankPool=cOK.filter(c=>c.base>=.3).length>=2?cOK.filter(c=>c.base>=.3):[...cOK].sort((a,b)=>b.base-a.base);
+  // 膽以上名率為主（每 3% 一級），飛數／票房綜合分只係同級時排先後（12/23 回測：綜合分曾令 1 號壓過上名率高 10% 嘅 5 號而輸）
+  const bk3=c=>Math.floor(c.base/.03),bankPool=(cOK.filter(c=>c.base>=.3).length>=2?cOK.filter(c=>c.base>=.3):[...cOK]).sort((a,b)=>bk3(b)-bk3(a)||b.total-a.total);
   let moneyH=[],threadH=[];
   const thDate=(raceMs.toString().match(/\d{4}-\d{2}-\d{2}/)||[])[0],thN=(THREADS.date===thDate&&THREADS.tips[n])||[];
   const threadAll=comps.filter(c=>thN.includes(c.x.r.num));
@@ -1193,10 +1194,10 @@ function aiHtml(m){
   const qLegs=cOK.filter(c=>c!==qB).slice(0,5);
   const coldLeg=coldDay?cOK.find(c=>c!==qB&&!qLegs.includes(c)&&c.x.r.odds>=10&&c.sig.length>=1):null;
   if(coldLeg&&qLegs.length>=5)qLegs[qLegs.length-1]=coldLeg;else if(coldLeg)qLegs.push(coldLeg);
-  moneyH.forEach(c=>{if(c.x!==qB.x&&!qLegs.some(l=>l.x===c.x))qLegs.push(c)});
+  // 資金馬只放四連環拖（12/23：位置Q 入選 8 次，0 次入頭 3）
   threadAll.forEach(c=>{if(c.x!==qB.x&&!qLegs.some(l=>l.x===c.x))qLegs.push(c)});
   const moneyNums=moneyH.map(c=>c.x.r.num);
-  const qCost=qLegs.length*u;
+  const qCost=qLegs.length*u,qWeak=qB&&qB.base<.6;
   const qTxt=qB?`位置Q 單膽 <b>${nm(qB.x)}</b>／拖 ${qLegs.map(c=>c.x.r.num).join('、')}（${qLegs.length} 注 $${qCost}）`:'';
   m._main=qTxt;
   const roleOf=nn=>st&&st.sbs.some(x=>x.r.num===nn)?['四連環膽','ok']:st&&st.dg.some(x=>x.r.num===nn)?['四連環拖','']:qB&&qB.x.r.num===nn?['位置Q膽','ok']:qLegs.some(c=>c.x.r.num===nn)?['位置Q拖','warn']:['唔買','bad'];
@@ -1266,6 +1267,7 @@ function aiHtml(m){
       <div style="font-size:18px">中嘅機會約 <b>${pcs(r4.hit)}</b>；中咗大約派 $${r4.pmin}–$${r4.pmax}</div></div>`:'';
   const qtk=qB?`<div style="margin-top:12px;padding:12px;border:2px solid #f0a030;border-radius:12px">
       <div style="font-size:20px;font-weight:700">🎫 位置Q（單膽）</div>
+      ${qWeak?`<div style="font-size:16px;margin-top:4px;color:var(--bad)">⚠️ 冇好膽：膽上名率只得 ${(qB.base*100).toFixed(0)}%（低過 60%），呢場位置Q 建議唔玩或最細注</div>`:''}
       <div style="font-size:19px;margin-top:6px">膽：<b>${qB.x.r.num} ${qB.x.r.name}</b></div>
       <div style="font-size:19px;margin-top:4px">拖：${qLegs.map(c=>`${moneyNums.includes(c.x.r.num)?'💰':''}<b>${c.x.r.num}</b> ${c.x.r.name}`).join('、')}</div>
       <div style="font-size:18px;margin-top:8px">共 ${qLegs.length} 注，每注 $${u}，合共 <b>$${qCost}</b></div></div>`:'';
