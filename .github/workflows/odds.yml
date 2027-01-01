@@ -3,10 +3,10 @@ name: auto-update-odds
 # （GitHub 嘅 */5 排程唔可靠，之前成日唔觸發；改用長跑 job + 每小時一次嘅排程作後備）
 on:
   schedule:
-    - cron: '17 2-13 * * 0,3,6'   # 後備：GitHub 排程成日漏，所以每小時開幾次；已有 job 行緊就會排隊唔重覆
-    - cron: '2 2-13 * * 0,3,6'
-    - cron: '32 2-13 * * 0,3,6'
-    - cron: '47 2-13 * * 0,3,6'
+    - cron: '17 2-13 * * *'   # 後備：GitHub 排程成日漏，所以每小時開幾次；已有 job 行緊就會排隊唔重覆
+    - cron: '2 2-13 * * *'
+    - cron: '32 2-13 * * *'
+    - cron: '47 2-13 * * *'
   workflow_dispatch:
   push:
     paths: ['.kick']   # 排程漏觸發時，改 .kick 就可以即刻起 loop
@@ -35,6 +35,8 @@ jobs:
             if [ $(( $(date +%s) - START )) -gt 20400 ]; then echo '跑滿 5h40m，正常結束（下個排程會接力）'; break; fi
             NOW=$(TZ=Asia/Hong_Kong date +%H%M)
             if [ "$NOW" -ge 2345 ] || [ "$NOW" -lt 1000 ]; then echo "out of window ($NOW), stop"; break; fi
+            CARD=$(grep -o "Date.parse('[0-9-]*T" index.html | head -1 | grep -o '[0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}')
+            if [ "$CARD" != "$(TZ=Asia/Hong_Kong date +%F)" ]; then echo "今日唔係賽日（排位表係 $CARD），停"; break; fi
             # 最後一場有賽果就收工
             if node -e "const h=require('fs').readFileSync('index.html','utf8');const s=h.indexOf('/*ODDS_START*/'),e=h.indexOf('/*ODDS_END*/');const d=new Function(h.slice(s+14,e)+';return RESULTS')();const n=(h.match(/\\n\\{n:\\d+,time:/g)||[]).length;process.exit(n&&Object.values(d).filter(a=>a&&a.length>=4).length>=n?0:1)"; then echo "全部賽事完咗，停"; break; fi
             MODE=$(node scripts/is_fast.mjs || echo 120)
